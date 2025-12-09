@@ -1,0 +1,867 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1oana21,,2025-10-19 11:28:42 UTC,Emergency-Agreeable,I built a project and I thought I might share it with the group,41,10,"Disclaimer: It's UK focused.
+
+  
+Hi everyone,
+
+When I was looking to buy a house, a big annoyance I had was that I couldn’t easily tell if I was getting value for money. Although, in my opinion, any property is expensive as fuck, I knew that definitely some are more expensive than they should be, always within context.
+
+At the time, what I did was manually extract historical data for the street and for the property I was interested in, in an attempt to understand whether it was going for more than the street average or less, and why. It wasn’t my best analysis, but it did the job.
+
+Fast forward a few years later, I found myself unemployed and started building projects for my portfolio, which brings us to this post. I’ve built an app that, for a given postcode, gives you historical prices, price per m², and year-on-year sales for the neighbourhood, the area, and the local authority the property falls under, as well as a property price estimation summary.
+
+There are, of course, some caveats. Since I’m only using publicly available data, the historical trends are always going to be 2–3 months behind. However, there’s still the capacity to see overall trends e.g. an area might be up and coming if the trendline is converging toward the local authority’s average.
+
+As for the property valuation bits, although I’d say it’s as good as what’s available out there, I’ve found that at the end of the day, property prices are pretty much defined by the price of the most recent, closest property sold.
+
+Finally, this is a portfolio project, not a product  but since I’m planning to maintain it, I thought I might as well share it with people, get some feedback, and maybe even make it a useful tool for some.
+
+  
+As for what's going on under the hood. The system is organized into three modules: WH, ML, and App. Each month, the WH (Warehouse) module ingests data into BigQuery, where it’s transformed following a medallion architecture. The ML module is then retrained on the latest data, and the resulting inference outputs are stored in the gold layer of BigQuery. The App module, hosted on a Lightsail instance, loads the updated gold-layer inference and analytics data after each monthly iteration. Within the app, DuckDB is used to locally query and serve this data for fast, efficient access.
+
+Anyway, here’s the link if you want to play around:  [https://propertyanalytics.uk](https://propertyanalytics.uk)
+
+Note: It currently covers England and Wales, only.
+
+https://preview.redd.it/s220a3z702wf1.png?width=566&format=png&auto=webp&s=1999caa45801a0ab216fa63e2de09cc9c6dfafaf
+
+"
+1,nkaidiy,t3_1oana21,2025-10-19 11:36:28 UTC,Small-Ad-8275,I built a project and I thought I might share it with the group,7,0,"interesting project, especially for those navigating the uk property market. your approach seems quite thorough."
+2,nkap5ns,t3_1oana21,2025-10-19 12:29:12 UTC,badgerofzeus,I built a project and I thought I might share it with the group,5,0,"Great tool. Simple but effective 
+
+Get some areas for ads on that and you’ll make a killing. Less transparent perhaps, but you could also store data for searches and monetise that as well - though once this gains popularity you’ll struggle to differentiate between users and their intent on using it unless you force sign ups… which (hopefully) defeats the point of why you’ve done this 
+
+Everyone else has gate-kept their valuations on their site because they want sign up data"
+3,nkbfb20,t3_1oana21,2025-10-19 15:05:05 UTC,NickSinghTechCareers,I built a project and I thought I might share it with the group,3,0,"Nice, great work on this! This is a perfect portfolio project for your career :)"
+4,nkbxdg0,t3_1oana21,2025-10-19 16:35:49 UTC,felipevalencla,I built a project and I thought I might share it with the group,3,0,This is actually a pretty helpful tool for anyone trying to buy or sell their property. Good job!
+5,nkdbun4,t3_1oana21,2025-10-19 20:37:29 UTC,MardyGuy,I built a project and I thought I might share it with the group,2,0,"This is really great, works well!"
+6,nkehdua,t3_1oana21,2025-10-20 00:30:10 UTC,greasytacoshits,I built a project and I thought I might share it with the group,2,1,"This is genuinely impressive work  love how you turned a personal frustration into something actually useful. The architecture breakdown is super clean too. Curious though, how accurate have you found the valuation estimates compared to something like Zoopla or Rightmove?"
+7,nkexqvt,t3_1oana21,2025-10-20 02:13:59 UTC,Dry-Event-5477,I built a project and I thought I might share it with the group,2,0,"This is a fabulous project piece that showcases many facets of data science discipline. Would love to see your project repo, too. Excellent work!"
+8,nkao5xd,t3_1oana21,2025-10-19 12:21:59 UTC,tootieloolie,I built a project and I thought I might share it with the group,5,0,"Nice project. What I'll say is that advertised prices are always higher than actual prices that people pay. So advertised prices represent what that market is asking for. 
+
+I did a google forms poll in my complex to estimate that gap, because my landlord wanted to increase my rent by 30% based on advertised prices. And what I found was the average estate agent prices were about 30% higher than what people are actually paying. Luckily, she reduced it to 15%. 
+
+But upon firther research, estate agentsare trained to inflate the prices in October to Test the market, i.e. if we ask for 50% higher than usual, will people actually fall for it. However, once they realise that no one is buying, they lower their standards.
+
+Your best option is to sign a deal before October or after their testing ends i.e. December, but you run the risk of not finding a place."
+9,nkd6iw0,t3_1oana21,2025-10-19 20:11:15 UTC,zoeyy12345,I built a project and I thought I might share it with the group,1,0,Seems not working for Scotland postcode. I think property agencies have similar models as they mentioned they have database to predict the range of reasonable selling price but they got more information. Yours definitely can benefit buyers.
+10,nkfz6kn,t1_nkehdua,2025-10-20 07:14:36 UTC,Emergency-Agreeable,I built a project and I thought I might share it with the group,2,0,"Thanks mate:)
+
+On the hold out test set on average it’s +-7% On the back testing- each month when I get the fresh readings I compare them against the existing model get a feeling how well it actually performed, +-11% on average. They are not good but neither are the big ones, the features you would need to make a proper evaluation are not available and will never be. 
+
+Zoopla and rightmove have a head start due the data they have from the listings but these data barely cover 25% of the market. For the rest we are on the boat in terms of available features. For this 25% they have the total number of bedrooms and pictures which would result in some interesting features and better trained model. Also given that as things are the asking price of house is heavily influenced by the recently sold house nearby having the most recent data is good but again that’s for a fraction of the market.
+
+Also, what I noticed is that rightmove is giving evaluation only for properties that are previously sold, which a smart move because although they don’t give estimation for everything when they do it’s well calibrated. As for Zoopla for some reason they are over evaluating every property out there, it feels that they have applied +20% clause at any estimation. 
+
+
+Also a very big problem is the erroneous entries there are properties out there in middle of nowhere that have allegedly been sold for £30m. And Zoopla quite often has missed those and gives you silly evaluations. I would say between the two of them rightmove has done a better job and they have thought about it properly."
+0,1oba336,,2025-10-20 04:01:46 UTC,AutoModerator,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",23,20," 
+
+Welcome to this week's entering & transitioning thread! This thread is for any questions about getting started, studying, or transitioning into the data science field. Topics include:
+
+* Learning resources (e.g. books, tutorials, videos)
+* Traditional education (e.g. schools, degrees, electives)
+* Alternative education (e.g. online courses, bootcamps)
+* Job search questions (e.g. resumes, applying, career prospects)
+* Elementary questions (e.g. where to start, what next)
+
+While you wait for answers from the community, check out the [FAQ](https://www.reddit.com/r/datascience/wiki/frequently-asked-questions) and Resources pages on our wiki. You can also search for answers in [past weekly threads](https://www.reddit.com/r/datascience/search?q=weekly%20thread&restrict_sr=1&sort=new)."
+1,nkfe6s6,t3_1oba336,2025-10-20 04:08:01 UTC,Small-Ad-8275,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",11,2,"the job market is a mess right now, recruiters ghost you after interviews, and it feels like you're sending resumes into a black hole. it's frustrating and exhausting."
+2,nkhg0gy,t3_1oba336,2025-10-20 18:54:40 UTC,Fit-Archer-7954,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",3,0,"I just entered this field last year from an adjacent data engineering field. I'm finding Agentic tools (copilot) have made my job 3x more enjoyable and easier. Am I alone in this?
+
+Most of the pain points for me used to be cloud CICD stuff. Now working in an AWS environment, the AWS mcp servers have made all the painful configuring waaaay easier. I feel like I get to focus on just building models :)"
+3,nkivcxb,t3_1oba336,2025-10-21 00:44:11 UTC,Conzie,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",3,1,"did a masters to transition out of my current industry and it feels like i got dumped out into a market that really sucks LOL
+
+i want to work on projects that would bolster my resume but feeling a little discouraged that it wouldn't be worth my time given the current market and that i should stick to my current role. has anyone landed an entry to mid level role recently that could give some insight as to how they got their position?"
+4,nkjwgv2,t3_1oba336,2025-10-21 04:48:12 UTC,Schatz_BimCoder,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,3,My man been looking for a role for 1year now in the UK. Anyone with a legitimate resource for remote roles?
+5,nkpbh7v,t3_1oba336,2025-10-22 01:17:17 UTC,Left_Quality_713,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,1,Are there any Data Engineering or Could Computing certificates that one could recommend? Pretty confident in my ability to use SQL but want to develop other skills within data engineering.
+6,nkxdh0y,t3_1oba336,2025-10-23 09:08:28 UTC,MiserablePineapple43,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,2,"hey! im 18 years old and just about to start uni for my bachelors in february. for someone like me who wants to work in a data oriented role, would it be recommended that i double major in data science+statistics or data science  +economics?
+
+thanks."
+7,nl4wrin,t3_1oba336,2025-10-24 13:47:53 UTC,ditalinidog,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,1,"Does anyone have experience transitioning from Data Analyst to MLE or is Data Scientist typically a necessary intermediary? 
+
+I am finishing up a DS masters this semester and have really enjoyed more of the heavier Python automation / engineering I do in my current job. I think it’s more of my skill set to be honest than statistics/math. I could transition to Data Engineering but I still want to use my ML knowledge and explore my interests in it. But at the end of the day I assume the content of the job is more important than the final title."
+8,nl9hu6x,t3_1oba336,2025-10-25 05:27:00 UTC,incuban,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"Hey everyone,
+
+I've just finished up in an IT Operations Manager role at an MSP, and throughout the role had some close interactions with the data science and data engineering teams at my customer. I'd never really worked with ""big data"" previously as such, and their work was endlessly fascinating to me. It seemed to pose a lot of interesting technical, architectural and any range of other challenges, but also have almost limitless options for integration and business improvement. Now that my role has finished, looking to the future poses interesting opportunities to maybe change trajectories slightly, and actually dive into an interesting field versus one I'm just experienced in and very good at.
+
+As to my question, as someone who has had nearly 20 years experience in support and operations, with approaching 10 years in various forms of senior or managerial (but still reasonably technically proficient), does this sub have any suggestions around some fundamentals or foundation style training I can look into, with the intention of moving to a managerial role within data science or big data more generally?
+
+Cheers!"
+9,nkhshse,t1_nkfe6s6,2025-10-20 20:11:44 UTC,postpastr_ck,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",6,1,"And thats when there are even jobs worth applying to. Past couple weeks the trickle of job postings seems to have slowed down even more, I think."
+10,nl8a1xm,t1_nkfe6s6,2025-10-25 00:21:27 UTC,ihateaccouting,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"Hey I totally get your frustration. Completely the market is so inflated it’s not even funny. In all honesty I have been applying for certifications and using these AI tools to make me stand out.
+
+These employers need to see you can add value if you can do that they will not value you. You gotta sell yourself!!!! An AI tool I have been using lately id MYLS AI. It is great resource where your test your interviewing and networking skills. Give you live feedback, gives you your faults and what you did right. 
+
+Hope this helps! If you’re interested in learning more send me a message would love to send this resource your way."
+11,nko0or9,t1_nkivcxb,2025-10-21 20:52:46 UTC,NerdyMcDataNerd,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",4,0,"I recently was a mentor for a person in a similar situation to yours. Recently, he got a job at a start-up. Here's what he is doing that I believe helped.
+
+1. He kept his current job and leveraged opportunities to do very simple, yet automated analytics processes in VBA and Excel.
+2. He networked at a lot of technical events (I went with him to a couple events as a wingman).
+3. He built a dashboard about a topic he was passionate about that he powers via a database that he has setup somewhere. He got all of his data from this website (as I recall): [https://data.worldbank.org/](https://data.worldbank.org/)
+4. He decided to go back to school (he's in Georgia Tech's OMSA program). Given that you did as well, this part you don't have to worry about.
+
+I think the combination of those things is what eventually got him some signal on his applications. Best of luck."
+12,nkxwqgw,t1_nkjwgv2,2025-10-23 11:51:59 UTC,Lady_Data_Scientist,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,0,https://www.welcometothejungle.com
+13,nkt3yy2,t1_nkjwgv2,2025-10-22 16:59:32 UTC,NerdyMcDataNerd,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"Not sure how much this would help, but check out this thread: [https://www.reddit.com/r/UKJobs/comments/1h5yf0b/companies\_that\_are\_fully\_remote/](https://www.reddit.com/r/UKJobs/comments/1h5yf0b/companies_that_are_fully_remote/)"
+14,nl87pva,t1_nkjwgv2,2025-10-25 00:06:37 UTC,ihateaccouting,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"A resource that I always recommend is NotebookLM, great for organizing notes, case studies, and project ideas — it keeps everything structured."
+15,nkroman,t1_nkpbh7v,2025-10-22 12:39:37 UTC,NerdyMcDataNerd,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,1,"For Professional Certifications, I recommend one of the big three cloud vendors:
+
+* AWS: [https://aws.amazon.com/certification/certified-data-engineer-associate/](https://aws.amazon.com/certification/certified-data-engineer-associate/)
+* Microsoft Azure/Fabric: [https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/?practice-assessment-type=certification](https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/?practice-assessment-type=certification)
+* GCP: [https://cloud.google.com/learn/certification/data-engineer/](https://cloud.google.com/learn/certification/data-engineer/)
+
+All of above offer free coursework to help you prepare.
+
+For general skill development (non-professional certifications/courses), check these out:
+
+* [https://github.com/DataTalksClub/data-engineering-zoomcamp](https://github.com/DataTalksClub/data-engineering-zoomcamp)
+* [https://learn.microsoft.com/en-us/training/courses/dp-203t00](https://learn.microsoft.com/en-us/training/courses/dp-203t00)"
+16,nkxwk0f,t1_nkxdh0y,2025-10-23 11:50:45 UTC,Lady_Data_Scientist,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",4,0,Statistics + computer science
+17,nl4x9ni,t1_nkxdh0y,2025-10-24 13:50:30 UTC,ditalinidog,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"I did a CS + economics double, I really enjoyed it but a straight up statistics or math minor/double is probably more broadly applicable. The most relevant parts of econ are econometrics and honestly using and writing about models and analytical methods for behavioral concepts."
+18,nl8pisn,t1_nl4wrin,2025-10-25 02:00:37 UTC,LycheeLogic,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,">I assume the content of the job is more important than the final title.
+
+Exactly this. I wouldn't put stock into titles, as the job descriptions vary so much by company. You can broadly split data-related roles into: analytics, engineering, and modelling. There's overlap, of course, since you can't really build a model without first analyzing the data, and whatever analysis you do, you'll need to engineer a pipeline to get it in front of your internal customers.
+
+Some companies will get their data scientists to exclusively work on stats problems (e.g. running A/B tests), while others will expect them to build ML models. In other companies, model builders will be called MLEs. Some companies don't have DE roles because they're shared by DAs and DSs.
+
+In answer to your original question, you can transition from any title to any title as long as you have the requisite skills demanded by the role."
+19,nknz1zg,t1_nkhshse,2025-10-21 20:45:07 UTC,NerdyMcDataNerd,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,0,"TLDR; Tight hiring money this time of year causes pain.
+
+Depending on where you live, the slow down of job postings may partially be due to the third fiscal quarter wrapping up for a lot of companies. Usually around the fourth quarter, budgets for hiring are already finalized, set, and almost used up. So people usually stop advertising for new jobs around this time of year (plus employees are preparing for end of year vacations and holidays). Hiring efforts usually increase post (or towards the end of) the first quarter of the following year, when people return from holiday break and more budget money comes in.
+
+The other part of it is because major corporations are continuing to be conservative with their hiring budget due to economic uncertainty. So the above reasons are exacerbated.
+
+All of this makes life suck for candidates and for Data Science teams that could **really** use some new people to take up new work."
+20,nl05l3v,t1_nkroman,2025-10-23 18:45:27 UTC,Left_Quality_713,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,0,Thank you!!!
+0,1obad7k,,2025-10-20 04:17:03 UTC,Starktony11,"How to perform synthetic control for multiple treated units? What are the things to keep in mind while performing it? Also, what python package i could use? Also have questions about metrics",9,3,"
+Hi
+I have never done Synthetic control, i want to work on a small project (like small data. My task is to find incremental effect), i have a few treatment units, have multiple units as a control (which includes some as major/anchor markets).
+
+So questions are below:
+
+1. I know basic understanding of SCM but never used it, i know you get to optimize control units for a single treatment unit, but how do you perform the test when you have multiple treatments units? Do you build synthetic for each units? 
+If yes, do you use all control units for each treatment units? Then that means hace to do same steps multiple times? 
+
+2. How do you use anchor markets? Like do you give them more weights from initial or do we need to do something about their data before doing the performance? 
+
+3. How do you do placebo tests? Do we take a control unit then find synthetic control units? And in this synthetic do we include treatment units as well (I assume no, but still wanted to confirm) 
+
+4. Lets say we want to check incremental for x metrics, do we do the whole process x times differently for each metric? Or once we have done it for one metric we can use the same synthetics for other metrics? 
+(Lets say basic metrics like revenue, conversion, ctr) 
+
+5. Which python package do we use  if there is resource on it would be great
+
+
+6. Am i missing any steps or things you believe i should be keep  in mind? 
+
+Thanks! Would be great help 
+"
+1,nkffues,t3_1obad7k,2025-10-20 04:20:51 UTC,Mobile_Scientist1310,"How to perform synthetic control for multiple treated units? What are the things to keep in mind while performing it? Also, what python package i could use? Also have questions about metrics",1,1,Check causalimpact package or geolift package. It should help you. There is a good chunk of documentation. You can combine multiple controls to build counterfactuals for comparison during the test period.
+2,nknow9j,t3_1obad7k,2025-10-21 19:57:58 UTC,BingoTheBarbarian,"How to perform synthetic control for multiple treated units? What are the things to keep in mind while performing it? Also, what python package i could use? Also have questions about metrics",1,0,"Is this a personal project or work project? If work, I would generally recommend not having a million kpis and stick to the most impactful ones as your “North Star(s)”. It turns into a fishing expedition if you have tons of kpis and then is basically same as p-hacking. As to your other questions:
+
+1. Can do it multiple ways. You can regress the mean of all treated units on individual control units, or regress each treated unit on all control units.
+
+2. I’m not sure what you mean by anchor market
+
+3. Don’t include treatment units if you’re doing a placebo test. You don’t want to regress on something that you know is likely impacted.
+
+4. I’m not sure what you’re asking here. You will have to regress each kpi individually because they will have different coefficients.
+
+5. Synthetic regression is simple enough that any regression package is fine (scikit.learn being the most ubiquitous one)
+
+6. No, but I’m not a synthetic methods master, I mostly use/have seen it used to get directional results with no real hardcore stats applied to it. It’s more like, did we move the needle, by how much, and what’s the margin of error for when some initiative is ROI negative and do we believe that it’s plausible we hit that"
+3,nkfhaov,t1_nkffues,2025-10-20 04:32:01 UTC,Starktony11,"How to perform synthetic control for multiple treated units? What are the things to keep in mind while performing it? Also, what python package i could use? Also have questions about metrics",1,0,"Hi, thanks for the response! so i do i make confer factual for each treatment unit ? 
+Like 3 states in treatment, do i build synthetic for each states?
+
+Edit- i looked it up causalimpact uses baysian approach, and geolift looked like good one but it sys it was just made for R, trying to find how to use it in python"
+0,1obn0tc,,2025-10-20 16:29:37 UTC,JimBeanery,Communities / forums / resources for building neural networks,6,3,"Hoping to compile a list of resources / communities that are specifically geared towards training large neural networks. Discussions / details around architecture, embedding strategies, optimization, etc are along the lines of what I’m looking for. "
+1,nl27bis,t3_1obn0tc,2025-10-24 01:27:31 UTC,letsTalkDude,Communities / forums / resources for building neural networks,1,0,"since you are doing this, request if you can compile a list of books as well, with attributeds like targeted audience   or level .   
+as there's a huge profit in selling stuff for ml/dl/ai people are putting up anything.   
+i'm not talking about courses, sellers are already doing that. ""m more interested in books that actually teach on the topic."
+2,nkn0gqy,t3_1obn0tc,2025-10-21 18:04:46 UTC,techlatest_net,Communities / forums / resources for building neural networks,0,0,"Great initiative! You might want to explore popular forums like DeepLearning.AI's community and r/MachineLearning on Reddit. For in-depth discussions on architecture and optimization strategies, the AAAI tutorials and resources on TensorFlow are solid options. Plus, platforms like StackOverflow have dedicated sections for neural network troubleshooting. Dive in—your neural network journey awaits!"
+3,nktn6mr,t3_1obn0tc,2025-10-22 18:30:37 UTC,Embiggens96,Communities / forums / resources for building neural networks,0,0,"If you’re interested in training large neural networks, there are several great communities and resources worth checking out. On Reddit, the r/MachineLearning community is a solid place for discussions about architectures, embeddings, and optimization techniques. The [DeepLearning.AI](http://DeepLearning.AI) community forum is another good space for learning about large-scale model training and production challenges. Conferences like ICML often host workshops on neural network training and scalability where you can follow cutting-edge research.
+
+For learning materials, OpenAI’s write-ups on training large neural networks are a good starting point for understanding data and model parallelism. Academic surveys, such as “Survey on Large-Scale Neural Network Training,” explain memory and compute scaling strategies in detail. Blogs by experienced engineers, like Jeremy Jordan’s deep dives into distributed training, offer a more practical view of how large networks are trained across multiple GPUs. If you want, I can share a list of more blogs, GitHub repositories, and mailing lists focused on embeddings and architecture discussions."
+0,1obr0ve,,2025-10-20 19:22:58 UTC,ElectrikMetriks,How many peoples' days were upset by this today?,379,20,
+1,nkhvb0d,t3_1obr0ve,2025-10-20 20:30:53 UTC,Slightlycritical1,How many peoples' days were upset by this today?,97,2,"My day was upset, but I was not."
+2,nkiowtr,t3_1obr0ve,2025-10-21 00:06:08 UTC,hybridvoices,How many peoples' days were upset by this today?,39,1,We built our stuff too well and nothing went down so I had a normal day. Absolute BS. 
+3,nkhymlr,t3_1obr0ve,2025-10-20 20:55:00 UTC,snowbirdnerd,How many peoples' days were upset by this today?,73,3,I mean I basically had the day off while the devops team was scrabbling.
+4,nkhnqj4,t3_1obr0ve,2025-10-20 19:41:26 UTC,MasterSnacky,How many peoples' days were upset by this today?,17,0,not me I had meetings all day lolllllll AAAAHHHH
+5,nkiox0o,t3_1obr0ve,2025-10-21 00:06:10 UTC,EdwardTheGood,How many peoples' days were upset by this today?,17,3,I think it affected Reddit since my upvotes and comments wouldn’t save. Or maybe it was just me.
+6,nkiqp6s,t3_1obr0ve,2025-10-21 00:16:54 UTC,pixelpheasant,How many peoples' days were upset by this today?,8,0,My Reddit streak nearly croaked. Thank goodness it's back online!
+7,nkio128,t3_1obr0ve,2025-10-21 00:00:36 UTC,DiligentMission6851,How many peoples' days were upset by this today?,5,1,Not me considering softwarw QA got outsourced in most of America lol.
+8,nkhm43r,t3_1obr0ve,2025-10-20 19:32:04 UTC,Early-Tourist-8840,How many peoples' days were upset by this today?,8,0,"As a Google shop, after the same thing in June, I empathize."
+9,nkv4lzk,t3_1obr0ve,2025-10-22 23:02:59 UTC,maiadevelez,How many peoples' days were upset by this today?,1,0,I basically twiddled my thumbs at work all day 😞
+10,nl4zp7i,t3_1obr0ve,2025-10-24 14:03:12 UTC,Bayes42,How many peoples' days were upset by this today?,1,0,It was like a grown-up snow day.
+11,nkiodao,t1_nkhvb0d,2025-10-21 00:02:44 UTC,Mutopiano,How many peoples' days were upset by this today?,18,0,Well said. Welllll said.
+12,nkiqa2n,t1_nkhvb0d,2025-10-21 00:14:24 UTC,ElectrikMetriks,How many peoples' days were upset by this today?,6,0,Hooray
+13,nkiqglj,t1_nkiowtr,2025-10-21 00:15:27 UTC,ElectrikMetriks,How many peoples' days were upset by this today?,10,0,🤣 so unfair
+14,nkiqrh3,t1_nkhymlr,2025-10-21 00:17:18 UTC,Myc0ks,How many peoples' days were upset by this today?,17,0,"Moved from DS to MLE, I was scrabbling all day. Down to a single ec2 instance running our whole service and thank god it held on"
+15,nkk2gn1,t1_nkhymlr,2025-10-21 05:39:54 UTC,Pvt_Twinkietoes,How many peoples' days were upset by this today?,6,0,Well what were they gonna do? Migrate to GCP?
+16,nkiqcot,t1_nkhymlr,2025-10-21 00:14:49 UTC,ElectrikMetriks,How many peoples' days were upset by this today?,2,0,"Lol, not a bad day!"
+17,nkiqsai,t1_nkiox0o,2025-10-21 00:17:27 UTC,Houdinii1984,How many peoples' days were upset by this today?,4,0,I couldn't comment at all. That frustrated me more than anything at work.
+18,nkiqj1x,t1_nkiox0o,2025-10-21 00:15:51 UTC,ElectrikMetriks,How many peoples' days were upset by this today?,1,0,I had a lot of issues making this post actually. Uploaded without the image at first
+19,nkiv17q,t1_nkiox0o,2025-10-21 00:42:13 UTC,cakeit-tilyoumakeit,How many peoples' days were upset by this today?,1,0,"Yeah, the app kept crashing on me"
+20,nkiqfa5,t1_nkio128,2025-10-21 00:15:14 UTC,ElectrikMetriks,How many peoples' days were upset by this today?,1,0,Touche
+0,1obvzq9,,2025-10-20 22:32:31 UTC,xCrek,Feeling like I’m falling behind on industry standards,242,77,"I currently work as a data scientist at a large U.S. bank, making around $182K. The compensation is solid, but I’m starting to feel like my technical growth is being stunted.
+
+A lot of our codebase is still in SAS (which I struggle to use), though we’re slowly transitioning to Python. We don’t use version control, LLMs, NLP, or APIs — most of the work is done in Jupyter notebooks. The modeling is limited to logistic and linear regressions, and collaboration happens mostly through email or shared notebook links.
+
+I’m concerned that staying here long-term will limit my exposure to more modern tools, frameworks, and practices — and that this could hurt my job prospects down the road.
+
+What would you recommend I focus on learning in my free time to stay competitive and become a stronger candidate for more technically advanced data science roles?
+
+"
+1,nkic3fu,t3_1obvzq9,2025-10-20 22:39:22 UTC,phoundlvr,Feeling like I’m falling behind on industry standards,271,1,"So that’s banking. I just left a bank not too long ago after a few years and… I mean it’s run by bankers. They value the number of years not the quality of experience. 
+
+If you think you’re falling behind then do projects to stay sharp and apply for other jobs."
+2,nkirrmn,t3_1obvzq9,2025-10-21 00:23:09 UTC,Ghost-Rider_117,Feeling like I’m falling behind on industry standards,111,2,"honestly dude you're in a pretty solid spot career-wise. yeah the tech stack might feel dated but here's the thing - you're getting paid well and learning the business side which is huge. 
+
+
+
+my advice? do some side projects on github to learn modern stuff (docker, git, mlops basics) and keep applying around. banks are slow movers but that stability + comp is nothing to sneeze at while you upskill."
+3,nkidm0z,t3_1obvzq9,2025-10-20 22:51:41 UTC,neo2551,Feeling like I’m falling behind on industry standards,127,1,"I was making the same income before switching to Google.
+
+I am mostly using SQL in the technical field, and that probably could be half coded by Gemini.
+
+But my added value is in knowing how to challenge the numbers and validate them, because nuance and context is still valued. The point of my comment: focus on the business impact, not the technical aspect. "
+4,nkjmeoo,t3_1obvzq9,2025-10-21 03:31:38 UTC,senorgraves,Feeling like I’m falling behind on industry standards,61,2,"I don't know why no one is mentioning it, but one of the best options for you is to stay and be the person that is driving the tech stack forward. Learn modern practices and advocate for them to your bosses. Even if they are not receptive, eventually they'll be told by someone who outranks them to modernize and suddenly you'll be the most valuable person. 
+
+Also, there is probably a team in the company using a better stack and you just don't realize it. Look for them and talk to them and maybe eventually transfer there or just use their tools to show your area The Way. 
+
+Source: I lead a small DS team in an insurance company that was way ahead of all the other data/analytics teams who were on SAS... until they all had to switch to python and cloud recently, while my teams are continuing maturing dev ops practices and learning to deliver more than just data (applications and services)"
+5,nkjf9uc,t3_1obvzq9,2025-10-21 02:45:24 UTC,Babbage224,Feeling like I’m falling behind on industry standards,20,0,"Your situation is similar to a lot of DS in non-tech, Fortune 50 companies. I was also doing a lot of SAS/Jupyter Notebooks when I was a first few years into my first role. If you’re in an area that isn’t very big on tech and concerned about your career growth, I would encourage you to get more testing, forecasting, and causal inference rather than LLM’s/NLP. You can also learn that stuff on the side and try to find mentors at work that are actively working on it"
+6,nkjvs6h,t3_1obvzq9,2025-10-21 04:42:34 UTC,Satanwearsflipflops,Feeling like I’m falling behind on industry standards,19,1,No version control 💀
+7,nkjny0w,t3_1obvzq9,2025-10-21 03:42:26 UTC,AnyMe92,Feeling like I’m falling behind on industry standards,11,0,"I’ll be honest, your job sounds swell (to me). That being said, I’d love to know where you work. There is so much hype moving so quickly it’s hard to keep up with what matters/sticks. Do passion project on the side if you’d like. Cheers"
+8,nkkh1dn,t3_1obvzq9,2025-10-21 08:11:06 UTC,Excabinet999,Feeling like I’m falling behind on industry standards,9,2,"US salaries are just absurd, lol.
+
+You would earn half in germany."
+9,nkjwr52,t3_1obvzq9,2025-10-21 04:50:34 UTC,toughtbot,Feeling like I’m falling behind on industry standards,7,2,Is jupyter notebooks outdated?
+10,nkikzvk,t3_1obvzq9,2025-10-20 23:41:16 UTC,FineProfessor3364,Feeling like I’m falling behind on industry standards,13,3,Kinda surprised jupyter nbs are used in a prod env
+11,nkkl0sy,t3_1obvzq9,2025-10-21 08:55:41 UTC,Jealous-Reality5977,Feeling like I’m falling behind on industry standards,7,1,yall dont listen… no one is answering the one question OP asked … “how to stay relevant?” … did not ask “should i stay?” or “am i in a bad situation?”
+12,nkk2uws,t3_1obvzq9,2025-10-21 05:43:36 UTC,MissThang96,Feeling like I’m falling behind on industry standards,4,0,"I hope you find a job more aligned to your wants and needs! 
+
+Additionally, can you recommend me for the role when you leave? 😏😅"
+13,nkkcho9,t3_1obvzq9,2025-10-21 07:20:53 UTC,Efficient_Role607,Feeling like I’m falling behind on industry standards,4,0,"Even with a good salary, it’s easy to feel stuck if you’re not learning modern tools. You could spend some time on Python, Git/version control, APIs, and maybe a bit of ML beyond regressions. Small personal projects or Kaggle challenges can help you stay sharp without leaving your job right away."
+14,nkkln3m,t3_1obvzq9,2025-10-21 09:02:31 UTC,AggressiveMayoEater,Feeling like I’m falling behind on industry standards,5,0,"Sounds similar to my friend who works in credit risk (pd,lgd modelling). If you work in a regulatory space like my friend, there is a demand in the management
+consultancy space with firms like Deloitte, Oliver Wyman. Many banks are moving their risk teams to these firms rather than developing in-house. You'll get more exposure and bigger salary from these organizations."
+15,nkl5rly,t3_1obvzq9,2025-10-21 12:05:00 UTC,thedarkpath,Feeling like I’m falling behind on industry standards,3,1, You must be in insurance or retail banking ?
+16,nkp2pnq,t3_1obvzq9,2025-10-22 00:24:58 UTC,Opposite_Ruin_3426,Feeling like I’m falling behind on industry standards,3,0,You make that much for just using those skills?!? WHAT?! I am so stunned right now.
+17,nkjkcv3,t3_1obvzq9,2025-10-21 03:17:41 UTC,skeerp,Feeling like I’m falling behind on industry standards,8,0,"People talk crappie about SAS, but the technplogy you are ""missing out on"" are easily acquirable skills. Enjoy your huge paycheck and focus on growing w.r.t theory, approach, etc. Down the line if this job disappears, you can learn about LLMs and apis in a few weeks."
+18,nkj3oxh,t3_1obvzq9,2025-10-21 01:35:23 UTC,bigchungusmode96,Feeling like I’m falling behind on industry standards,4,0,YoE and location?
+19,nkiclxd,t3_1obvzq9,2025-10-20 22:43:42 UTC,Small-Ad-8275,Feeling like I’m falling behind on industry standards,6,0,"consider focusing on python, version control, and machine learning frameworks like tensorflow or pytorch. side projects or kaggle competitions can help too. staying updated with industry trends through articles and online courses is beneficial."
+20,nkki3n9,t3_1obvzq9,2025-10-21 08:23:05 UTC,dillanthumous,Feeling like I’m falling behind on industry standards,2,0,Count your blessings dude.
+21,nkm56ni,t3_1obvzq9,2025-10-21 15:32:21 UTC,Thin_Original_6765,Feeling like I’m falling behind on industry standards,2,1,"If I may, I'm in healthcare where we pivot just as slowly if not slower, my plan is to save enough, be done with this career, and just coastFIRE.
+
+Below are my personal opinions and justification that you may not care about...
+
+There's no guarantee LLM can bring more value. Our SOTA is a CNN trained on embedded text. We've tried LLM since BERT with no improvement over SOTA. Maybe something will eventually be better, but I don't want to be in a position constantly needing to justify value with nothing to show for.
+
+Offshoring will continue to change work landscape. I saw offshore analysts grew into senior leadership. They have a career track when onshore is stuck as is. Even if I progress in my career, it means more early/late meetings with offshore resource, rather than managing my own team onshore.
+
+Lastly, I want to get out of perpetual learning of, or more accurately catching up on, tech tools. I've put in substantial effort in learning and setting up Kafka in our environment. Once we moved to Azure, Kafka pipeline became obsolete overnight. I can only go through so many of such cycle. In addition, it's just so much more fun to be learning about other things, like cooking.
+
+I had a good run but some time ago stopped believing in this career track."
+22,nktk5ax,t3_1obvzq9,2025-10-22 18:15:48 UTC,Aromatic-Fig8733,Feeling like I’m falling behind on industry standards,2,0,"Brother, you doing just fine😂.. as long as your current job doesn't require up skilling? You doing just fine."
+23,nkverlv,t3_1obvzq9,2025-10-23 00:02:37 UTC,Dense_Chair2584,Feeling like I’m falling behind on industry standards,2,0,Umm that's just banking. Most of the banks are restricted to linear and logistic regression due to the regulatory requirements of models being interpretable.
+24,nkj1ljr,t3_1obvzq9,2025-10-21 01:22:25 UTC,DFW_BjornFree,Feeling like I’m falling behind on industry standards,3,1,"So you work at CitiBank? 
+
+
+Everyone I know at Wellsfargo and JPM use python, scala, have internal AI tooling, etc. "
+25,nkij0rd,t3_1obvzq9,2025-10-20 23:28:33 UTC,TowerOutrageous5939,Feeling like I’m falling behind on industry standards,3,0,Damn that’s crazy
+26,nkig1lh,t3_1obvzq9,2025-10-20 23:09:03 UTC,gpbuilder,Feeling like I’m falling behind on industry standards,2,0,"Your assessment is correct and I would move toward a company with more modern tech stack if possible, it will also come with higher pay."
+27,nkj0jh7,t3_1obvzq9,2025-10-21 01:15:55 UTC,PuzzleheadedArea1256,Feeling like I’m falling behind on industry standards,1,0,"If you want to do even less, work for a large teaching hospital. Excel and SQL will move you to a directorship if you “know enough about the business” it’s BS. Focus on value."
+28,nkkot2l,t3_1obvzq9,2025-10-21 09:36:55 UTC,PetyrLightbringer,Feeling like I’m falling behind on industry standards,1,0,You don’t use version control???
+29,nkkz072,t3_1obvzq9,2025-10-21 11:12:57 UTC,sneaky_turtle_95,Feeling like I’m falling behind on industry standards,1,0,"Yet here we are in Canada trying to learn everything new to stay in the loop, and with the VP of DEAI in the company where I work basically forcing agentic AI on us.. and we barely make 90k-100k canadian dollars. I really have to leave Canada…"
+30,nkl535r,t3_1obvzq9,2025-10-21 11:59:59 UTC,Quiet_Form_2800,Feeling like I’m falling behind on industry standards,1,0,"That's actually concerning, you are just a restructuring or optimisation meeting away from a layoff
+Usually it takes some time but finally all such simple work is outsourced to a product and with GenAI it will happen sooner"
+31,nkl5k6w,t3_1obvzq9,2025-10-21 12:03:28 UTC,lowkeyfat,Feeling like I’m falling behind on industry standards,1,1,wtf where are you working making that much as a data scientist lol are you a vp?
+32,nklq307,t3_1obvzq9,2025-10-21 14:11:34 UTC,cowsmakemehappy,Feeling like I’m falling behind on industry standards,1,0,JPM? Sounds exactly like my experience at JPM haha
+33,nl38nps,t3_1obvzq9,2025-10-24 05:45:37 UTC,Little_Television81,Feeling like I’m falling behind on industry standards,1,0,"Id focus on creating things in GitHub, focusing on other projects that are creative, cutting edge. In my opinion volunteering for extra projects at work that may be outside your job scope could help too. As a disclaimer I’m not a data scientist yet but I’m at the tail end of school and here’s what I’ve been doing to build up my technical skills for interviews is 1. Continue to do extra study every day of terms, functions, concepts. Things like oh the difference between a merge, join and concat and what use cases use each. Also difference between inner, outer, right, and left joins is important too and use cases for each. Many more but I think you get the gist. 2. Volunteer for extra projects outside of your scope. Recently I have been using Python on a daily basis at my job even though I am a SR. QA Specialist right now but it has paid off creating projects in Python in my daily operations and volunteering for extra projects. The more I practice the better I will be. I’ll give you an example of how this paid off: recently was asked to help create ML model and help analysts with Python too. I couldn’t even believe I was allowed to let alone be included like a project like that but I wouldn’t have been given that opportunity at such a young time in my career (haven’t even graduated) if I didn’t make an impact with Python. Sending emails on what errors can arise and troubleshooting those errors by automatically associating them with what needs to be fixed has also helped my career a lot and helped analysts. I’ll be graduating with a TON of real world experience but what I’m trying to point out is you can apply your work to any situation if you’re willing to take on extra work you can make a huge difference, get noticed in addition to building your technical skills and putting them to use so they get ingrained in your long term memory. 
+
+In addition to all of this you can start collecting certifications. I’m collecting a bunch of data architecture ones before i graduate. Is CDMP in your horizon? That one is huge, obviously I’m not gonna be taking that one yet 😆
+
+You guys use Jupyter notebooks? I mean that is pretty decent but I feel like it’s a lot slower than other programs like spyder but that’s just a personal opinion and you may be using it because .ipynb."
+34,nkj0hb2,t3_1obvzq9,2025-10-21 01:15:34 UTC,zangler,Feeling like I’m falling behind on industry standards,1,0,"Yes, you are falling behind. These skills are...not...ideal. the market though... probably less ideal
+
+However, you can EASILY up skill and work on stuff yourself...
+
+Find something you are interested in and a new method or technique you haven't used before!"
+35,nkmgdvl,t3_1obvzq9,2025-10-21 16:30:04 UTC,babyAlpaca_,Feeling like I’m falling behind on industry standards,0,0,"I had a similar experience in my first job. Hated SAS, tried to get people to start using version control etc. I just left after a few months and never regretted it. 
+
+A lot of people here say, learn in your free time. I would never do that. It’s not worth it imao. I don’t think, the moment you die you will regret not learning about this one fancy python package. But maybe I am just European 🤷🏼‍♂️."
+36,nkqrzfu,t3_1obvzq9,2025-10-22 08:06:38 UTC,Cross_examination,Feeling like I’m falling behind on industry standards,0,0,Cry me a river. Do you want change? Drive that change. Go and do LLMs all day for $100k if you think that’s better.
+37,nksi1ts,t3_1obvzq9,2025-10-22 15:14:28 UTC,Uncovered-Myth,Feeling like I’m falling behind on industry standards,0,0,"Horror movies would be way scarier if they showed no version control instead of a ghost. NGL I guess you are definitely in a good position right now, tech skills don't mean anything without domain knowledge and you're slowly moving towards a product expert which is way more valuable."
+38,nl27e2f,t3_1obvzq9,2025-10-24 01:27:56 UTC,po-handz3,Feeling like I’m falling behind on industry standards,0,0,"I had to get a second unpaid job at a sweat equity start up to actually feel like j was learning and building again
+
+
+You will absolutely be behind the ball and at a disadvantage compared to more junior peers should you need to change employers  "
+39,nl70wle,t3_1obvzq9,2025-10-24 20:03:14 UTC,adrian__dg,Feeling like I’m falling behind on industry standards,0,0,Interesting case!
+40,nkk5npj,t3_1obvzq9,2025-10-21 06:10:35 UTC,Thin_Rip8995,Feeling like I’m falling behind on industry standards,-7,0,"You’re not behind - you’re just inside a legacy machine that prints money and resists change
+
+Don’t wait for them to modernize  
+Start building your own stack in parallel:
+
+* Git + GitHub - version control isn’t optional
+* SQL + Pandas mastery - speed + clarity wins
+* One end-to-end project with API ingestion, vector storage, and LLM prompt chaining
+* Docker or Streamlit for shipping your work cleanly
+* Bonus: build a blog or portfolio site to break down your projects like a product
+
+The job pays you to coast  
+Use that cushion to *build your next move*
+
+[The NoFluffWisdom Newsletter](https://NoFluffWisdom.com/Subscribe) has some systems-level takes on career and execution that vibe with this - worth a peek!"
+41,nkidhsw,t1_nkic3fu,2025-10-20 22:50:49 UTC,xCrek,Feeling like I’m falling behind on industry standards,48,3,"I do believe I am learning a lot here, just not technically."
+42,nkkc3fg,t1_nkirrmn,2025-10-21 07:16:38 UTC,VGBB,Feeling like I’m falling behind on industry standards,19,0,OR be ok with letting the younger people do the data and go full business side. You get paid lunches to shmooze instead of working through lunch bud 🤓
+43,nl0vx6p,t1_nkirrmn,2025-10-23 20:54:15 UTC,Cheeseycube,Feeling like I’m falling behind on industry standards,2,1,This has gotta be AI
+44,nl2i66a,t1_nkidm0z,2025-10-24 02:32:21 UTC,Quiet-Walk-9341,Feeling like I’m falling behind on industry standards,1,1,What do you now do at Google if you don’t mind sharing?
+45,nkm1lw4,t1_nkjmeoo,2025-10-21 15:13:40 UTC,arash6990,Feeling like I’m falling behind on industry standards,6,0,"It's sometimes easier said than done unless you are a VP/ director. 
+The guardrails and inertia can be huge the bigger the bank is."
+46,nkk7dk0,t1_nkjmeoo,2025-10-21 06:27:41 UTC,super-sky-4000,Feeling like I’m falling behind on industry standards,3,0,This.
+47,nkpkft4,t1_nkjvs6h,2025-10-22 02:12:02 UTC,schyler523,Feeling like I’m falling behind on industry standards,6,1,My work blocks access to GitHub. Our version control is…not good. It’s very frustrating.
+48,nkkqm4x,t1_nkkh1dn,2025-10-21 09:55:46 UTC,audioAXS,Feeling like I’m falling behind on industry standards,2,0,And in the US most people only have a Bsc degree...
+49,nl27rk4,t1_nkkh1dn,2025-10-24 01:30:08 UTC,po-handz3,Feeling like I’m falling behind on industry standards,-1,0,You guys get what you vote for
+50,nl00om3,t1_nkjwr52,2025-10-23 18:21:23 UTC,InternationalMany6,Feeling like I’m falling behind on industry standards,0,0,"It’s easily abused. 
+
+It’s often not a lot better than doing data analysis in Excel spreadsheets that get emailed around. "
+51,nkxydjs,t1_nkjwr52,2025-10-23 12:02:59 UTC,murky_pools,Feeling like I’m falling behind on industry standards,0,0,Co ask
+52,nkilnl7,t1_nkikzvk,2025-10-20 23:45:33 UTC,ChilledRoland,Feeling like I’m falling behind on industry standards,19,1,Unfortunately quite common
+53,nkj7x2s,t1_nkikzvk,2025-10-21 02:00:30 UTC,bakochba,Feeling like I’m falling behind on industry standards,8,0,"Mr took. I'm in pharma and we are also in a regulated field. We moved from SAS to R and I had to jump through major hoops to get a validated environment so we can submit our data to the FDA. 
+
+Our only python is in AWS and we can't use jupyter notebooks, validated and controlled versions only."
+54,nkjuwml,t1_nkikzvk,2025-10-21 04:35:29 UTC,cpsnow,Feeling like I’m falling behind on industry standards,5,0,"They are convenient to use, easy to set-up, good enough at small scale. For a team of 1-3 data scientists you don't need to over engineer your tools to deliver value."
+55,nkmudjw,t1_nkkl0sy,2025-10-21 17:36:19 UTC,,Feeling like I’m falling behind on industry standards,1,1,[deleted]
+56,nkl8y05,t1_nkl5rly,2025-10-21 12:27:11 UTC,xCrek,Feeling like I’m falling behind on industry standards,5,0,I’m in retail banking at a bulge bracket bank. I work on marketing models.
+57,nkm8vkw,t1_nkm56ni,2025-10-21 15:51:31 UTC,xCrek,Feeling like I’m falling behind on industry standards,3,1,I feel that I’m only 26. I definitely don’t want to be a hands-on keyboard person in the future. I just want to set myself up in the future andget out of all this debt from college.
+58,nkjl5cj,t1_nkj1ljr,2025-10-21 03:22:57 UTC,xCrek,Feeling like I’m falling behind on industry standards,5,0,No.
+59,nkl911q,t1_nkl5k6w,2025-10-21 12:27:45 UTC,xCrek,Feeling like I’m falling behind on industry standards,2,1,I am an AVP step down from VP.
+60,nkjrbsc,t1_nkidhsw,2025-10-21 04:07:46 UTC,Achrus,Feeling like I’m falling behind on industry standards,64,1,"It’s the same in healthcare.  Though as you progress in your career understanding the business side becomes more important than the technical unless the business is itself technical.  
+
+Regression is perfectly fine for financial data.  The old models still work and they work well for their use cases.  
+
+Now I’m pretty cynical towards GenAI / LLMs, but do you know how to handle OAuth2 and call a REST API?  That’s pretty much it for GenAI stuff on the technical side.  Everything else is vendor specific and is constantly changing every year it seems.  Docs from 1-2 years ago are already out dated for vendor specific tools."
+61,nkifktf,t1_nkidhsw,2025-10-20 23:05:49 UTC,Canadian_Border_Czar,Feeling like I’m falling behind on industry standards,135,2,"You're making 182k dude, and youre working at a bank.
+
+
+Have you seen what its like out there for other people in your profession? Theyre getting replaced by garbage mad libs machines."
+62,nkj7cvo,t1_nkidhsw,2025-10-21 01:57:07 UTC,bakochba,Feeling like I’m falling behind on industry standards,5,0,It's the same in pharma and other regulated fields.
+63,nl1k6s7,t1_nl0vx6p,2025-10-23 23:08:36 UTC,Ghost-Rider_117,Feeling like I’m falling behind on industry standards,1,0,lol thanks but i'm the real deal lol
+64,nl3dzu0,t1_nl2i66a,2025-10-24 06:35:15 UTC,neo2551,Feeling like I’m falling behind on industry standards,1,0,"I protect our users by preventing violent content from being surfaced, and try to catch pedophiles.
+
+Technically, I design how data should be selected for training our models and how we evaluate them.
+
+Before I was trying to prevent scammers from surfacing their offers by measuring how effective we were in our intervention (A/B testing).
+
+My main technical skills: editing config files (think of yaml with some functions), SQL, Vega-lite [and a good base around automating stuff to be more efficient], also a fair amount of willingness to call out BS on claims.
+
+But don’t take advice from me, I am among the loosers there 🤣. I am still at the same level as when I joined 3 years ago."
+65,nkqk4kz,t1_nkpkft4,2025-10-22 06:48:19 UTC,Satanwearsflipflops,Feeling like I’m falling behind on industry standards,4,0,Unacceptable tbh
+66,nkk02l2,t1_nkilnl7,2025-10-21 05:18:30 UTC,ddastana,Feeling like I’m falling behind on industry standards,5,0,"Yeah, it's pretty wild how many places still rely on Jupyter for production. It's great for prototyping but definitely not ideal for long-term projects. If you can push for better practices or at least start using version control on your own, that's a solid step toward modernizing your workflow."
+67,nkmv1c0,t1_nkmudjw,2025-10-21 17:39:23 UTC,Jealous-Reality5977,Feeling like I’m falling behind on industry standards,0,0,whats he said
+68,nkmardy,t1_nkm8vkw,2025-10-21 16:01:02 UTC,Thin_Original_6765,Feeling like I’m falling behind on industry standards,2,0,"ahh. I should've asked. We're in different life stages.
+
+In that case, I have nothing special to offer that you don't already know such as keep doing good work and try to get into transformational projects. As slow as healthcare industry moves, we still launch changes in 1-2 years interval."
+69,nklbg5h,t1_nkl911q,2025-10-21 12:43:52 UTC,lowkeyfat,Feeling like I’m falling behind on industry standards,2,1,Ok haha cause I work at a large bank and I know no one on my team makes nearly as much. Can I ask what bank or what state/city?
+70,nkncsip,t1_nkjrbsc,2025-10-21 19:02:11 UTC,Andy521109,Feeling like I’m falling behind on industry standards,7,0,"Apparently things are changing every month, and yes it’s so vendor specific and whatever your team lead wants lol"
+71,nkihnb4,t1_nkifktf,2025-10-20 23:19:43 UTC,xCrek,Feeling like I’m falling behind on industry standards,83,1,I’m not saying anyone’s situation isn’t worse than mine. I’m just here asking for advice dawg.
+72,nkjwjh6,t1_nkifktf,2025-10-21 04:48:48 UTC,WorrryWort,Feeling like I’m falling behind on industry standards,7,0,Mad libs 😂🤣😂🤣😂🤣 I know your age range
+73,nklmub7,t1_nklbg5h,2025-10-21 13:53:12 UTC,xCrek,Feeling like I’m falling behind on industry standards,4,1,I work in NYC but at one of the bulge bracket banks.
+74,nkj2y5f,t1_nkihnb4,2025-10-21 01:30:43 UTC,PlaneObject8557,Feeling like I’m falling behind on industry standards,38,1,I think you need to accept that you make real good money at a great job. You can learn stuff on your own but I wouldn’t go around thinking you’re in a bad situation at all.
+75,nklnqeh,t1_nklmub7,2025-10-21 13:58:16 UTC,lowkeyfat,Feeling like I’m falling behind on industry standards,1,0,That makes sense
+76,nkkovhs,t1_nkj2y5f,2025-10-21 09:37:39 UTC,PetyrLightbringer,Feeling like I’m falling behind on industry standards,6,1,These are also the prime jobs for automation so I wouldn’t make him think this is a safe long term bet
+77,nkl1yh9,t1_nkkovhs,2025-10-21 11:36:38 UTC,PlaneObject8557,Feeling like I’m falling behind on industry standards,8,0,"And that is exactly why it is beneficial. 
+
+They know how it is manually done rather than someone who is utilizing AI/automation to do the work for them. At the end of the day you need someone to design that and fully understand the process regardless of AI or not, which they do and will likely result in an even higher salary."
+0,1oc8xij,,2025-10-21 10:05:10 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,0,16,"Hi folks!
+
+Let's talk about Awesome lists (curated collections of resources and tools) and what's happening to them now with  LLMs like ChatGPT and Claude around.
+
+I'm constantly impressed by how quickly LLMs can generate answers and surface obscure tools, but I also deeply respect the human-curated, battle-tested reliability of a good Awesome list. Let me be clear: I'm not saying they're obsolete. I genuinely value the curation and reliability they offer, which LLMs often lack.
+
+So, I'm genuinely curious about the community's take on this.
+
+* In the era of LLMs, are traditional Awesome lists becoming less critical, or do they hold a new kind of value?
+* Do you still actually browse them to discover new stuff, or do you mostly rely on LLMs now?
+* How good are LLMs really when you don’t exactly know what you’re looking for? Are you happy with what they recommend?
+* What's your biggest frustration or limitation with traditional Awesome lists?"
+1,nkks4pf,t3_1oc8xij,2025-10-21 10:10:55 UTC,Small-Ad-8275,Do we still need Awesome lists now that we have LLMs like ChatGPT?,21,1,"llms are great but awesome lists still have value. they offer curated, trusted resources. llms can miss nuance. for specific, reliable info, i still check awesome lists. both have their place."
+2,nkkvn3q,t3_1oc8xij,2025-10-21 10:43:49 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,7,1,I don't think I've ever heard of or used an Awesome List
+3,nkm6tce,t3_1oc8xij,2025-10-21 15:40:53 UTC,The_7_Bit_RAM,Do we still need Awesome lists now that we have LLMs like ChatGPT?,3,0,I personally find LLMs to be not as reliable as searching your specific needs via Awsome-lists.
+4,nkl8hcj,t3_1oc8xij,2025-10-21 12:24:04 UTC,Trollercoaster101,Do we still need Awesome lists now that we have LLMs like ChatGPT?,2,1,LLMs are great tools if you know how to use them and what you are talking about. Knowing elements or tools of curated lists which might help us in achieving solid results is still a must to guide any LLM to what you want and how you want it.
+5,nkkrnbm,t3_1oc8xij,2025-10-21 10:06:12 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,0,0,"I'll start with what I think about this.
+
+* I'd be happy to stop using them if LLMs actually gave me what I need. When I ask about a specific tool, it's fine. But as soon as I don't know the exact name, things go downhill. The results just don't cut it for me.
+* For me, a well-structured list is a way to quickly find the right tool, or a cheatsheet, or a quality source that will have what I'm looking for.
+
+What I like about these lists:
+
+* My favorite thing is when a list has a good structure, and you can quickly jump to the right section or even a sub-section, find the resource you need, and go to it.
+* It's like a handy catalog. You come to it when you only know the general category. You go to that section, see a few options to choose from, and then it's easier to pick one or remember what you actually need.
+
+What I don't like:
+
+* Broken links. It's so annoying.
+* Just a dump of resources. Without a clear structure, it's really hard to find what you're looking for."
+6,nkkssim,t1_nkks4pf,2025-10-21 10:17:19 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,2,1,"Yeah, totally. I keep trying to use LLMs for this too, but it's hit or miss.
+
+Like, you ask for the best tool and it gives you some generic blog post that's just SEO bait. But with a random Awesome-list on GitHub, even if it's not super popular, you can see the code examples right away and see if it's actually been used by people.
+
+Until AI stuff gets better at telling deep knowledge from shallow nonsense, the lists are just more reliable.
+
+But don't get me wrong, I love LLMs for other stuff, they're awesome for explaining code or writing drafts. Just not for this."
+7,nkkw5c9,t1_nkkvn3q,2025-10-21 10:48:19 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,3,1,"Haha, fair enough! It's just a name for those curated GitHub repos like 'awesome-python' or 'awesome-machine-learning'. You've probably seen one, just didn't know the term. They were like the holy grail before LLMs for finding libraries."
+8,nklad09,t1_nkl8hcj,2025-10-21 12:36:45 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,0,"Thanks for the smart comment! Using them together seems like the right approach.
+
+You touched on an interesting paradox: LLMs are trained on these lists but don't replace them. In your opinion, is it mostly a data freshness problem, or is it something more fundamental?"
+9,nkloba8,t1_nkkssim,2025-10-21 14:01:33 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,3,1,"LLMs searching are still terrible as far as just finding some text and immediately taking it at face value and parroting it back. A big list might be verified by some to work for their specific needs, but those might be different from what someone else is trying to do, and not useful for different reasons. I don't think either LLMs or giant lists of stuff are all that good for this purpose"
+10,nkl2vpg,t1_nkkw5c9,2025-10-21 11:43:43 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,4,1,"Oh ok I've seen people post stuff like that but never used them because they just seemed full of random junk, like most 1000-in-1 compilations of things"
+11,nklt1wl,t1_nkloba8,2025-10-21 14:28:00 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,1,"That's a really interesting point about relevance - how one person's perfect resource might be useless to someone else with a different task.
+
+It makes me think about the size issue. I used to think a bigger list was always better (more resources to choose from), but you're highlighting it's more about finding the right thing for your specific need.
+
+Do you think good structure and navigation - like a clear table of contents with jump-back links - could solve the ""size problem""?
+
+What kind of navigation or organization would actually make a large list feel helpful instead of overwhelming for you?"
+12,nkl4w6b,t1_nkl2vpg,2025-10-21 11:58:34 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,1,"That's exactly the kind of frustration I was curious about.
+
+So what would actually help? Just better organization? Someone being more picky about what gets included? Or is the whole list format just worse than asking an AI directly?"
+13,nkq09i4,t1_nklt1wl,2025-10-22 03:57:22 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,2,1,Table of contents would be most helpful to people who already know what they're looking for. Maybe just good categorization? Idk it's hard to tell unless I actually were using it
+14,nkl6epb,t1_nkl4w6b,2025-10-21 12:09:38 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,2,0,"Honestly probably just that the format of a giant list of a ton of semi related things that some random person likes makes it more time consuming to try and read through rather than searching Google. Even before LLMs existed, plenty of people wouldn't want to spend the time to sift through tons of crap on the off chance there's maybe something vaguely useful to them.  
+
+So I guess all of those things - a well organized tight small list would be better for someone to browse through than a giant wall of text, but if they were looking for a specific thing they'd prob just run a search or ask an AI anyway"
+15,nkr2lja,t1_nkq09i4,2025-10-22 09:53:42 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,1,"That's a great point. A clear table of contents and smart categorization definitely help manage a large size, but there's probably a tipping point where even the best navigation can't save an overwhelmingly massive list. Finding that optimal size is the real challenge."
+16,nkr8h22,t1_nkr2lja,2025-10-22 10:45:32 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,0,"Yeah a big factor is probably is that a large list or dataset can be really good when there's something specific you're trying to find. But when you don't, then having too many options just makes it overwhelming and more likely you try nothing or just the first option. In that case a very focused list or set with good explanation and more detail is probably better."
+0,1ocenxj,,2025-10-21 14:36:08 UTC,SigSeq,Erdos: open-source IDE for data science,293,61,"After a few months of work, we’re excited to launch [Erdos](https://www.lotas.ai/erdos) \- a secure, AI-powered data science IDE, all open source! Some reasons you might use it over VS Code:
+
+* An AI that searches, reads, and writes all common data science file formats, with special optimizations for editing Jupyter notebooks
+* Built-in Python, R, and Julia consoles accessible to the user and AI
+* Single-click sign in to a secure, zero data retention backend; or users can bring their own keys
+* Plots pane with plots history organized by file and time
+* Help pane for Python, R, and Julia documentation
+* Database pane for connecting to SQL and FTP databases and manipulating data
+* Environment pane for managing in-memory variables, python environments, and Python, R, and Julia packages
+* Open source with AGPLv3 license
+
+Unlike other AI IDEs built for software development, Erdos is built specifically for data scientists based on what we as data scientists wanted. We'd love if you try it out at [https://www.lotas.ai/erdos](https://www.lotas.ai/erdos)"
+1,nklvhaw,t3_1ocenxj,2025-10-21 14:41:13 UTC,cyuhat,Erdos: open-source IDE for data science,44,1,What are the advantages if we compare it to something like positron?
+2,nkmtj0z,t3_1ocenxj,2025-10-21 17:32:24 UTC,JamesDaquiri,Erdos: open-source IDE for data science,28,3,0 chance in hell my org’s IT lets me use this unfortunately. i can’t even get positron.
+3,nkm63tf,t3_1ocenxj,2025-10-21 15:37:11 UTC,the_Wallie,Erdos: open-source IDE for data science,7,1,Does it support dev containers? 
+4,nkqqqmr,t3_1ocenxj,2025-10-22 07:54:04 UTC,Sexy_Koala_Juice,Erdos: open-source IDE for data science,6,0,That’s just vscode with extra steps. Pass
+5,nkm6mtn,t3_1ocenxj,2025-10-21 15:39:57 UTC,bringapotato,Erdos: open-source IDE for data science,5,0,"Looks awesome, gonna give it a whirl :)"
+6,nkoijmf,t3_1ocenxj,2025-10-21 22:26:54 UTC,Ordinary_Battle_3925,Erdos: open-source IDE for data science,4,1,"What advantages does it give me compared to using pycharm + anaconda?
+
+And how easy is it to integrate anaconda so that it uses all the libraries in that environment?"
+7,nkm7lsv,t3_1ocenxj,2025-10-21 15:45:01 UTC,The_7_Bit_RAM,Erdos: open-source IDE for data science,3,1,Lookes great. But how familiar would this feel for people switching from their preferred IDEs?
+8,nktyqqd,t3_1ocenxj,2025-10-22 19:27:14 UTC,RimuruW,Erdos: open-source IDE for data science,2,0,Need Homebrew installer for macOS!😋
+9,nklvr31,t3_1ocenxj,2025-10-21 14:42:41 UTC,Small-Ad-8275,Erdos: open-source IDE for data science,3,0,"solid feature set, especially for jupyter notebooks. this could be a game changer for data scientists who need a specialized ide. open source aspect is a plus."
+10,nkmyep6,t3_1ocenxj,2025-10-21 17:55:09 UTC,xte2,Erdos: open-source IDE for data science,1,1,Still not packaged for NixOS :)
+11,nknojeh,t3_1ocenxj,2025-10-21 19:56:20 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,1,"Can you make it that plots appear in the plot-view even when you use Jupyter notebook? This is the one feature that I've always wanted in Vs Code and deterred me away from using Spyder, Positron, etc."
+12,nkrmce1,t3_1ocenxj,2025-10-22 12:25:14 UTC,drip_tow,Erdos: open-source IDE for data science,1,0,That's awesome!!
+13,nku1ots,t3_1ocenxj,2025-10-22 19:41:25 UTC,RimuruW,Erdos: open-source IDE for data science,1,0,"Currently, only a few LLM providers are supported in Erdos. I hope there can be a more open and flexible way to integrate APIs. If adapting to many vendors is too cumbersome, adding support for custom OpenAI-compatible providers might be a good way to balance flexibility and workload.
+
+Many thanks to the team for your dedication to the field of data science IDEs — I’ll continue following this project closely and am really looking forward to its future development!!😋"
+14,nkwk92t,t3_1ocenxj,2025-10-23 04:30:37 UTC,DeepAnalyze,Erdos: open-source IDE for data science,1,1,"This looks interesting. I'm a big VS Code user, so it's nice that the layout feels familiar. The built-in preview mode is really handy for markdown files.
+
+I tried it on Linux and opened a normal-sized Jupyter notebook, about 50MB with a bunch of charts, and it got a bit slow. It works fine with smaller files. The IDE seems cool and I'll check it out more, but for me, it needs to work smoothly with bigger .ipynb files. I have the same issue with VS Code sometimes, but VS Code just handles it better.
+
+One thing I noticed is that the Plotly graphs didn't render for me out of the box.
+
+Not sure if it's just my machine or maybe the AppImage version.
+
+But yeah, it's a cool project, I'll follow how it develops. For now, I still prefer VS Code. Thanks for sharing."
+15,nkwt45q,t3_1ocenxj,2025-10-23 05:46:10 UTC,GullibleEngineer4,Erdos: open-source IDE for data science,1,1,Vscode clone?
+16,nl0frvw,t3_1ocenxj,2025-10-23 19:35:18 UTC,Intuitive31,Erdos: open-source IDE for data science,1,1,What’s the benefit or value prop over VS code?
+17,nl114k9,t3_1ocenxj,2025-10-23 21:20:37 UTC,xFblthpx,Erdos: open-source IDE for data science,1,1,If I commit to the shared repo does my Erdos number become one?
+18,nl5voja,t3_1ocenxj,2025-10-24 16:38:53 UTC,Extreme-Caregiver724,Erdos: open-source IDE for data science,1,0,Will give it a try!
+19,nlbsz1a,t3_1ocenxj,2025-10-25 15:54:32 UTC,Ordinary_Battle_3925,Erdos: open-source IDE for data science,1,1,"It doesn't open, I installed it normally from the .deb I have the latest version of Ubuntu and it came out normal in the apps part and that but when I open it I only have 4 processes of it left in the background and never opens"
+20,nkzfsqq,t3_1ocenxj,2025-10-23 16:41:51 UTC,VegetableFrame7832,Erdos: open-source IDE for data science,0,0,"Welcome to try DeepAnalyze at [https://github.com/ruc-datalab/DeepAnalyze](https://github.com/ruc-datalab/DeepAnalyze), the first agentic LLM for autonomous data science."
+21,nkmy0oe,t3_1ocenxj,2025-10-21 17:53:19 UTC,techlatest_net,Erdos: open-source IDE for data science,-4,1,"Erdos is checking all the right boxes for data science IDEs—AI capability tailored for notebooks, support for Python, R, and Julia, and robust plotting tools? That's a productivity trifecta! The zero-data-retention backend is an awesome flex for security-conscious users. Curious: how well does the AI handle complex joins or FTP manipulations in real-world scenarios? Either way, AGPLv3 open-source is always a win!"
+22,nklw1mp,t1_nklvhaw,2025-10-21 14:44:15 UTC,SigSeq,Erdos: open-source IDE for data science,13,2,"Actually had a whole post about this on [https://www.reddit.com/r/rstats/comments/1o86uig/erdos\_opensource\_ai\_data\_science\_ide/](https://www.reddit.com/r/rstats/comments/1o86uig/erdos_opensource_ai_data_science_ide/)
+
+In short:  
+\- Open source  
+\- More AI model flexibility  
+\- Much better AI enabled jupyter editing  
+\- In-line Qmd/Rmd execution  
+\- Julia  
+\- And about a dozen other smaller things I can list if you want :)
+
+Also, FWIW, Positron took >2 years of development to get to where it is now whereas Erdos achieved feature parity (+/- a few features) in about 2 months"
+23,nkmu6nq,t1_nkmtj0z,2025-10-21 17:35:25 UTC,SigSeq,Erdos: open-source IDE for data science,5,2,"If you send us an email at the address on our site, we could start the approval process with your IT group."
+24,nkmy85g,t1_nkmtj0z,2025-10-21 17:54:18 UTC,Training_Advantage21,Erdos: open-source IDE for data science,5,1,One good thing about VS code is that it is tolerated in fairly paranoid IT environments.
+25,nkrb709,t1_nkmtj0z,2025-10-22 11:07:13 UTC,prepend,Erdos: open-source IDE for data science,1,0,"My IT org doesn’t individually review vscode extensions so 100% chance my org allows this. 
+
+How do they even review specific plugins?"
+26,nkm7033,t1_nkm63tf,2025-10-21 15:41:53 UTC,SigSeq,Erdos: open-source IDE for data science,4,0,It will by the end of the week (and maybe by tomorrow)
+27,nkom6ag,t1_nkoijmf,2025-10-21 22:48:15 UTC,SigSeq,Erdos: open-source IDE for data science,3,1,"Re: anaconda: the python runtime discoverer will detect conda environments and give you the option of running python from them (with their packages). You can also select interpreter paths manually. If that doesn't work for whatever reason, leave us a note in the Feedback pane and we'll figure it out.  
+  
+Re: PyCharm: I haven't spent a lot of time in PyCharm, so it's probably worth just testing for yourself. Off the dome, I think pycharm is probably better if you're doing a lot of python software development or heavy database use and you have the pro plan. I think Erdos is probably better if you're doing more exploratory work with jupyter notebooks, plotting, reading documentation, running console commands, etc. Also, from what I understand, R and Julia work much better in Erdos than in PyCharm."
+28,nkm8mkz,t1_nkm7lsv,2025-10-21 15:50:15 UTC,SigSeq,Erdos: open-source IDE for data science,10,1,"From VS Code, super familiar. It's a fork so everything that works in VS Code works here (minus a few things that are Microsoft proprietary). From RStudio, also quite familiar - same shortcuts, ability to knit, preview, view help, run Qmd/Rmd in-line, etc. I'm less familiar with the Jetbrains products, but I think everything's pretty logically displayed in Erdos."
+29,nkmzvnx,t1_nkmyep6,2025-10-21 18:02:00 UTC,SigSeq,Erdos: open-source IDE for data science,4,0,We'll open a ticket :)
+30,nknu8i6,t1_nknojeh,2025-10-21 20:22:57 UTC,SigSeq,Erdos: open-source IDE for data science,3,1,Yep - you can set it to show plots just in the jupyter notebook or in both the notebook and the plots pane (it does both by default). Same thing works with the console too - you can have it put the outputs in the bottom console too in addition to the notebook (off by default). If you look at the first demo on [https://www.lotas.ai/erdos](https://www.lotas.ai/erdos) at 0:35 you can see it do this.
+31,nkwv6zz,t1_nkwk92t,2025-10-23 06:05:08 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,Thanks - that’s good to know. We took out the VS Code virtual scrolling system on notebooks because it made the view zones in the AI auto-accept tracker a nightmare to handle. But we’ll add that back in at some point and then it’ll be back to VS Code speed.
+32,nkwt6of,t1_nkwt45q,2025-10-23 05:46:48 UTC,SigSeq,Erdos: open-source IDE for data science,1,1,"Fork, yes"
+33,nl0j4ii,t1_nl0frvw,2025-10-23 19:51:49 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,"Lots of stuff related to data science: Python/R/Julia consoles at the bottom for one-off code; plots, documentation, database connections, variable and environment management on the right; an AI that can interact with all of it on the left."
+34,nl1ate0,t1_nl114k9,2025-10-23 22:13:10 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,Ha! That's pretty good - that's how we should brand the OSS contributions
+35,nlegfma,t1_nlbsz1a,2025-10-26 00:37:18 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,"If you use the app image for Linux, does that work instead? If you can’t use that, is it a permissions issue? Can you change it from the terminal? If that still doesn’t work, we can definitely follow up on the forum on our website and figure out what’s going wrong."
+36,nkmzhvl,t1_nkmy0oe,2025-10-21 18:00:11 UTC,SigSeq,Erdos: open-source IDE for data science,-1,0,"Thanks!  
+  
+The AI seems surprisingly good at complex joins. We have some demo datasets where the IDs in the two files use different formats and you have to parse the ID strings to make them match, and the AI handled it like a champ. We also ran one the other day where we had 7 different excel files in report format (multiple sheets, merged cells, big non-data headers at the top of the table, data tables that started multiple columns in, etc.) and it was able to extract out all the data into a combined, clean csv no problem.  
+  
+We haven't done a lot with AI over FTP, so I'm curious to hear how that goes if you try it."
+37,nkm9df0,t1_nklw1mp,2025-10-21 15:54:01 UTC,takeasecond,Erdos: open-source IDE for data science,27,1,"Well in posit’s defense, agenetic coding tools weren’t exactly at the level they are now two years ago.."
+38,nklwjus,t1_nklw1mp,2025-10-21 14:46:57 UTC,cyuhat,Erdos: open-source IDE for data science,3,0,Thank you for your nice answer and thr amazing project. I will take a look!
+39,nko2eux,t1_nkmu6nq,2025-10-21 21:00:56 UTC,JamesDaquiri,Erdos: open-source IDE for data science,7,1,they are stone cold dictators it’s not even worth the email chain. trust me.
+40,nksw7k1,t1_nkmu6nq,2025-10-22 16:22:37 UTC,leveragedflyout,Erdos: open-source IDE for data science,1,0,What’s the approval process like?
+41,nko4bbo,t1_nkmy85g,2025-10-21 21:10:16 UTC,mrjurassic4000,Erdos: open-source IDE for data science,1,1,Why is that? I’m familiar with VS code but didn’t know it was considered less of an IT risk.
+42,nl8iz8f,t1_nkom6ag,2025-10-25 01:18:07 UTC,Ordinary_Battle_3925,Erdos: open-source IDE for data science,1,0,"Thanks, I tried it and it's very good"
+43,nkm8ykk,t1_nkm8mkz,2025-10-21 15:51:56 UTC,The_7_Bit_RAM,Erdos: open-source IDE for data science,3,0,"That's amazing. Everything that I need, So I'll definitely be using this now."
+44,nknur1z,t1_nknu8i6,2025-10-21 20:25:14 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,1,"The issue with that is when you insert plt.show() to show the actual figure in the plot panel, it is saved twice, once from the Jupyter notebook and once from the panel so 2 figures are registered in the plot history. 
+
+Can you disable the output from the Jupyter notebook and move it exclusively to the plot panel for figures?"
+45,nkwtlob,t1_nkwt6of,2025-10-23 05:50:33 UTC,GullibleEngineer4,Erdos: open-source IDE for data science,2,1,Ah man sucks. I would pay (one time) for a good native mac app which offers superior UX. All VS code forks are slow because of Electron and dont really innovate on UX much.
+46,nkot6mf,t1_nkm9df0,2025-10-21 23:29:02 UTC,Techatronix,Erdos: open-source IDE for data science,2,0,👍🏿
+47,nkoblzf,t1_nko2eux,2025-10-21 21:47:58 UTC,SigSeq,Erdos: open-source IDE for data science,4,0,Alas...
+48,nko736m,t1_nko4bbo,2025-10-21 21:24:15 UTC,Training_Advantage21,Erdos: open-source IDE for data science,10,1,"it's a microsoft product and you can get it on the MS app store, which gives you installation without admin rights."
+49,nknvbuz,t1_nknur1z,2025-10-21 20:27:52 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,1,"I know what I'm asking is super specific and weird to be honest, but as a medical student who is overly relient on Python for all his work and being able to just look to the right at the figure without having to scroll up and down would save me quite some time."
+50,nkwva4q,t1_nkwtlob,2025-10-23 06:05:56 UTC,SigSeq,Erdos: open-source IDE for data science,1,2,https://zed.dev
+51,nkqnhzz,t1_nko736m,2025-10-22 07:21:10 UTC,Tarqon,Erdos: open-source IDE for data science,1,1,VSIX extensions are an insane security risk though...
+52,nknxqa8,t1_nknvbuz,2025-10-21 20:39:01 UTC,SigSeq,Erdos: open-source IDE for data science,1,1,"We could definitely add a plots pane only option. Are you also saying that something's getting duplicated in the plots history though? At least on my end I'm only getting one plot in the plot history per thing I run in the notebook, but if you want to send me a code snippet, I can try to figure out what's going on."
+53,nkwvh8u,t1_nkwva4q,2025-10-23 06:07:47 UTC,GullibleEngineer4,Erdos: open-source IDE for data science,1,0,"Its a text editor,  I dont think they offer a good notebook experience. 
+
+I am something along the lines of
+
+https://deepnote.com/
+
+But native and with better UX"
+54,nkwwl4e,t1_nkwva4q,2025-10-23 06:18:14 UTC,GullibleEngineer4,Erdos: open-source IDE for data science,1,1,https://github.com/zed-industries/zed/discussions/25936
+55,nkqoegt,t1_nkqnhzz,2025-10-22 07:30:14 UTC,Training_Advantage21,Erdos: open-source IDE for data science,1,0,"IT and Cyber Security are paranoid, not necessarily rational. No one ever got fired for buying MS etc."
+56,nknyl7f,t1_nknxqa8,2025-10-21 20:42:58 UTC,TheBatTy2,Erdos: open-source IDE for data science,2,2,"Unfortunately I cannot forward the code since it is for a project that is yet to be published but I can describe what I did. 
+
+I imported matplotlib, pandas and seaborn. 
+
+\-> sns.barplot(......) 
+
+\-> plt.tight\_layout()
+
+when I ran the code like this, the figure only appeared below the notebook and not in the plot panel or plot history. 
+
+\-> sns.barplot(...)
+
+\-> plt.tight\_layout()
+
+\-> plt.show()
+
+When I added the plt.show() function, the figure appeared in the plot panel and below the notebook and it was duplicated in the plot history. 
+
+Afterwards, I removed the plt.show() and re-ran the code, the figure didn't register in either plot panel or history. 
+
+Also for some reason windows flagged the app once I downloaded it, unknown publisher, probably you guys would also want to address that later down the line."
+57,nkwxywl,t1_nkwwl4e,2025-10-23 06:31:23 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,"Oh, they don’t have Jupyter notebooks yet? That’s rough"
+58,nkoc2x5,t1_nknyl7f,2025-10-21 21:50:30 UTC,SigSeq,Erdos: open-source IDE for data science,2,1,"Cool - thanks for sending this, I'll look into it. Yeah: re unknown publisher: we got the Apple auth but the Windows auth is like $1000 so we want to make sure we have enough people on it to justify the cost."
+59,nknyoqc,t1_nknyl7f,2025-10-21 20:43:24 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,0,Python v 3.12.9 for context.
+60,nkocfs2,t1_nkoc2x5,2025-10-21 21:52:26 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,1,"Thank you! 
+
+And ouch, that amount of money just to add a publisher name for windows is quite scary. 
+
+Definitely a cool tool, will be using it and recommending it to other people. Being able to link between Python and R, and the IDE working smoothly is a major + (rough experience with Positron)."
+61,nkocqwc,t1_nkocfs2,2025-10-21 21:54:06 UTC,SigSeq,Erdos: open-source IDE for data science,2,0,"Love to hear, thanks!"
+0,1ocgpac,,2025-10-21 15:54:24 UTC,nullstillstands,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,16,10,
+1,nkme7hu,t3_1ocgpac,2025-10-21 16:18:55 UTC,Iron-Over,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,22,1,"The AI excuse, being used to cover up over hiring and mismanagement."
+2,nkp9q9u,t3_1ocgpac,2025-10-22 01:06:42 UTC,Pvt_Twinkietoes,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,5,2,"TLDR:
+
+>The Bottom Line
+>AI will eventually reshape work — but right now, it’s reshaping press releases.
+
+>Behind every “AI-driven restructuring” headline, there’s often a cost-cutting decision wearing a high-tech disguise.
+
+>So the next time a company blames AI for layoffs, take it with a grain of salt. There’s more to tech layoffs than meets the eye."
+3,nknc430,t3_1ocgpac,2025-10-21 18:59:02 UTC,TheTresStateArea,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,6,0,"I couldn't figure it out. Either its embracing innovation or ""couldn't be reskilled"""
+4,nl96269,t3_1ocgpac,2025-10-25 03:52:55 UTC,VegetableFrame7832,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,1,0,What about the real user experience?
+5,nknspjv,t1_nkme7hu,2025-10-21 20:15:52 UTC,ThenExtension9196,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,7,1,Tbh I don’t think they care much about covering that up. Shareholders love hearing a simple “streamlining operations”.
+6,nlcqutb,t1_nkp9q9u,2025-10-25 18:49:27 UTC,Deto,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,2,0,Glad this is finally being reported. So many ne s outlets just taking companies at their word with this BS over the last few years
+7,nl26o48,t1_nkp9q9u,2025-10-24 01:23:46 UTC,letsTalkDude,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,1,1,ai will do a lot of things but cost cutting is not one of them.
+8,nl26jbv,t1_nknspjv,2025-10-24 01:23:00 UTC,letsTalkDude,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,1,0,"throwing people out in the name of ai , lean shows investors that company has figured out ai usage. they are expecting bottom lines to improve. not sure, how long can they pull this off !"
+9,nl2g0zb,t1_nl26o48,2025-10-24 02:19:27 UTC,Pvt_Twinkietoes,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,1,1,"That's not true, yes there's varying levels of things we can automate and there are varying levels of cost associated to each. 
+
+Human labour comes with monetary cost - pay, replacement for sick days off, insurance, paid leave etc, and non-monetary which can be difficult to price - how one person affect the other's morale in the team. We can achieve a net lower cost by removing human labour.
+
+We have automated lots of things before - surveillance, defect detection etc, and we don't do them for fun. It's either it is a total cost reduction of net increase in productivity which leads to net output."
+10,nl2s0tb,t1_nl2g0zb,2025-10-24 03:35:27 UTC,letsTalkDude,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,2,0,">  
+net increase in productivity which leads to net output.
+
+yes this will definitely happen. 
+
+your though process is excellent. you have counted team dependencies, collaboration etc. i like it.   
+for calculating AI costs we need a similar approach. cost of energy, inflation of energy prices (this increase is not limited to the corporation using AI but to the other strata of society as well), impact on prices of products of those industries.   
+AI is not going to be difficult in terms of use cases or implementation but in terms of sustainability and cost."
+0,1od5zca,,2025-10-22 11:45:51 UTC,appleciderv,What’s next for a 11 YOE data scientist?,223,79,"Hi folks,
+Hope you’re having a great day wherever you are in the world.
+
+Context:
+I’ve been in the data science industry for the past 11 years. I started my career in telecom, where I worked extensively on time series analysis and data cleaning using R, Java, and Pig.
+
+After about two years, I landed my first “data scientist” role in a bank, and I’ve been in the financial sector ever since. Over time, I picked up Python, Spark, and TensorFlow to build ML models for marketing analytics and recommendation systems. It was a really fun period — the industry wasn’t as mature back then. I used to get ridiculously excited whenever new boosting algorithms came out (think XGBoost, CatBoost, LightGBM) and spent hours experimenting with ensemble techniques to squeeze out higher uplift.
+
+I also did quite a bit of statistical A/B testing — not just basic t-tests, but full experiment design with power analysis, control-treatment stratification, and post-hoc validation to account for selection bias and seasonality effects. I enjoyed quantifying incremental lift properly, whether through classical hypothesis testing or uplift modeling frameworks, and working with business teams to translate those metrics into campaign ROI or customer conversion outcomes.
+
+Fast forward to today — I’ve been at my current company for about two years. Every department now wants to apply Gen AI (and even “agentic AI”) even though we haven’t truly tested or measured many real-world efficiency gains yet. I spend most of my time in meetings listening to people talk all day about AI. Then I head back to my table to do prompt engineering, data cleaning, testing, and evaluation. Honestly, it feels off-putting that even my business stakeholders can now write decent prompts. I don’t feel like I’m contributing much anymore. Sure, the surrounding processes are important — but they’ve become mundane, repetitive busywork.
+
+I’m feeling understimulated intellectually and overstimulated by meetings, requests, and routine tasks.
+Anyone else in the same boat? Does this feel like the end of a data science journey? Am I far too gone? It’s been 11 years for me, and lately, I’ve been seriously considering moving into education — somewhere I might actually feel like I’m contributing again."
+1,nkrhukx,t3_1od5zca,2025-10-22 11:55:50 UTC,Mobile_Scientist1310,What’s next for a 11 YOE data scientist?,153,1,Same here. Principal level and now confused on what I have to do next. AI made all the other work meaningless tbh. Even stakeholders don’t understand how much hard work goes into building models as they think AI can make it easy and we aren’t putting enough effort.
+2,nkrn07z,t3_1od5zca,2025-10-22 12:29:29 UTC,ghostofkilgore,What’s next for a 11 YOE data scientist?,56,3,"Similar YOE. The bulk of my experience is developing, deploying, and iterating on ""traditional ML models"". I've zero interest in becoming a prompt engineer working on whatever hair brained scheme some product person wants to point a chatbot at this week. And I don't really care how many people tell me ""it's the future"".
+
+The models I develop generate eye-watering amounts of money. I'll take the bet that there'll always be someone who's interested in doing that while the AI bullshit hype settles down."
+3,nkrif60,t3_1od5zca,2025-10-22 11:59:37 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,81,2,"Come join the Causal Machine Learning side.
+
+Uses the same data science skills but for causation, not prediction."
+4,nksgute,t3_1od5zca,2025-10-22 15:08:38 UTC,jiujitsugeek,What’s next for a 11 YOE data scientist?,19,1,"Staff machine learning engineer here. My company is obsessed with agentic AI just like everyone else.  I’m now on a new team that’s mainly focused on delivering RAG chatbots and building an agentic AI framework for the company. I miss creating traditional models. That said, it looks like most employers now want data scientists to be able to develop chat bots and agents, so it feels good to be developing in-demand skills. I’m just riding the wave while it lasts."
+5,nkrki4d,t3_1od5zca,2025-10-22 12:13:27 UTC,in_meme_we_trust,What’s next for a 11 YOE data scientist?,55,1,"The job has changed. 
+
+In all reality, the very technical modeling portion of the job (experimenting with ensemble techniques to squeeze out addl performance) was always ripe for automation.   
+
+In reality, more often than not, a simple tree based regression / classifier can solve most typical F500 DS problems. This has kinda been the case for a while.
+
+At this point w/ LLMs - the coding portion of the job is significantly streamlined.  
+
+I do feel like the field as a whole has peaked and will become more niche over time. 
+
+I would personally ride out the “AI” hype as long as you can - with the goal of solving problems to create value, and just call it “AI” regardless of the technical solution.
+
+This field in the future is going to look a lot less similar than it was during peak hype like 10 years ago.
+
+There will always be value in data driven projects. The technical work will just become more automated away and our value comes from being able to drive it"
+6,nkrgu9l,t3_1od5zca,2025-10-22 11:48:59 UTC,Small-Ad-8275,What’s next for a 11 YOE data scientist?,8,1,"maybe try shifting to a different industry or role. education sounds interesting. sometimes, a change in focus helps with feeling stagnant. consider consulting too. fresh projects, less routine."
+7,nkrslxe,t3_1od5zca,2025-10-22 13:02:53 UTC,zebutto,What’s next for a 11 YOE data scientist?,6,0,"I'd also recommend a change in scenery. My work was shifting this direction a few years ago (at 7 YOE), and I decided to start my PhD and switch to the research ladder. It's pretty open-ended, if you have some topics you're interested in, but it's a grind.
+
+There are also many research engineer/scientist positions available for MS holders...or you could specialize in a specific area like MLE, computer vision, NLP, casual modeling, speech/audio, etc. Consider more education to target the specific jobs (MS, certification, online courses, read a textbook.)
+
+Or just apply your skills to a new industry. Education, healthcare, non-profit, automotive, media, agriculture, retail...wherever you feel you can make an impact and the problem set matches your interests."
+8,nktqpnh,t3_1od5zca,2025-10-22 18:47:56 UTC,Ghost-Rider_117,What’s next for a 11 YOE data scientist?,2,0,"honestly sounds like burnout more than ""end of the journey"" - totally valid after 11 years. education could be awesome if you enjoy teaching, but maybe take a break first? sabbatical or something to reset. ive seen people in similar spots find new energy just switching industries or going to a smaller company where you can actually see impact. the AI hype is real tho so dont let that make you feel like you're falling behind"
+9,nkriqit,t3_1od5zca,2025-10-22 12:01:45 UTC,tits_mcgee_92,What’s next for a 11 YOE data scientist?,13,3,"Why do you have to feel like you’re contributing at your job? It’s just your job - so ride the wave for that paycheck! I get how you feel, however. 
+
+There’s many volunteer opportunities that you could use your data science skill for. I even used basic data analytics to help my local animal shelter to build a heat map of abandoned dogs/cats, areas of intake, etc.
+
+In the meantime, maybe look into something like that?"
+10,nkui8vo,t3_1od5zca,2025-10-22 21:00:04 UTC,Visionexe,What’s next for a 11 YOE data scientist?,3,0,Welcome to the club. If you ask me the ML business as we knew it is mostly dead. Completely replaced with LLM bullshit. 
+11,nksk3xr,t3_1od5zca,2025-10-22 15:24:29 UTC,gabya06,What’s next for a 11 YOE data scientist?,2,0,"Same here - 10 YOE and I’m in the same AI boat as everyone else. I’m just riding it out and trying to learn as much as I can as I go along. Is it as satisfying as actual ML? Not for me. But, I feel like now is a good time to shift a bit and maybe learn about deployment as well. 
+I am also trying to continue working on personal ML projects that I find interesting, just in case I ever get the chance to work on actual DS/ML projects again🥺. Until then it’s RAG chatbots, prompts, custom gpts, V0 demos and trying to not forget how to code."
+12,nksptoz,t3_1od5zca,2025-10-22 15:51:36 UTC,varwave,What’s next for a 11 YOE data scientist?,2,0,"My thoughts are that it’s all classic business hype following. Businesses hired too many people who weren’t qualified to perform both predictive analytics and inference. Furthermore, not every business needs an applied statistician as garbage data in means garbage data out. Results for a fancy power point perhaps weren’t creating impact for every organization 
+
+They found their limits and now can swing back the pendulum to find new limits. AI is a way to push it back and hire cheaper employees with less experience. It makes investors happy too 
+
+The really interesting work is R&D or software engineering…which was traditionally true before the data science hype. A biostatistician or SWE probably aren’t getting replaced by an AI agent creator, but the data analyst without serious dev skills or research credentials might"
+13,nksxs4x,t3_1od5zca,2025-10-22 16:30:14 UTC,Naive_Expression_972,What’s next for a 11 YOE data scientist?,1,2,"Similar YOE.
+
+Data science in the form it was assumed to be sexy, is practically dead ! But problem solving is NOT.
+
+I remember my kaggle days when most of us DS were coming from non-comp science or non engineering background. The reason for that was we were able to think laterally with data, not the usual way programming works and scales. It involved a lot of experimentation and then hitting the right chord for business with the models. As someone mentioned in another thread, it was ripe for automation since the AutoML days. Now it's not going back and most LLMs are capable of giving you high quality output for predictions/code with simple prompts. Even prompt engineering got automated before it could barely become a real job giving folks an illusion of skill for a brief period. 
+When we were using xgboost/NNs, we were doing what linear regression couldn't. Now everything has leveled up and we ought to do what LLMs can't. That' s what problem solvers are supposed to do, solve hard problems -> automate it -> solve even harder problems. 
+
+In the beginning of GenAI I spent a lot of time with RAG, chatbots and prompts. It was very gloomy, non stimulating and mostly aiming in dark. Then over the time as things shifted, there was a realisation that yes there is a huge GenAI bubble but we can't deny value as well. These LLMs do contain a lot of raw power but only if harnessed properly ( instead of wasting in gimmicky agents and RAGs). These models are now almost plateaued in performance, which makes ground ripe for data scientists of new age to build on top of it. Use it as sklearn on super steroids. We were supposed to bring value to business problems and model training happened to be a way out a few years back, now it's LLM ( be it super large or quantised edge version).
+Companies have started to realize that LLM based apps are good for Demo but far from nuance of reality, hence it opens doors for new realities. Things we never thought could be solved with traditional ML (like ARIMA/ yolo/bert models) now seems within reach. Our job as a data scientist would be to make that happen in a predictable and certain way. Maybe a Data scientist is not even the right word for this new role.
+
+Unless you are hell bent on playing with structured data and statistics in old style like an obsessed fortan programmer, the future looks very promising. Until the dust settles on GenAI agents, it will be hard to find that right job role as even those who are looking for the right problem solvers, are themselves clueless about how to hire/find them. 
+Yes, sadly, my current job keeps me busy with noisy meetings and prompting which pays well, I keep on working on side projects for my intellectual stimulation and I am hopeful with that.  🥂"
+14,nks2dln,t3_1od5zca,2025-10-22 13:56:24 UTC,Trick-Interaction396,What’s next for a 11 YOE data scientist?,1,0,I feel the same. I’m taking a wait and see approach to see how AI shakes out.
+15,nksqf1o,t3_1od5zca,2025-10-22 15:54:25 UTC,13ass13ass,What’s next for a 11 YOE data scientist?,1,0,"There’s just too much overhang with GenAI right now with adoption gap and increasing capabilities. You gotta wait it out for a while. When the dust clears it will be easier to find what’s needed at the intersection of difficult, business relevant, and data centric problems and projects."
+16,nktic9e,t3_1od5zca,2025-10-22 18:07:04 UTC,The_7_Bit_RAM,What’s next for a 11 YOE data scientist?,1,0,You can start teaching young data science enthusiasts how to pursue this career too. This would help a lot of people.
+17,nkurfqb,t3_1od5zca,2025-10-22 21:47:28 UTC,OrganizationDry7596,What’s next for a 11 YOE data scientist?,1,0,"They will play with new toys for a while and get bored. I mean it's hype. When I was ""talking with my computer"" back in 2003 or something, using some primitive local app some guys were thinking I was nuts... I mean remember your place on a curve. Nobody from outside the club will understand"
+18,nkut9rn,t3_1od5zca,2025-10-22 21:57:24 UTC,BrisklyBrusque,What’s next for a 11 YOE data scientist?,1,0,"You like to code and do applied science. Maybe applied scientist, work for a software nonprofit, help develop some open source software, clinical trials, bioinformatics, insurance, etc?
+
+The obsession with LLMs is a poison, though. You will never escape it completely"
+19,nkvbqnf,t3_1od5zca,2025-10-22 23:44:37 UTC,Khaldon_MK,What’s next for a 11 YOE data scientist?,1,0,I am almost new in the data science field and when I read the post I feel fearing from tech industry. before I have some experience in web development and I didn't get a job. I transitioned to data science. I don't actual what we will do even the jobs began to be more competitive from before.
+20,nkzm054,t3_1od5zca,2025-10-23 17:11:25 UTC,Good-Impress2385,What’s next for a 11 YOE data scientist?,1,0,"I am currently a data analyst, graduated college 2021. Most of my experience is client facing within project management/analytics department, but I’m learning SQL to broaden my technical skills since I already have some soft business skills and experience drawing and presenting insights to clients. 
+
+Is it silly to pursue data science? I would like to take data analytics a step further into data science so that I can be closer to engaging projects and problems, but I still very much enjoy looking at data and providing insights in regard to business strategy.
+
+I appreciate any and all feedback!"
+21,nl00l2h,t3_1od5zca,2025-10-23 18:20:56 UTC,gp_11,What’s next for a 11 YOE data scientist?,1,0,"I'm in a similar boat. Working on building ""custom ai agents"" to make stakeholders happy. I'm honestly riding the wave as my priority is to keep making money for my family. 
+
+The situation has gotten into the too big to sustain category and I am cautiously treading the situation."
+22,nl0x1wv,t3_1od5zca,2025-10-23 20:59:51 UTC,ZealousidealKey7736,What’s next for a 11 YOE data scientist?,1,0,"This doesn’t sound like the end of your data science journey. It sounds like the moment it is evolving into something deeper.
+
+You have lived through the golden age of data science, when curiosity and craft mattered more than compliance and corporate buzzwords about AI. What you are feeling now is not just burnout. It is the tension between mastery and meaning. 
+
+Education, whether that means teaching, mentoring, or creating better ways for others to learn data, might actually be a perfect evolution rather than a detour. The skill that got you here, translating complexity into clarity, is the same one that makes great educators and thoughtful leaders. You do not have to leave tech entirely. You could lead internal learning programs, create open source tutorials, mentor early career analysts, or teach experimentation and causal inference in a more applied and human-centered way.
+
+Maybe this is not the end of your journey. It may be the point where your expertise stops chasing novelty and starts shaping understanding.
+
+I know that my professors in college taught me to love learning rather than brainlessly use something. It made all the difference for me."
+23,nl1518w,t3_1od5zca,2025-10-23 21:41:23 UTC,Traditional_Main_559,What’s next for a 11 YOE data scientist?,1,0,12 yoe
+24,nl95tpq,t3_1od5zca,2025-10-25 03:51:12 UTC,VegetableFrame7832,What’s next for a 11 YOE data scientist?,1,0,Good topic and article!
+25,nkw81dt,t3_1od5zca,2025-10-23 03:01:58 UTC,bjoerndal,What’s next for a 11 YOE data scientist?,1,0,"Learn the new tool, and lean into learning another skill set. Add to what you know.
+Wanna do education? Cool go for it
+Learn how to teach
+Or move into a hybrid role at work. Look for opportunities to apply what you know. AI gives you so much flexibility to get started quickly. And then you can apply all the rigor and analytical skills from data science too"
+26,nksw8jy,t3_1od5zca,2025-10-22 16:22:45 UTC,Thin_Rip8995,What’s next for a 11 YOE data scientist?,-7,1,"you’re not done with data science - you’re done being a glorified API wrangler babysitting hype decks
+
+this is the *perfect* time to pivot from execution to leverage  
+3 solid next moves:
+
+1. build an internal product or automation layer that makes you obsolete
+2. package your IP into a course, coaching, or toolset for junior teams drowning in prompt soup
+3. go independent and solve real business problems with a scoped service, not headcount
+
+you’ve got compounding knowledge most ppl will never touch  
+the trap is thinking you’re “far too gone” when you’re actually at the leverage stage
+
+[The NoFluffWisdom Newsletter](https://NoFluffWisdom.com/Subscribe) has some systems-level takes on career clarity and attention that vibe with this - worth a peek!"
+27,nkrin8j,t3_1od5zca,2025-10-22 12:01:08 UTC,TaiChuanDoAddct,What’s next for a 11 YOE data scientist?,-12,3,"I mean, I hate to say it, but this is what we've been talking about when programmers and scientists kept saying ""GenAI can't replace us"" and we've kept answering ""but it can't hurt you!""
+
+The simple reality is that this isn't 2022 anymore. GenAI is getting better and better and AgenticAI is taking off. Companies are adopting en masse. And there ARE guardrails, safety nets, monitoring and tracking metrics, etc. 
+
+Your company is right to be asking why you can't move in those directions and ""sorry we haven't tested it"" isn't really a valid answer. It doesn't sound like you have any plans to do so. You're not staying current in how the field works and it is leaving you behind it feels like."
+28,nkrjnit,t3_1od5zca,2025-10-22 12:07:53 UTC,Fast_Hovercraft_7380,What’s next for a 11 YOE data scientist?,-8,0,"Maybe try to apply at frontier AI research labs like OpenAI, Anthropic, Google Deepmind, xAI, Meta Superintelligence Labs, or Cohere and see if you pass."
+29,nkrgmp7,t3_1od5zca,2025-10-22 11:47:32 UTC,,What’s next for a 11 YOE data scientist?,-6,2,[deleted]
+30,nks6shy,t3_1od5zca,2025-10-22 14:18:55 UTC,HarshVardhanSolanki,What’s next for a 11 YOE data scientist?,-2,0,Similarly Data Science is a statistical question?
+31,nks8qjh,t3_1od5zca,2025-10-22 14:28:40 UTC,velobro,What’s next for a 11 YOE data scientist?,-4,0,High school?
+32,nkrin8a,t1_nkrhukx,2025-10-22 12:01:08 UTC,appleciderv,What’s next for a 11 YOE data scientist?,61,1,"We could just go back to traditional ML. I’m sure it’s still around and there are teams hired to do it. At least in traditional ML, the benefit is more clear cut and time tested.."
+33,nkrocwq,t1_nkrn07z,2025-10-22 12:38:02 UTC,appleciderv,What’s next for a 11 YOE data scientist?,18,0,100% with you. I’m also just waiting for this GenAI bullshit to settle down and some of us can go back and do some real work.
+34,nks7jyz,t1_nkrn07z,2025-10-22 14:22:45 UTC,itsallkk,What’s next for a 11 YOE data scientist?,8,1,The AI bullshit is too large to be ignored. It is so difficult to find a traditional data science role in recent job descriptions. Hope the hype settles down sooner as the struggle is real if you are jobless.
+35,nks2sdx,t1_nkrn07z,2025-10-22 13:58:31 UTC,plhardman,What’s next for a 11 YOE data scientist?,3,0,Same. Sticking to the basics and keeping it simple has been the name of the game for me for many years now. It’s worked very well and I don’t see that changing
+36,nkrjves,t1_nkrif60,2025-10-22 12:09:20 UTC,GioRoggia,What’s next for a 11 YOE data scientist?,42,2,Isn't that statistics? Honest question.
+37,nkypb4v,t1_nkrif60,2025-10-23 14:33:15 UTC,RecognitionSignal425,What’s next for a 11 YOE data scientist?,2,1,"Am I the only one feeling everyone just spam 'Causal' as hot trend the same as agentic AI? There're associated costs of causal study as well. The output of causal study is an 'estimated' number, often hard to interpret and trust."
+38,nksi08y,t1_nksgute,2025-10-22 15:14:15 UTC,selfintersection,What’s next for a 11 YOE data scientist?,5,1,At staff level don't you have more say over what you work on? Are you choosing to stay on the chatbot team?
+39,nkrn0gx,t1_nkrki4d,2025-10-22 12:29:31 UTC,felipevalencla,What’s next for a 11 YOE data scientist?,18,1,"Traditional ML is part of AI anyway, so I agree. Just rebrand it :)"
+40,nkribwx,t1_nkrgu9l,2025-10-22 11:59:00 UTC,appleciderv,What’s next for a 11 YOE data scientist?,6,1,"Yeah, I’m leaning more toward education these days. The value alignment feels stronger — helping people learn and grow, rather than adding to the pile of AI fluff."
+41,nkrtge4,t1_nkriqit,2025-10-22 13:07:42 UTC,Leather_Power_1137,What’s next for a 11 YOE data scientist?,15,0,">Why do you have to feel like you’re contributing at your job? It’s just your job - so ride the wave for that paycheck! I get how you feel, however. 
+
+If you're not actually contributing it's really hard, or impossible, to advocate for pay raises or promotions. There's also the risk that someone else might notice you're not contributing and then you're in the next round of layoffs..."
+42,nksgh2k,t1_nkriqit,2025-10-22 15:06:46 UTC,selfintersection,What’s next for a 11 YOE data scientist?,5,0,">Why do you have to feel like you’re contributing at your job? It’s just your job - so ride the wave for that paycheck!
+
+
+Because I prefer not to do bullshit for 8 hours every day. It's mind numbing."
+43,nks9kdy,t1_nkriqit,2025-10-22 14:32:47 UTC,normalisnovum,What’s next for a 11 YOE data scientist?,7,0,"Tell me you’ve never been laid off, without telling me you’ve never been laid off"
+44,nkwpe1r,t1_nksxs4x,2025-10-23 05:12:59 UTC,norfkens2,What’s next for a 11 YOE data scientist?,2,1,"Thanks for your optimistic comment.
+
+If I may I ask where do you see most benefit for agentic AI? Are there specific usecases you could name for which agentic AI was particularly suitable?"
+45,nkysolx,t1_nksxs4x,2025-10-23 14:49:47 UTC,Intuitive31,What’s next for a 11 YOE data scientist?,1,1,What’s your current role now? What does your job duty look like? Are you full on AI engineering now?
+46,nkyfn4c,t1_nksw8jy,2025-10-23 13:44:19 UTC,brezovsky,What’s next for a 11 YOE data scientist?,1,0,"Solid points! I like the idea of packaging your experience into a course or toolset. There’s definitely a gap for more structured guidance in this AI-dominated landscape, especially for juniors. Plus, going independent could really let you flex those problem-solving skills without the corporate noise."
+47,nkrktkg,t1_nkrin8j,2025-10-22 12:15:30 UTC,Drakkur,What’s next for a 11 YOE data scientist?,12,0,"Except the agentic stuff barely works well and it’s all blown out of proportion. This is from someone who works side by side with a team that does a ton of GenAI implementations for companies and considered very good at it. 
+
+Internal search has proven to be effective and a value driver, agentic seems to be dubious at best.
+
+Didn’t Karpathy recent change his stance on agentic taking over high technical work? It will probably never get good enough using LLMs as the base architecture."
+48,nkrpd3u,t1_nkrin8j,2025-10-22 12:44:08 UTC,plhardman,What’s next for a 11 YOE data scientist?,4,0,"Respectfully, I disagree. I’ve been in this game a long time (~15 years) at both large and small companies. During any hype cycle — and make no mistake, we are in an AI hype cycle — there are prescriptive calls from business folks for scientists and engineers to use the new hotness. That doesn’t mean they should immediately say yes. In fact, in my experience the vast majority of those sorts of suggestions are well-intentioned nonsense. It’s incumbent upon senior folks (like OP) to go a level deeper and define the actual business problem that’s needing to be solved. I bet you it can be solved more cheaply and easily with classical data science methods than with AI. The downside is it won’t give you something to blog about I guess."
+49,nkriza2,t1_nkrin8j,2025-10-22 12:03:23 UTC,appleciderv,What’s next for a 11 YOE data scientist?,2,0,Fair 🫠
+50,nkrgwdf,t1_nkrgmp7,2025-10-22 11:49:23 UTC,appleciderv,What’s next for a 11 YOE data scientist?,8,1,This sounds like a GenAI bot… 😩
+51,nkrgq8q,t1_nkrgmp7,2025-10-22 11:48:13 UTC,swiftninja_,What’s next for a 11 YOE data scientist?,0,1,Indian?
+52,nkritqm,t1_nkrin8a,2025-10-22 12:02:21 UTC,Mobile_Scientist1310,What’s next for a 11 YOE data scientist?,32,1,We do that a lot today. My team does classic ML work but my manager expects AI to complete it faster. Little does he know it’s very inconsistent
+53,nkvc60o,t1_nks7jyz,2025-10-22 23:47:05 UTC,ZealousidealKey7736,What’s next for a 11 YOE data scientist?,2,0,yes how does one strike the balance?
+54,nkrp950,t1_nkrjves,2025-10-22 12:43:28 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,37,1,"I mean you need stats whenever you have randomness/noise. 
+
+But yes traditionally, it was exclusive to Economics /statistics side ( Potential outcomes framework) where they exclusively use linear regression for everything.
+
+But in the last 10 years, people have been using machine learning as well, because linear regression can't exploit 10,000 covariates and big data. And it's not a simple replace the linear part with a random forest kinda job. See Meta learners and Double Machine learning.
+
+And a lot of these latest techniques require a very strong foundation in data science, i.e. hyperparameter tuning, feature engineering, time series prediction etc."
+55,nkrskcm,t1_nkrjves,2025-10-22 13:02:38 UTC,SpaceButler,What’s next for a 11 YOE data scientist?,9,1,It's all just statistics.
+56,nkyqp4m,t1_nkypb4v,2025-10-23 14:40:05 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,2,1,"If it's not done properly, it can definitely impact trust. And Yes it can cost a lot to run AB tests and have control groups. So it's very important to be clear upfront with the decision makers about what assumptions are they comfortable to make.
+
+But trust me on this, the impact it has can be massive.
+It lets you know the profit uplift that a feature has, lets you understand how your customers react to a treatment, which type of customers react positively or negatively.
+
+At the end of the day, you know if your decisions are good/bad and why. And this is gold if you want to make better decisions."
+57,nksjpxv,t1_nksi08y,2025-10-22 15:22:37 UTC,jiujitsugeek,What’s next for a 11 YOE data scientist?,5,0,"It’s essentially a consulting team—doing projects requested by the rest of the company. The problem is that AI agents are requested more than anything else at the moment. Part of that is because these teams easily get approval for AI projects due to the current hype, but still have a lengthy approval process for non-AI projects. 
+
+If all I did was creating chatbots I’d get bored quickly. But we’re actually developing the company’s AI framework. We’re developing infrastructure, creating a Python library of tools to provide the AI agents, writing the company’s AI roadmap, etc. That work has been pretty interesting, and given the influence of the team it’ll look fantastic on my resume."
+58,nkro8eh,t1_nkrn0gx,2025-10-22 12:37:16 UTC,in_meme_we_trust,What’s next for a 11 YOE data scientist?,25,2,"Same crap we did when “machine learning” was the buzzword of the day. We would call linear / logistic regression / statistical testing ML for the purposes of PowerPoint slides 😉 
+
+“Big data” was the hype before that"
+59,nkrmeo7,t1_nkribwx,2025-10-22 12:25:38 UTC,fightitdude,What’s next for a 11 YOE data scientist?,5,1,"This is my long-term plan as well. Squeeze out the most value I can from the DS hype, save up enough for BaristaFIRE, and retrain into teaching. I do some volunteering at schools at the moment (mentoring high-ability students) and it's really rewarding. There also exist quite a few companies that do online training (in the UK - Decoded and Multiverse would be examples) and are looking for instructors that have technical experience, so maybe worth looking at too."
+60,nkxqlpy,t1_nkwpe1r,2025-10-23 11:07:10 UTC,Naive_Expression_972,What’s next for a 11 YOE data scientist?,3,1,"Yes Many, I think the biggest leverage if anyone can Get is Fintech, legal, compliance and audit related domains. Basically most mundane ones. They operate on a very complex workflow and approval system.
+Then there is the creative industry, world models and simulation engineering they have been too manual for too long. But building agents for them won't be easy unless you invest yourself in the domain.
+As both of these types are sensitive to data protection and IP, I think small LLMs running on consumer hardware will remain in demand, they will become the USB for intelligence."
+61,nl6euiw,t1_nkysolx,2025-10-24 18:11:48 UTC,Naive_Expression_972,What’s next for a 11 YOE data scientist?,1,0,"My profile trajectory has been 
+Data scientist -> Lead DS -> Engineering Manager -> AI Architect.
+EM role was more of managing the DS team which I didn't like so shifted to more hands on as an AI architect ( with a small team of my own). I work in the legal Tech domain and full time AI engineering ( Agentic / GenAI) but I don't build chatbots anymore. I build highly sophisticated domain aware solutions for which I use NLP, CV, traditional transformer models and of course LLMs. Sometimes I get to apply classical statistics but that's a rare thing now.
+
+In simpler terms my work is more of context management for LLMs."
+62,nkrhqyb,t1_nkrgwdf,2025-10-22 11:55:10 UTC,balerion20,What’s next for a 11 YOE data scientist?,4,1,"Yeah bro felt the same thing so I started a company that doing the same thing, problem solved lol"
+63,nkx3u5e,t1_nkrgq8q,2025-10-23 07:29:15 UTC,SirApplebyHumphrey,What’s next for a 11 YOE data scientist?,1,0,Tibetan?
+64,nkrjtcd,t1_nkritqm,2025-10-22 12:08:58 UTC,lambo630,What’s next for a 11 YOE data scientist?,28,1,My favorite is when you go to write a function or line of code and copilot jumps in with an off the wall suggestion that just gets in the way and screws up my tab completions.
+65,nks0ev3,t1_nkrp950,2025-10-22 13:46:04 UTC,OverTheFalls10,What’s next for a 11 YOE data scientist?,4,3,Any suggestions on where to start diving into causal methods?
+66,nkutg4t,t1_nkrskcm,2025-10-22 21:58:22 UTC,BrisklyBrusque,What’s next for a 11 YOE data scientist?,4,0,It’s linear algebra all the way down.
+67,nkytgqy,t1_nkyqp4m,2025-10-23 14:53:31 UTC,RecognitionSignal425,What’s next for a 11 YOE data scientist?,3,1,"but that's now how it works in business related. Do you use the product if you don't understand? I don't think the whole business really understand any causal approach, even with analytics background.
+
+You apply multiple methods of causal inference, you get multiple different outcomes. Which one should they trust? and why? Each model make different assumptions which is hardly being validated.
+
+Business is already complex and adding another layer of blackbox is very tricky. In term of causal inference academia, once after few years there's another paper published to counter-claim the finding of the previous ones. It's quite inconsistent, and still under research.
+
+and you're absolutely correct, the design of causal study is far more important than the algorithm. However, it's very sensitive and costly."
+68,nkrqgns,t1_nkro8eh,2025-10-22 12:50:33 UTC,zebutto,What’s next for a 11 YOE data scientist?,11,0,"Fond memories of the era when everyone debated exactly how much data was ""big"" data. And the unit was ""rows in my SQL table""."
+69,nkt4ih0,t1_nkro8eh,2025-10-22 17:02:04 UTC,IronManFolgore,What’s next for a 11 YOE data scientist?,8,0,"When ""advanced NLP"" was a simple sentiment library and word cloud"
+70,nkrnoq6,t1_nkrmeo7,2025-10-22 12:33:50 UTC,appleciderv,What’s next for a 11 YOE data scientist?,2,0,I’ll check them out. Thanks brother 🙏
+71,nlaqc2t,t1_nkxqlpy,2025-10-25 12:15:54 UTC,norfkens2,What’s next for a 11 YOE data scientist?,1,0,"Interesting. I always thought that legal, compliance and audit are the toughest nuts to crack, as you typically have regulations in place and a non-deterministic tool (like LLM) would be a pain to validate and control. So far, RAG systems seemed to be a good way to inform the experts - but not necessarily to replace entire work steps.
+
+But, yeah, I guess agents open up more possibilitie. If you could, for example, guarantee that certain components are deterministic, or that you have an (agentic) review process in place that can be validated. Right now this seems like a hellishly complex undertaking - just looking through a business integration and regulation lens... 
+
+I do get your point, though, if you can pull that off, then you'd have a major benefit at your hands."
+72,nkrhv5e,t1_nkrhqyb,2025-10-22 11:55:56 UTC,appleciderv,What’s next for a 11 YOE data scientist?,2,0,😂
+73,nkrlesb,t1_nkrjtcd,2025-10-22 12:19:19 UTC,Mobile_Scientist1310,What’s next for a 11 YOE data scientist?,8,0,Haha. I hate that too. Dumbfuck managers think that AI is helping there while it’s not.
+74,nks7inv,t1_nks0ev3,2025-10-22 14:22:34 UTC,indie-devops,What’s next for a 11 YOE data scientist?,17,2,“Causal inference for the brave and true” is a great introduction book. I’m a 1 YOE data scientist (lol) and saw a great opportunity in my job to use causal inference and this book helped a lot. I’m in the middle of a POC currently.
+75,nksrbce,t1_nks0ev3,2025-10-22 15:58:44 UTC,hendrik0806,What’s next for a 11 YOE data scientist?,4,0,"""The effect"" and ""statistical rethinking"". Then go all the way down the Bayesian rabbit hole with ""doing Bayesian data analysis"" (focus on stan instead of the rather outdated jags part). Honestly building probabilistic models that incorporate reality through prios and parameters is what gives me pleasure in ai times. This is something where your domain knowledge will always count a lot more then just  tuning for optimisation."
+76,nks1v88,t1_nks0ev3,2025-10-22 13:53:44 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,2,0,The effect book. Causal inference what if. Causal Inference the mixtape.
+77,nkz4rcd,t1_nkytgqy,2025-10-23 15:48:17 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,3,0,"Completely agree, if transparency is important, then simple A/B tests are the way to go. That's why vaccines always go through Randomised Controlled Trials. (Same concept as ab tests) 
+
+But yes some companies really understand their product but often it's descriptive or based on intuition. Causal insights tell you exactly by how much it works, and for whom it works best. And you might be surprised that what you think works actually does not."
+78,nks7jqh,t1_nks7inv,2025-10-22 14:22:43 UTC,indie-devops,What’s next for a 11 YOE data scientist?,4,0,And it’s free btw
+79,nksk77r,t1_nks7inv,2025-10-22 15:24:55 UTC,KyleDrogo,What’s next for a 11 YOE data scientist?,4,0,Came here to say this. It’s how I *actually* learned causal inference
+0,1ode6j8,,2025-10-22 17:09:01 UTC,Unhappy_Technician68,Create stable IDs in DBT,6,5,I'm creating a table for managing custoemrs between different locations and uniting their profiles at various outlets for an employer.  I've been doing more modelling in my career than ETL stuff.  I know SQL pretty well but I'm struggling a bit to set up the DBT table in a way where it can both update daily AND maintain stable IDs.  It overrights them.  We can set up github actions but I'm not really sure what would be the appropriate way to solve this issue.
+1,nkv9qy6,t3_1ode6j8,2025-10-22 23:33:04 UTC,eskin22,Create stable IDs in DBT,5,1,"An identifier (key) should be determined by a unique combination of fields. If you have a customer table, the ID may be constructed based on the customer’s name, email and address. I would caution against using enums for IDs and instead opt for IDs to be deterministic"
+2,nktxwau,t3_1ode6j8,2025-10-22 19:23:10 UTC,ergodym,Create stable IDs in DBT,2,1,What do you mean by stable IDs?
+3,nkwcnn5,t1_nkv9qy6,2025-10-23 03:34:03 UTC,Unhappy_Technician68,Create stable IDs in DBT,1,1,Do I have to worry about security at all if I do this?  Like are there any concerns if I generate an id based on those factors?
+4,nkv2kci,t1_nktxwau,2025-10-22 22:50:51 UTC,xoomorg,Create stable IDs in DBT,1,0,They mean they accidentally the whole thing!
+5,nkww6x3,t1_nkwcnn5,2025-10-23 06:14:28 UTC,pterofractyl,Create stable IDs in DBT,2,0,Hash them with some salt string
+0,1oehj29,,2025-10-23 22:43:38 UTC,Party_Bus_3809,Any other free options that are similar to ShotBot?,9,5,
+1,nl3czmz,t3_1oehj29,2025-10-24 06:25:39 UTC,Ghost-Rider_117,Any other free options that are similar to ShotBot?,5,1,not sure about exact alternatives but have you tried combining opencv with some basic tracking libraries? bit more work upfront but totally customizable. also hudl might have some free tiers worth checking out if youre doing team sports stuff
+2,nl590la,t3_1oehj29,2025-10-24 14:49:31 UTC,RageOnGoneDo,Any other free options that are similar to ShotBot?,2,0,Why pay for quality labor?
+3,nl20pcc,t3_1oehj29,2025-10-24 00:48:35 UTC,Wide-Juggernaut-645,Any other free options that are similar to ShotBot?,1,0,"Wow, great shooting!!!
+
+Don’t know of any other apps like this though :/"
+4,nl22pq0,t3_1oehj29,2025-10-24 01:00:17 UTC,Party_Bus_3809,Any other free options that are similar to ShotBot?,1,0,"Thank you 🙏 and no worries will be trying HomeCourt soon which sounds promising.
+
+Also, can get each sessions individual shot data via a csv/xlsx export too so I’m excited🤣"
+5,nl3i32n,t1_nl3czmz,2025-10-24 07:14:01 UTC,Party_Bus_3809,Any other free options that are similar to ShotBot?,1,0,"I went down the OpenCV route—cool results but requires more time/effort than I can afford right now so I’m probably going to give HomeCourt a try next and I’ll peek at Hudl for team tagging. If you’ve got a lightweight CV starter (YOLO/MediaPipe) that’s truly plug-and-play, I’m all ears."
+0,1of2sfs,,2025-10-24 16:44:53 UTC,KitchenTaste7229,The Great Stay — Here’s the New Reality for Tech Workers,53,19,Do you think you're part of this new phenomenon called The Great Stay?
+1,nl99069,t3_1of2sfs,2025-10-25 04:14:49 UTC,Thin_Original_6765,The Great Stay — Here’s the New Reality for Tech Workers,36,0,"Yea I'm staying cos I'm not interested in BS gen AI work.
+
+I'm milking my current job for as long as I can until our offshore team takes over what's left of us."
+2,nl5zf6n,t3_1of2sfs,2025-10-24 16:56:44 UTC,PF_throwaway26,The Great Stay — Here’s the New Reality for Tech Workers,83,2,"Yep. I’m in a traditional DS role at a FAANG, not working on GenAI. Don’t think I could get an offer for my current comp anywhere else right now."
+3,nlawc4m,t3_1of2sfs,2025-10-25 12:55:44 UTC,madbadanddangerous,The Great Stay — Here’s the New Reality for Tech Workers,24,2,"I don't like this framing. I would call it The Great Stuck rather than ""Stay"". I've been trying to find a new job for almost a year. My position currently does not involve data science or machine learning at all, even though my job title says it does. I only took this job as a stop gap two years ago when my startup went under (this was my only offer in what even then was a bad market).
+
+The word 'stay' implies agency. Like we *could* leave but we choose not to. But how can we have agency if we can't get another job even if we try? I guess I could quit, but then my kids will starve and we'll be homeless. That's not *really* an option. 
+
+I'm stuck in my current job and can't get out. Nobody is hiring. I've been through 15 interview loops this year with zero offers. I've heard so many times ""we really love you, you're smart, great background, but..."" they had someone else, or canceled the position, or changed the job requirements mid-process, or just didn't have anyone but said no anyway and just reposted the position, or straight up ghosted me after the final interview. It's so demoralizing. Constant rejection, my background and skills notwithstanding. 
+
+We're stuck. This is the Great Stuck. We can't leave even if we want to."
+4,nl6eyvp,t3_1of2sfs,2025-10-24 18:12:25 UTC,seanpuppy,The Great Stay — Here’s the New Reality for Tech Workers,35,0,"I got extremely lucky this summer to land an AI engineer role (which is still heavy DS with the two biggest projects not using Gen AI) at a chill company with a lot of personal upside. 
+
+Prior to that I spent 2.5 years on the shitty company -> layoff circuit which was brutal. 
+
+When people ask me career advice I have nothing to tell them."
+5,nl9wj5n,t3_1of2sfs,2025-10-25 07:46:15 UTC,Final_Alps,The Great Stay — Here’s the New Reality for Tech Workers,7,0,"I was laid off last year so am about 15 months in current role. 
+
+Giving it another 12-30 months for now - do not want to head back inter that meat grinder again.
+
+We’ll see if the current place keeps me that long."
+6,nl80i9b,t3_1of2sfs,2025-10-24 23:22:17 UTC,iron_and_carbon,The Great Stay — Here’s the New Reality for Tech Workers,0,1,"Articles like this sound so whiny, this is what a normal job market looks like. I guess some people thought the party would last forever but it was always clear to me even before entering the workforce that eventually colleges would produce enough tech workers and labour demand would normalise. "
+7,nld9p2d,t3_1of2sfs,2025-10-25 20:29:18 UTC,guyincognito121,The Great Stay — Here’s the New Reality for Tech Workers,1,0,"I'm in med tech, not tech tech, but I've seen an uptick in contacts from recruiters with jobs that are actually a match for my skills. For me at least, seems like things may be starting to shift."
+8,nldyp1e,t3_1of2sfs,2025-10-25 22:48:08 UTC,lemonbottles_89,The Great Stay — Here’s the New Reality for Tech Workers,1,0,I'm staying with my current role until this AI bubble bursts and companies stop blindly hopping on the bandwagon and stapling gen AI requirements to every new job
+9,nl8imzg,t1_nl5zf6n,2025-10-25 01:15:55 UTC,GoBuffaloes,The Great Stay — Here’s the New Reality for Tech Workers,11,2,"Is that including stock appreciation or comparing against the package you got initially. FAANG is all massively up so everyone is golden-handcuffed, that is not the issue described in the article"
+10,nlbq4h2,t1_nl5zf6n,2025-10-25 15:39:48 UTC,Atmosck,The Great Stay — Here’s the New Reality for Tech Workers,3,1,"Not FAANG, but same. Being able to still do traditional DS and not LLM stuff is not something I'll give up easily."
+11,nlcqipn,t1_nlawc4m,2025-10-25 18:47:40 UTC,FeckinHaggis,The Great Stay — Here’s the New Reality for Tech Workers,1,0,"I'm in a similar situation, technically I'm a business analyst but my job spec says I do ML and AI, that side of work has dried up and I can't get a callback for even BA or DA work let alone DS."
+12,nldn9zf,t1_nlawc4m,2025-10-25 21:41:05 UTC,the-fred,The Great Stay — Here’s the New Reality for Tech Workers,1,0,"Out of curiosity, what do you do in your day to day that you don't consider DS, but you still have the title?"
+13,nl8xhmf,t1_nl80i9b,2025-10-25 02:51:57 UTC,Beneficial_Permit308,The Great Stay — Here’s the New Reality for Tech Workers,18,1,There’s always someone who can predict the future
+14,nl9cdyp,t1_nl8imzg,2025-10-25 04:41:14 UTC,PF_throwaway26,The Great Stay — Here’s the New Reality for Tech Workers,5,1,"My current target comp is 425k, but my 2025 W-2 will be well into the 500s. I don't think I could even get a 425k offer elsewhere, let alone anything over 500. For reference, my level is Senior DS (IC)."
+15,nl8npu2,t1_nl8imzg,2025-10-25 01:49:00 UTC,ifyouknowwhatimeanx,The Great Stay — Here’s the New Reality for Tech Workers,-14,0,Hahaha stock? What do you mean? Everyone's a fucking contractor now.
+16,nlc9z43,t1_nlbq4h2,2025-10-25 17:22:26 UTC,PF_throwaway26,The Great Stay — Here’s the New Reality for Tech Workers,3,0,"Oh don’t get me wrong I’d work on LLM stuff if I got paid for it, but I don’t have the skill set.
+
+Just saying there aren’t a lot of more traditional DS openings in FAANG right now, most are somehow related to AI or SDE-leaning roles. I don’t think my firm has any entry level DS openings right now, only a PhD intern pipeline, with basically all entry level hires being intern return offers."
+17,nlcpvpi,t1_nl8xhmf,2025-10-25 18:44:17 UTC,TheRealGizmo,The Great Stay — Here’s the New Reality for Tech Workers,4,0,Often when the future is past.
+18,nl9w90s,t1_nl9cdyp,2025-10-25 07:43:26 UTC,Final_Alps,The Great Stay — Here’s the New Reality for Tech Workers,9,1,That is crazy comp for where I live. Are you in the Bay Area or do you manage to pilot this. Compensation from a cheaper location?
+19,nl9y1nm,t1_nl9w90s,2025-10-25 08:01:11 UTC,PF_throwaway26,The Great Stay — Here’s the New Reality for Tech Workers,9,0,I’m in NYC and have to go into the office

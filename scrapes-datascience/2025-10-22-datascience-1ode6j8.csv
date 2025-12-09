@@ -1,0 +1,7 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1ode6j8,null,2025-10-22 17:09:01 UTC,Unhappy_Technician68,Create stable IDs in DBT,6,5,I'm creating a table for managing custoemrs between different locations and uniting their profiles at various outlets for an employer.  I've been doing more modelling in my career than ETL stuff.  I know SQL pretty well but I'm struggling a bit to set up the DBT table in a way where it can both update daily AND maintain stable IDs.  It overrights them.  We can set up github actions but I'm not really sure what would be the appropriate way to solve this issue.
+1,nkv9qy6,t3_1ode6j8,2025-10-22 23:33:04 UTC,eskin22,Create stable IDs in DBT,5,1,"An identifier (key) should be determined by a unique combination of fields. If you have a customer table, the ID may be constructed based on the customer’s name, email and address. I would caution against using enums for IDs and instead opt for IDs to be deterministic"
+2,nktxwau,t3_1ode6j8,2025-10-22 19:23:10 UTC,ergodym,Create stable IDs in DBT,2,1,What do you mean by stable IDs?
+3,nkwcnn5,t1_nkv9qy6,2025-10-23 03:34:03 UTC,Unhappy_Technician68,Create stable IDs in DBT,1,1,Do I have to worry about security at all if I do this?  Like are there any concerns if I generate an id based on those factors?
+4,nkv2kci,t1_nktxwau,2025-10-22 22:50:51 UTC,xoomorg,Create stable IDs in DBT,1,0,They mean they accidentally the whole thing!
+5,nkww6x3,t1_nkwcnn5,2025-10-23 06:14:28 UTC,pterofractyl,Create stable IDs in DBT,2,0,Hash them with some salt string

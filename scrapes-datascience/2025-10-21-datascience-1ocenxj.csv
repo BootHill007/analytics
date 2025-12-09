@@ -1,0 +1,136 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1ocenxj,null,2025-10-21 14:36:08 UTC,SigSeq,Erdos: open-source IDE for data science,293,61,"After a few months of work, we’re excited to launch [Erdos](https://www.lotas.ai/erdos) \- a secure, AI-powered data science IDE, all open source! Some reasons you might use it over VS Code:
+
+* An AI that searches, reads, and writes all common data science file formats, with special optimizations for editing Jupyter notebooks
+* Built-in Python, R, and Julia consoles accessible to the user and AI
+* Single-click sign in to a secure, zero data retention backend; or users can bring their own keys
+* Plots pane with plots history organized by file and time
+* Help pane for Python, R, and Julia documentation
+* Database pane for connecting to SQL and FTP databases and manipulating data
+* Environment pane for managing in-memory variables, python environments, and Python, R, and Julia packages
+* Open source with AGPLv3 license
+
+Unlike other AI IDEs built for software development, Erdos is built specifically for data scientists based on what we as data scientists wanted. We'd love if you try it out at [https://www.lotas.ai/erdos](https://www.lotas.ai/erdos)"
+1,nklvhaw,t3_1ocenxj,2025-10-21 14:41:13 UTC,cyuhat,Erdos: open-source IDE for data science,44,1,What are the advantages if we compare it to something like positron?
+2,nkmtj0z,t3_1ocenxj,2025-10-21 17:32:24 UTC,JamesDaquiri,Erdos: open-source IDE for data science,28,3,0 chance in hell my org’s IT lets me use this unfortunately. i can’t even get positron.
+3,nkm63tf,t3_1ocenxj,2025-10-21 15:37:11 UTC,the_Wallie,Erdos: open-source IDE for data science,7,1,Does it support dev containers? 
+4,nkqqqmr,t3_1ocenxj,2025-10-22 07:54:04 UTC,Sexy_Koala_Juice,Erdos: open-source IDE for data science,6,0,That’s just vscode with extra steps. Pass
+5,nkm6mtn,t3_1ocenxj,2025-10-21 15:39:57 UTC,bringapotato,Erdos: open-source IDE for data science,5,0,"Looks awesome, gonna give it a whirl :)"
+6,nkoijmf,t3_1ocenxj,2025-10-21 22:26:54 UTC,Ordinary_Battle_3925,Erdos: open-source IDE for data science,4,1,"What advantages does it give me compared to using pycharm + anaconda?
+
+And how easy is it to integrate anaconda so that it uses all the libraries in that environment?"
+7,nkm7lsv,t3_1ocenxj,2025-10-21 15:45:01 UTC,The_7_Bit_RAM,Erdos: open-source IDE for data science,3,1,Lookes great. But how familiar would this feel for people switching from their preferred IDEs?
+8,nktyqqd,t3_1ocenxj,2025-10-22 19:27:14 UTC,RimuruW,Erdos: open-source IDE for data science,2,0,Need Homebrew installer for macOS!😋
+9,nklvr31,t3_1ocenxj,2025-10-21 14:42:41 UTC,Small-Ad-8275,Erdos: open-source IDE for data science,3,0,"solid feature set, especially for jupyter notebooks. this could be a game changer for data scientists who need a specialized ide. open source aspect is a plus."
+10,nkmyep6,t3_1ocenxj,2025-10-21 17:55:09 UTC,xte2,Erdos: open-source IDE for data science,1,1,Still not packaged for NixOS :)
+11,nknojeh,t3_1ocenxj,2025-10-21 19:56:20 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,1,"Can you make it that plots appear in the plot-view even when you use Jupyter notebook? This is the one feature that I've always wanted in Vs Code and deterred me away from using Spyder, Positron, etc."
+12,nkrmce1,t3_1ocenxj,2025-10-22 12:25:14 UTC,drip_tow,Erdos: open-source IDE for data science,1,0,That's awesome!!
+13,nku1ots,t3_1ocenxj,2025-10-22 19:41:25 UTC,RimuruW,Erdos: open-source IDE for data science,1,0,"Currently, only a few LLM providers are supported in Erdos. I hope there can be a more open and flexible way to integrate APIs. If adapting to many vendors is too cumbersome, adding support for custom OpenAI-compatible providers might be a good way to balance flexibility and workload.
+
+Many thanks to the team for your dedication to the field of data science IDEs — I’ll continue following this project closely and am really looking forward to its future development!!😋"
+14,nkwk92t,t3_1ocenxj,2025-10-23 04:30:37 UTC,DeepAnalyze,Erdos: open-source IDE for data science,1,1,"This looks interesting. I'm a big VS Code user, so it's nice that the layout feels familiar. The built-in preview mode is really handy for markdown files.
+
+I tried it on Linux and opened a normal-sized Jupyter notebook, about 50MB with a bunch of charts, and it got a bit slow. It works fine with smaller files. The IDE seems cool and I'll check it out more, but for me, it needs to work smoothly with bigger .ipynb files. I have the same issue with VS Code sometimes, but VS Code just handles it better.
+
+One thing I noticed is that the Plotly graphs didn't render for me out of the box.
+
+Not sure if it's just my machine or maybe the AppImage version.
+
+But yeah, it's a cool project, I'll follow how it develops. For now, I still prefer VS Code. Thanks for sharing."
+15,nkwt45q,t3_1ocenxj,2025-10-23 05:46:10 UTC,GullibleEngineer4,Erdos: open-source IDE for data science,1,1,Vscode clone?
+16,nl0frvw,t3_1ocenxj,2025-10-23 19:35:18 UTC,Intuitive31,Erdos: open-source IDE for data science,1,1,What’s the benefit or value prop over VS code?
+17,nl114k9,t3_1ocenxj,2025-10-23 21:20:37 UTC,xFblthpx,Erdos: open-source IDE for data science,1,1,If I commit to the shared repo does my Erdos number become one?
+18,nl5voja,t3_1ocenxj,2025-10-24 16:38:53 UTC,Extreme-Caregiver724,Erdos: open-source IDE for data science,1,0,Will give it a try!
+19,nlbsz1a,t3_1ocenxj,2025-10-25 15:54:32 UTC,Ordinary_Battle_3925,Erdos: open-source IDE for data science,1,1,"It doesn't open, I installed it normally from the .deb I have the latest version of Ubuntu and it came out normal in the apps part and that but when I open it I only have 4 processes of it left in the background and never opens"
+20,nkzfsqq,t3_1ocenxj,2025-10-23 16:41:51 UTC,VegetableFrame7832,Erdos: open-source IDE for data science,0,0,"Welcome to try DeepAnalyze at [https://github.com/ruc-datalab/DeepAnalyze](https://github.com/ruc-datalab/DeepAnalyze), the first agentic LLM for autonomous data science."
+21,nkmy0oe,t3_1ocenxj,2025-10-21 17:53:19 UTC,techlatest_net,Erdos: open-source IDE for data science,-4,1,"Erdos is checking all the right boxes for data science IDEs—AI capability tailored for notebooks, support for Python, R, and Julia, and robust plotting tools? That's a productivity trifecta! The zero-data-retention backend is an awesome flex for security-conscious users. Curious: how well does the AI handle complex joins or FTP manipulations in real-world scenarios? Either way, AGPLv3 open-source is always a win!"
+22,nklw1mp,t1_nklvhaw,2025-10-21 14:44:15 UTC,SigSeq,Erdos: open-source IDE for data science,13,2,"Actually had a whole post about this on [https://www.reddit.com/r/rstats/comments/1o86uig/erdos\_opensource\_ai\_data\_science\_ide/](https://www.reddit.com/r/rstats/comments/1o86uig/erdos_opensource_ai_data_science_ide/)
+
+In short:  
+\- Open source  
+\- More AI model flexibility  
+\- Much better AI enabled jupyter editing  
+\- In-line Qmd/Rmd execution  
+\- Julia  
+\- And about a dozen other smaller things I can list if you want :)
+
+Also, FWIW, Positron took >2 years of development to get to where it is now whereas Erdos achieved feature parity (+/- a few features) in about 2 months"
+23,nkmu6nq,t1_nkmtj0z,2025-10-21 17:35:25 UTC,SigSeq,Erdos: open-source IDE for data science,5,2,"If you send us an email at the address on our site, we could start the approval process with your IT group."
+24,nkmy85g,t1_nkmtj0z,2025-10-21 17:54:18 UTC,Training_Advantage21,Erdos: open-source IDE for data science,5,1,One good thing about VS code is that it is tolerated in fairly paranoid IT environments.
+25,nkrb709,t1_nkmtj0z,2025-10-22 11:07:13 UTC,prepend,Erdos: open-source IDE for data science,1,0,"My IT org doesn’t individually review vscode extensions so 100% chance my org allows this. 
+
+How do they even review specific plugins?"
+26,nkm7033,t1_nkm63tf,2025-10-21 15:41:53 UTC,SigSeq,Erdos: open-source IDE for data science,4,0,It will by the end of the week (and maybe by tomorrow)
+27,nkom6ag,t1_nkoijmf,2025-10-21 22:48:15 UTC,SigSeq,Erdos: open-source IDE for data science,3,1,"Re: anaconda: the python runtime discoverer will detect conda environments and give you the option of running python from them (with their packages). You can also select interpreter paths manually. If that doesn't work for whatever reason, leave us a note in the Feedback pane and we'll figure it out.  
+  
+Re: PyCharm: I haven't spent a lot of time in PyCharm, so it's probably worth just testing for yourself. Off the dome, I think pycharm is probably better if you're doing a lot of python software development or heavy database use and you have the pro plan. I think Erdos is probably better if you're doing more exploratory work with jupyter notebooks, plotting, reading documentation, running console commands, etc. Also, from what I understand, R and Julia work much better in Erdos than in PyCharm."
+28,nkm8mkz,t1_nkm7lsv,2025-10-21 15:50:15 UTC,SigSeq,Erdos: open-source IDE for data science,10,1,"From VS Code, super familiar. It's a fork so everything that works in VS Code works here (minus a few things that are Microsoft proprietary). From RStudio, also quite familiar - same shortcuts, ability to knit, preview, view help, run Qmd/Rmd in-line, etc. I'm less familiar with the Jetbrains products, but I think everything's pretty logically displayed in Erdos."
+29,nkmzvnx,t1_nkmyep6,2025-10-21 18:02:00 UTC,SigSeq,Erdos: open-source IDE for data science,4,0,We'll open a ticket :)
+30,nknu8i6,t1_nknojeh,2025-10-21 20:22:57 UTC,SigSeq,Erdos: open-source IDE for data science,3,1,Yep - you can set it to show plots just in the jupyter notebook or in both the notebook and the plots pane (it does both by default). Same thing works with the console too - you can have it put the outputs in the bottom console too in addition to the notebook (off by default). If you look at the first demo on [https://www.lotas.ai/erdos](https://www.lotas.ai/erdos) at 0:35 you can see it do this.
+31,nkwv6zz,t1_nkwk92t,2025-10-23 06:05:08 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,Thanks - that’s good to know. We took out the VS Code virtual scrolling system on notebooks because it made the view zones in the AI auto-accept tracker a nightmare to handle. But we’ll add that back in at some point and then it’ll be back to VS Code speed.
+32,nkwt6of,t1_nkwt45q,2025-10-23 05:46:48 UTC,SigSeq,Erdos: open-source IDE for data science,1,1,"Fork, yes"
+33,nl0j4ii,t1_nl0frvw,2025-10-23 19:51:49 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,"Lots of stuff related to data science: Python/R/Julia consoles at the bottom for one-off code; plots, documentation, database connections, variable and environment management on the right; an AI that can interact with all of it on the left."
+34,nl1ate0,t1_nl114k9,2025-10-23 22:13:10 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,Ha! That's pretty good - that's how we should brand the OSS contributions
+35,nlegfma,t1_nlbsz1a,2025-10-26 00:37:18 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,"If you use the app image for Linux, does that work instead? If you can’t use that, is it a permissions issue? Can you change it from the terminal? If that still doesn’t work, we can definitely follow up on the forum on our website and figure out what’s going wrong."
+36,nkmzhvl,t1_nkmy0oe,2025-10-21 18:00:11 UTC,SigSeq,Erdos: open-source IDE for data science,-1,0,"Thanks!  
+  
+The AI seems surprisingly good at complex joins. We have some demo datasets where the IDs in the two files use different formats and you have to parse the ID strings to make them match, and the AI handled it like a champ. We also ran one the other day where we had 7 different excel files in report format (multiple sheets, merged cells, big non-data headers at the top of the table, data tables that started multiple columns in, etc.) and it was able to extract out all the data into a combined, clean csv no problem.  
+  
+We haven't done a lot with AI over FTP, so I'm curious to hear how that goes if you try it."
+37,nkm9df0,t1_nklw1mp,2025-10-21 15:54:01 UTC,takeasecond,Erdos: open-source IDE for data science,27,1,"Well in posit’s defense, agenetic coding tools weren’t exactly at the level they are now two years ago.."
+38,nklwjus,t1_nklw1mp,2025-10-21 14:46:57 UTC,cyuhat,Erdos: open-source IDE for data science,3,0,Thank you for your nice answer and thr amazing project. I will take a look!
+39,nko2eux,t1_nkmu6nq,2025-10-21 21:00:56 UTC,JamesDaquiri,Erdos: open-source IDE for data science,7,1,they are stone cold dictators it’s not even worth the email chain. trust me.
+40,nksw7k1,t1_nkmu6nq,2025-10-22 16:22:37 UTC,leveragedflyout,Erdos: open-source IDE for data science,1,0,What’s the approval process like?
+41,nko4bbo,t1_nkmy85g,2025-10-21 21:10:16 UTC,mrjurassic4000,Erdos: open-source IDE for data science,1,1,Why is that? I’m familiar with VS code but didn’t know it was considered less of an IT risk.
+42,nl8iz8f,t1_nkom6ag,2025-10-25 01:18:07 UTC,Ordinary_Battle_3925,Erdos: open-source IDE for data science,1,0,"Thanks, I tried it and it's very good"
+43,nkm8ykk,t1_nkm8mkz,2025-10-21 15:51:56 UTC,The_7_Bit_RAM,Erdos: open-source IDE for data science,3,0,"That's amazing. Everything that I need, So I'll definitely be using this now."
+44,nknur1z,t1_nknu8i6,2025-10-21 20:25:14 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,1,"The issue with that is when you insert plt.show() to show the actual figure in the plot panel, it is saved twice, once from the Jupyter notebook and once from the panel so 2 figures are registered in the plot history. 
+
+Can you disable the output from the Jupyter notebook and move it exclusively to the plot panel for figures?"
+45,nkwtlob,t1_nkwt6of,2025-10-23 05:50:33 UTC,GullibleEngineer4,Erdos: open-source IDE for data science,2,1,Ah man sucks. I would pay (one time) for a good native mac app which offers superior UX. All VS code forks are slow because of Electron and dont really innovate on UX much.
+46,nkot6mf,t1_nkm9df0,2025-10-21 23:29:02 UTC,Techatronix,Erdos: open-source IDE for data science,2,0,👍🏿
+47,nkoblzf,t1_nko2eux,2025-10-21 21:47:58 UTC,SigSeq,Erdos: open-source IDE for data science,4,0,Alas...
+48,nko736m,t1_nko4bbo,2025-10-21 21:24:15 UTC,Training_Advantage21,Erdos: open-source IDE for data science,10,1,"it's a microsoft product and you can get it on the MS app store, which gives you installation without admin rights."
+49,nknvbuz,t1_nknur1z,2025-10-21 20:27:52 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,1,"I know what I'm asking is super specific and weird to be honest, but as a medical student who is overly relient on Python for all his work and being able to just look to the right at the figure without having to scroll up and down would save me quite some time."
+50,nkwva4q,t1_nkwtlob,2025-10-23 06:05:56 UTC,SigSeq,Erdos: open-source IDE for data science,1,2,https://zed.dev
+51,nkqnhzz,t1_nko736m,2025-10-22 07:21:10 UTC,Tarqon,Erdos: open-source IDE for data science,1,1,VSIX extensions are an insane security risk though...
+52,nknxqa8,t1_nknvbuz,2025-10-21 20:39:01 UTC,SigSeq,Erdos: open-source IDE for data science,1,1,"We could definitely add a plots pane only option. Are you also saying that something's getting duplicated in the plots history though? At least on my end I'm only getting one plot in the plot history per thing I run in the notebook, but if you want to send me a code snippet, I can try to figure out what's going on."
+53,nkwvh8u,t1_nkwva4q,2025-10-23 06:07:47 UTC,GullibleEngineer4,Erdos: open-source IDE for data science,1,0,"Its a text editor,  I dont think they offer a good notebook experience. 
+
+I am something along the lines of
+
+https://deepnote.com/
+
+But native and with better UX"
+54,nkwwl4e,t1_nkwva4q,2025-10-23 06:18:14 UTC,GullibleEngineer4,Erdos: open-source IDE for data science,1,1,https://github.com/zed-industries/zed/discussions/25936
+55,nkqoegt,t1_nkqnhzz,2025-10-22 07:30:14 UTC,Training_Advantage21,Erdos: open-source IDE for data science,1,0,"IT and Cyber Security are paranoid, not necessarily rational. No one ever got fired for buying MS etc."
+56,nknyl7f,t1_nknxqa8,2025-10-21 20:42:58 UTC,TheBatTy2,Erdos: open-source IDE for data science,2,2,"Unfortunately I cannot forward the code since it is for a project that is yet to be published but I can describe what I did. 
+
+I imported matplotlib, pandas and seaborn. 
+
+\-> sns.barplot(......) 
+
+\-> plt.tight\_layout()
+
+when I ran the code like this, the figure only appeared below the notebook and not in the plot panel or plot history. 
+
+\-> sns.barplot(...)
+
+\-> plt.tight\_layout()
+
+\-> plt.show()
+
+When I added the plt.show() function, the figure appeared in the plot panel and below the notebook and it was duplicated in the plot history. 
+
+Afterwards, I removed the plt.show() and re-ran the code, the figure didn't register in either plot panel or history. 
+
+Also for some reason windows flagged the app once I downloaded it, unknown publisher, probably you guys would also want to address that later down the line."
+57,nkwxywl,t1_nkwwl4e,2025-10-23 06:31:23 UTC,SigSeq,Erdos: open-source IDE for data science,1,0,"Oh, they don’t have Jupyter notebooks yet? That’s rough"
+58,nkoc2x5,t1_nknyl7f,2025-10-21 21:50:30 UTC,SigSeq,Erdos: open-source IDE for data science,2,1,"Cool - thanks for sending this, I'll look into it. Yeah: re unknown publisher: we got the Apple auth but the Windows auth is like $1000 so we want to make sure we have enough people on it to justify the cost."
+59,nknyoqc,t1_nknyl7f,2025-10-21 20:43:24 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,0,Python v 3.12.9 for context.
+60,nkocfs2,t1_nkoc2x5,2025-10-21 21:52:26 UTC,TheBatTy2,Erdos: open-source IDE for data science,1,1,"Thank you! 
+
+And ouch, that amount of money just to add a publisher name for windows is quite scary. 
+
+Definitely a cool tool, will be using it and recommending it to other people. Being able to link between Python and R, and the IDE working smoothly is a major + (rough experience with Positron)."
+61,nkocqwc,t1_nkocfs2,2025-10-21 21:54:06 UTC,SigSeq,Erdos: open-source IDE for data science,2,0,"Love to hear, thanks!"

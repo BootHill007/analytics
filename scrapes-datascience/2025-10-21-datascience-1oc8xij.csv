@@ -1,0 +1,60 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1oc8xij,null,2025-10-21 10:05:10 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,0,16,"Hi folks!
+
+Let's talk about Awesome lists (curated collections of resources and tools) and what's happening to them now with  LLMs like ChatGPT and Claude around.
+
+I'm constantly impressed by how quickly LLMs can generate answers and surface obscure tools, but I also deeply respect the human-curated, battle-tested reliability of a good Awesome list. Let me be clear: I'm not saying they're obsolete. I genuinely value the curation and reliability they offer, which LLMs often lack.
+
+So, I'm genuinely curious about the community's take on this.
+
+* In the era of LLMs, are traditional Awesome lists becoming less critical, or do they hold a new kind of value?
+* Do you still actually browse them to discover new stuff, or do you mostly rely on LLMs now?
+* How good are LLMs really when you don’t exactly know what you’re looking for? Are you happy with what they recommend?
+* What's your biggest frustration or limitation with traditional Awesome lists?"
+1,nkks4pf,t3_1oc8xij,2025-10-21 10:10:55 UTC,Small-Ad-8275,Do we still need Awesome lists now that we have LLMs like ChatGPT?,21,1,"llms are great but awesome lists still have value. they offer curated, trusted resources. llms can miss nuance. for specific, reliable info, i still check awesome lists. both have their place."
+2,nkkvn3q,t3_1oc8xij,2025-10-21 10:43:49 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,7,1,I don't think I've ever heard of or used an Awesome List
+3,nkm6tce,t3_1oc8xij,2025-10-21 15:40:53 UTC,The_7_Bit_RAM,Do we still need Awesome lists now that we have LLMs like ChatGPT?,3,0,I personally find LLMs to be not as reliable as searching your specific needs via Awsome-lists.
+4,nkl8hcj,t3_1oc8xij,2025-10-21 12:24:04 UTC,Trollercoaster101,Do we still need Awesome lists now that we have LLMs like ChatGPT?,2,1,LLMs are great tools if you know how to use them and what you are talking about. Knowing elements or tools of curated lists which might help us in achieving solid results is still a must to guide any LLM to what you want and how you want it.
+5,nkkrnbm,t3_1oc8xij,2025-10-21 10:06:12 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,0,0,"I'll start with what I think about this.
+
+* I'd be happy to stop using them if LLMs actually gave me what I need. When I ask about a specific tool, it's fine. But as soon as I don't know the exact name, things go downhill. The results just don't cut it for me.
+* For me, a well-structured list is a way to quickly find the right tool, or a cheatsheet, or a quality source that will have what I'm looking for.
+
+What I like about these lists:
+
+* My favorite thing is when a list has a good structure, and you can quickly jump to the right section or even a sub-section, find the resource you need, and go to it.
+* It's like a handy catalog. You come to it when you only know the general category. You go to that section, see a few options to choose from, and then it's easier to pick one or remember what you actually need.
+
+What I don't like:
+
+* Broken links. It's so annoying.
+* Just a dump of resources. Without a clear structure, it's really hard to find what you're looking for."
+6,nkkssim,t1_nkks4pf,2025-10-21 10:17:19 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,2,1,"Yeah, totally. I keep trying to use LLMs for this too, but it's hit or miss.
+
+Like, you ask for the best tool and it gives you some generic blog post that's just SEO bait. But with a random Awesome-list on GitHub, even if it's not super popular, you can see the code examples right away and see if it's actually been used by people.
+
+Until AI stuff gets better at telling deep knowledge from shallow nonsense, the lists are just more reliable.
+
+But don't get me wrong, I love LLMs for other stuff, they're awesome for explaining code or writing drafts. Just not for this."
+7,nkkw5c9,t1_nkkvn3q,2025-10-21 10:48:19 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,3,1,"Haha, fair enough! It's just a name for those curated GitHub repos like 'awesome-python' or 'awesome-machine-learning'. You've probably seen one, just didn't know the term. They were like the holy grail before LLMs for finding libraries."
+8,nklad09,t1_nkl8hcj,2025-10-21 12:36:45 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,0,"Thanks for the smart comment! Using them together seems like the right approach.
+
+You touched on an interesting paradox: LLMs are trained on these lists but don't replace them. In your opinion, is it mostly a data freshness problem, or is it something more fundamental?"
+9,nkloba8,t1_nkkssim,2025-10-21 14:01:33 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,3,1,"LLMs searching are still terrible as far as just finding some text and immediately taking it at face value and parroting it back. A big list might be verified by some to work for their specific needs, but those might be different from what someone else is trying to do, and not useful for different reasons. I don't think either LLMs or giant lists of stuff are all that good for this purpose"
+10,nkl2vpg,t1_nkkw5c9,2025-10-21 11:43:43 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,4,1,"Oh ok I've seen people post stuff like that but never used them because they just seemed full of random junk, like most 1000-in-1 compilations of things"
+11,nklt1wl,t1_nkloba8,2025-10-21 14:28:00 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,1,"That's a really interesting point about relevance - how one person's perfect resource might be useless to someone else with a different task.
+
+It makes me think about the size issue. I used to think a bigger list was always better (more resources to choose from), but you're highlighting it's more about finding the right thing for your specific need.
+
+Do you think good structure and navigation - like a clear table of contents with jump-back links - could solve the ""size problem""?
+
+What kind of navigation or organization would actually make a large list feel helpful instead of overwhelming for you?"
+12,nkl4w6b,t1_nkl2vpg,2025-10-21 11:58:34 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,1,"That's exactly the kind of frustration I was curious about.
+
+So what would actually help? Just better organization? Someone being more picky about what gets included? Or is the whole list format just worse than asking an AI directly?"
+13,nkq09i4,t1_nklt1wl,2025-10-22 03:57:22 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,2,1,Table of contents would be most helpful to people who already know what they're looking for. Maybe just good categorization? Idk it's hard to tell unless I actually were using it
+14,nkl6epb,t1_nkl4w6b,2025-10-21 12:09:38 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,2,0,"Honestly probably just that the format of a giant list of a ton of semi related things that some random person likes makes it more time consuming to try and read through rather than searching Google. Even before LLMs existed, plenty of people wouldn't want to spend the time to sift through tons of crap on the off chance there's maybe something vaguely useful to them.  
+
+So I guess all of those things - a well organized tight small list would be better for someone to browse through than a giant wall of text, but if they were looking for a specific thing they'd prob just run a search or ask an AI anyway"
+15,nkr2lja,t1_nkq09i4,2025-10-22 09:53:42 UTC,DeepAnalyze,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,1,"That's a great point. A clear table of contents and smart categorization definitely help manage a large size, but there's probably a tipping point where even the best navigation can't save an overwhelmingly massive list. Finding that optimal size is the real challenge."
+16,nkr8h22,t1_nkr2lja,2025-10-22 10:45:32 UTC,snmnky9490,Do we still need Awesome lists now that we have LLMs like ChatGPT?,1,0,"Yeah a big factor is probably is that a large list or dataset can be really good when there's something specific you're trying to find. But when you don't, then having too many options just makes it overwhelming and more likely you try nothing or just the first option. In that case a very focused list or set with good explanation and more detail is probably better."

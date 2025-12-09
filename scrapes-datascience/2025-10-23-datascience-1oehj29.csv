@@ -1,0 +1,11 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1oehj29,null,2025-10-23 22:43:38 UTC,Party_Bus_3809,Any other free options that are similar to ShotBot?,9,5,
+1,nl3czmz,t3_1oehj29,2025-10-24 06:25:39 UTC,Ghost-Rider_117,Any other free options that are similar to ShotBot?,5,1,not sure about exact alternatives but have you tried combining opencv with some basic tracking libraries? bit more work upfront but totally customizable. also hudl might have some free tiers worth checking out if youre doing team sports stuff
+2,nl590la,t3_1oehj29,2025-10-24 14:49:31 UTC,RageOnGoneDo,Any other free options that are similar to ShotBot?,2,0,Why pay for quality labor?
+3,nl20pcc,t3_1oehj29,2025-10-24 00:48:35 UTC,Wide-Juggernaut-645,Any other free options that are similar to ShotBot?,1,0,"Wow, great shooting!!!
+
+Don’t know of any other apps like this though :/"
+4,nl22pq0,t3_1oehj29,2025-10-24 01:00:17 UTC,Party_Bus_3809,Any other free options that are similar to ShotBot?,1,0,"Thank you 🙏 and no worries will be trying HomeCourt soon which sounds promising.
+
+Also, can get each sessions individual shot data via a csv/xlsx export too so I’m excited🤣"
+5,nl3i32n,t1_nl3czmz,2025-10-24 07:14:01 UTC,Party_Bus_3809,Any other free options that are similar to ShotBot?,1,0,"I went down the OpenCV route—cool results but requires more time/effort than I can afford right now so I’m probably going to give HomeCourt a try next and I’ll peek at Hudl for team tagging. If you’ve got a lightweight CV starter (YOLO/MediaPipe) that’s truly plug-and-play, I’m all ears."

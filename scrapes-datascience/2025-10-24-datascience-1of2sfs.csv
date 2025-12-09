@@ -1,0 +1,39 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1of2sfs,null,2025-10-24 16:44:53 UTC,KitchenTaste7229,The Great Stay — Here’s the New Reality for Tech Workers,53,19,Do you think you're part of this new phenomenon called The Great Stay?
+1,nl99069,t3_1of2sfs,2025-10-25 04:14:49 UTC,Thin_Original_6765,The Great Stay — Here’s the New Reality for Tech Workers,36,0,"Yea I'm staying cos I'm not interested in BS gen AI work.
+
+I'm milking my current job for as long as I can until our offshore team takes over what's left of us."
+2,nl5zf6n,t3_1of2sfs,2025-10-24 16:56:44 UTC,PF_throwaway26,The Great Stay — Here’s the New Reality for Tech Workers,83,2,"Yep. I’m in a traditional DS role at a FAANG, not working on GenAI. Don’t think I could get an offer for my current comp anywhere else right now."
+3,nlawc4m,t3_1of2sfs,2025-10-25 12:55:44 UTC,madbadanddangerous,The Great Stay — Here’s the New Reality for Tech Workers,24,2,"I don't like this framing. I would call it The Great Stuck rather than ""Stay"". I've been trying to find a new job for almost a year. My position currently does not involve data science or machine learning at all, even though my job title says it does. I only took this job as a stop gap two years ago when my startup went under (this was my only offer in what even then was a bad market).
+
+The word 'stay' implies agency. Like we *could* leave but we choose not to. But how can we have agency if we can't get another job even if we try? I guess I could quit, but then my kids will starve and we'll be homeless. That's not *really* an option. 
+
+I'm stuck in my current job and can't get out. Nobody is hiring. I've been through 15 interview loops this year with zero offers. I've heard so many times ""we really love you, you're smart, great background, but..."" they had someone else, or canceled the position, or changed the job requirements mid-process, or just didn't have anyone but said no anyway and just reposted the position, or straight up ghosted me after the final interview. It's so demoralizing. Constant rejection, my background and skills notwithstanding. 
+
+We're stuck. This is the Great Stuck. We can't leave even if we want to."
+4,nl6eyvp,t3_1of2sfs,2025-10-24 18:12:25 UTC,seanpuppy,The Great Stay — Here’s the New Reality for Tech Workers,35,0,"I got extremely lucky this summer to land an AI engineer role (which is still heavy DS with the two biggest projects not using Gen AI) at a chill company with a lot of personal upside. 
+
+Prior to that I spent 2.5 years on the shitty company -> layoff circuit which was brutal. 
+
+When people ask me career advice I have nothing to tell them."
+5,nl9wj5n,t3_1of2sfs,2025-10-25 07:46:15 UTC,Final_Alps,The Great Stay — Here’s the New Reality for Tech Workers,7,0,"I was laid off last year so am about 15 months in current role. 
+
+Giving it another 12-30 months for now - do not want to head back inter that meat grinder again.
+
+We’ll see if the current place keeps me that long."
+6,nl80i9b,t3_1of2sfs,2025-10-24 23:22:17 UTC,iron_and_carbon,The Great Stay — Here’s the New Reality for Tech Workers,0,1,"Articles like this sound so whiny, this is what a normal job market looks like. I guess some people thought the party would last forever but it was always clear to me even before entering the workforce that eventually colleges would produce enough tech workers and labour demand would normalise. "
+7,nld9p2d,t3_1of2sfs,2025-10-25 20:29:18 UTC,guyincognito121,The Great Stay — Here’s the New Reality for Tech Workers,1,0,"I'm in med tech, not tech tech, but I've seen an uptick in contacts from recruiters with jobs that are actually a match for my skills. For me at least, seems like things may be starting to shift."
+8,nldyp1e,t3_1of2sfs,2025-10-25 22:48:08 UTC,lemonbottles_89,The Great Stay — Here’s the New Reality for Tech Workers,1,0,I'm staying with my current role until this AI bubble bursts and companies stop blindly hopping on the bandwagon and stapling gen AI requirements to every new job
+9,nl8imzg,t1_nl5zf6n,2025-10-25 01:15:55 UTC,GoBuffaloes,The Great Stay — Here’s the New Reality for Tech Workers,11,2,"Is that including stock appreciation or comparing against the package you got initially. FAANG is all massively up so everyone is golden-handcuffed, that is not the issue described in the article"
+10,nlbq4h2,t1_nl5zf6n,2025-10-25 15:39:48 UTC,Atmosck,The Great Stay — Here’s the New Reality for Tech Workers,3,1,"Not FAANG, but same. Being able to still do traditional DS and not LLM stuff is not something I'll give up easily."
+11,nlcqipn,t1_nlawc4m,2025-10-25 18:47:40 UTC,FeckinHaggis,The Great Stay — Here’s the New Reality for Tech Workers,1,0,"I'm in a similar situation, technically I'm a business analyst but my job spec says I do ML and AI, that side of work has dried up and I can't get a callback for even BA or DA work let alone DS."
+12,nldn9zf,t1_nlawc4m,2025-10-25 21:41:05 UTC,the-fred,The Great Stay — Here’s the New Reality for Tech Workers,1,0,"Out of curiosity, what do you do in your day to day that you don't consider DS, but you still have the title?"
+13,nl8xhmf,t1_nl80i9b,2025-10-25 02:51:57 UTC,Beneficial_Permit308,The Great Stay — Here’s the New Reality for Tech Workers,18,1,There’s always someone who can predict the future
+14,nl9cdyp,t1_nl8imzg,2025-10-25 04:41:14 UTC,PF_throwaway26,The Great Stay — Here’s the New Reality for Tech Workers,5,1,"My current target comp is 425k, but my 2025 W-2 will be well into the 500s. I don't think I could even get a 425k offer elsewhere, let alone anything over 500. For reference, my level is Senior DS (IC)."
+15,nl8npu2,t1_nl8imzg,2025-10-25 01:49:00 UTC,ifyouknowwhatimeanx,The Great Stay — Here’s the New Reality for Tech Workers,-14,0,Hahaha stock? What do you mean? Everyone's a fucking contractor now.
+16,nlc9z43,t1_nlbq4h2,2025-10-25 17:22:26 UTC,PF_throwaway26,The Great Stay — Here’s the New Reality for Tech Workers,3,0,"Oh don’t get me wrong I’d work on LLM stuff if I got paid for it, but I don’t have the skill set.
+
+Just saying there aren’t a lot of more traditional DS openings in FAANG right now, most are somehow related to AI or SDE-leaning roles. I don’t think my firm has any entry level DS openings right now, only a PhD intern pipeline, with basically all entry level hires being intern return offers."
+17,nlcpvpi,t1_nl8xhmf,2025-10-25 18:44:17 UTC,TheRealGizmo,The Great Stay — Here’s the New Reality for Tech Workers,4,0,Often when the future is past.
+18,nl9w90s,t1_nl9cdyp,2025-10-25 07:43:26 UTC,Final_Alps,The Great Stay — Here’s the New Reality for Tech Workers,9,1,That is crazy comp for where I live. Are you in the Bay Area or do you manage to pilot this. Compensation from a cheaper location?
+19,nl9y1nm,t1_nl9w90s,2025-10-25 08:01:11 UTC,PF_throwaway26,The Great Stay — Here’s the New Reality for Tech Workers,9,0,I’m in NYC and have to go into the office

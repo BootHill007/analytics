@@ -1,0 +1,42 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1obad7k,null,2025-10-20 04:17:03 UTC,Starktony11,"How to perform synthetic control for multiple treated units? What are the things to keep in mind while performing it? Also, what python package i could use? Also have questions about metrics",9,3,"
+Hi
+I have never done Synthetic control, i want to work on a small project (like small data. My task is to find incremental effect), i have a few treatment units, have multiple units as a control (which includes some as major/anchor markets).
+
+So questions are below:
+
+1. I know basic understanding of SCM but never used it, i know you get to optimize control units for a single treatment unit, but how do you perform the test when you have multiple treatments units? Do you build synthetic for each units? 
+If yes, do you use all control units for each treatment units? Then that means hace to do same steps multiple times? 
+
+2. How do you use anchor markets? Like do you give them more weights from initial or do we need to do something about their data before doing the performance? 
+
+3. How do you do placebo tests? Do we take a control unit then find synthetic control units? And in this synthetic do we include treatment units as well (I assume no, but still wanted to confirm) 
+
+4. Lets say we want to check incremental for x metrics, do we do the whole process x times differently for each metric? Or once we have done it for one metric we can use the same synthetics for other metrics? 
+(Lets say basic metrics like revenue, conversion, ctr) 
+
+5. Which python package do we use  if there is resource on it would be great
+
+
+6. Am i missing any steps or things you believe i should be keep  in mind? 
+
+Thanks! Would be great help 
+"
+1,nkffues,t3_1obad7k,2025-10-20 04:20:51 UTC,Mobile_Scientist1310,"How to perform synthetic control for multiple treated units? What are the things to keep in mind while performing it? Also, what python package i could use? Also have questions about metrics",1,1,Check causalimpact package or geolift package. It should help you. There is a good chunk of documentation. You can combine multiple controls to build counterfactuals for comparison during the test period.
+2,nknow9j,t3_1obad7k,2025-10-21 19:57:58 UTC,BingoTheBarbarian,"How to perform synthetic control for multiple treated units? What are the things to keep in mind while performing it? Also, what python package i could use? Also have questions about metrics",1,0,"Is this a personal project or work project? If work, I would generally recommend not having a million kpis and stick to the most impactful ones as your “North Star(s)”. It turns into a fishing expedition if you have tons of kpis and then is basically same as p-hacking. As to your other questions:
+
+1. Can do it multiple ways. You can regress the mean of all treated units on individual control units, or regress each treated unit on all control units.
+
+2. I’m not sure what you mean by anchor market
+
+3. Don’t include treatment units if you’re doing a placebo test. You don’t want to regress on something that you know is likely impacted.
+
+4. I’m not sure what you’re asking here. You will have to regress each kpi individually because they will have different coefficients.
+
+5. Synthetic regression is simple enough that any regression package is fine (scikit.learn being the most ubiquitous one)
+
+6. No, but I’m not a synthetic methods master, I mostly use/have seen it used to get directional results with no real hardcore stats applied to it. It’s more like, did we move the needle, by how much, and what’s the margin of error for when some initiative is ROI negative and do we believe that it’s plausible we hit that"
+3,nkfhaov,t1_nkffues,2025-10-20 04:32:01 UTC,Starktony11,"How to perform synthetic control for multiple treated units? What are the things to keep in mind while performing it? Also, what python package i could use? Also have questions about metrics",1,0,"Hi, thanks for the response! so i do i make confer factual for each treatment unit ? 
+Like 3 states in treatment, do i build synthetic for each states?
+
+Edit- i looked it up causalimpact uses baysian approach, and geolift looked like good one but it sys it was just made for R, trying to find how to use it in python"

@@ -1,0 +1,171 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1obvzq9,null,2025-10-20 22:32:31 UTC,xCrek,Feeling like I’m falling behind on industry standards,242,77,"I currently work as a data scientist at a large U.S. bank, making around $182K. The compensation is solid, but I’m starting to feel like my technical growth is being stunted.
+
+A lot of our codebase is still in SAS (which I struggle to use), though we’re slowly transitioning to Python. We don’t use version control, LLMs, NLP, or APIs — most of the work is done in Jupyter notebooks. The modeling is limited to logistic and linear regressions, and collaboration happens mostly through email or shared notebook links.
+
+I’m concerned that staying here long-term will limit my exposure to more modern tools, frameworks, and practices — and that this could hurt my job prospects down the road.
+
+What would you recommend I focus on learning in my free time to stay competitive and become a stronger candidate for more technically advanced data science roles?
+
+"
+1,nkic3fu,t3_1obvzq9,2025-10-20 22:39:22 UTC,phoundlvr,Feeling like I’m falling behind on industry standards,271,1,"So that’s banking. I just left a bank not too long ago after a few years and… I mean it’s run by bankers. They value the number of years not the quality of experience. 
+
+If you think you’re falling behind then do projects to stay sharp and apply for other jobs."
+2,nkirrmn,t3_1obvzq9,2025-10-21 00:23:09 UTC,Ghost-Rider_117,Feeling like I’m falling behind on industry standards,111,2,"honestly dude you're in a pretty solid spot career-wise. yeah the tech stack might feel dated but here's the thing - you're getting paid well and learning the business side which is huge. 
+
+
+
+my advice? do some side projects on github to learn modern stuff (docker, git, mlops basics) and keep applying around. banks are slow movers but that stability + comp is nothing to sneeze at while you upskill."
+3,nkidm0z,t3_1obvzq9,2025-10-20 22:51:41 UTC,neo2551,Feeling like I’m falling behind on industry standards,127,1,"I was making the same income before switching to Google.
+
+I am mostly using SQL in the technical field, and that probably could be half coded by Gemini.
+
+But my added value is in knowing how to challenge the numbers and validate them, because nuance and context is still valued. The point of my comment: focus on the business impact, not the technical aspect. "
+4,nkjmeoo,t3_1obvzq9,2025-10-21 03:31:38 UTC,senorgraves,Feeling like I’m falling behind on industry standards,61,2,"I don't know why no one is mentioning it, but one of the best options for you is to stay and be the person that is driving the tech stack forward. Learn modern practices and advocate for them to your bosses. Even if they are not receptive, eventually they'll be told by someone who outranks them to modernize and suddenly you'll be the most valuable person. 
+
+Also, there is probably a team in the company using a better stack and you just don't realize it. Look for them and talk to them and maybe eventually transfer there or just use their tools to show your area The Way. 
+
+Source: I lead a small DS team in an insurance company that was way ahead of all the other data/analytics teams who were on SAS... until they all had to switch to python and cloud recently, while my teams are continuing maturing dev ops practices and learning to deliver more than just data (applications and services)"
+5,nkjf9uc,t3_1obvzq9,2025-10-21 02:45:24 UTC,Babbage224,Feeling like I’m falling behind on industry standards,20,0,"Your situation is similar to a lot of DS in non-tech, Fortune 50 companies. I was also doing a lot of SAS/Jupyter Notebooks when I was a first few years into my first role. If you’re in an area that isn’t very big on tech and concerned about your career growth, I would encourage you to get more testing, forecasting, and causal inference rather than LLM’s/NLP. You can also learn that stuff on the side and try to find mentors at work that are actively working on it"
+6,nkjvs6h,t3_1obvzq9,2025-10-21 04:42:34 UTC,Satanwearsflipflops,Feeling like I’m falling behind on industry standards,19,1,No version control 💀
+7,nkjny0w,t3_1obvzq9,2025-10-21 03:42:26 UTC,AnyMe92,Feeling like I’m falling behind on industry standards,11,0,"I’ll be honest, your job sounds swell (to me). That being said, I’d love to know where you work. There is so much hype moving so quickly it’s hard to keep up with what matters/sticks. Do passion project on the side if you’d like. Cheers"
+8,nkkh1dn,t3_1obvzq9,2025-10-21 08:11:06 UTC,Excabinet999,Feeling like I’m falling behind on industry standards,9,2,"US salaries are just absurd, lol.
+
+You would earn half in germany."
+9,nkjwr52,t3_1obvzq9,2025-10-21 04:50:34 UTC,toughtbot,Feeling like I’m falling behind on industry standards,7,2,Is jupyter notebooks outdated?
+10,nkikzvk,t3_1obvzq9,2025-10-20 23:41:16 UTC,FineProfessor3364,Feeling like I’m falling behind on industry standards,13,3,Kinda surprised jupyter nbs are used in a prod env
+11,nkkl0sy,t3_1obvzq9,2025-10-21 08:55:41 UTC,Jealous-Reality5977,Feeling like I’m falling behind on industry standards,7,1,yall dont listen… no one is answering the one question OP asked … “how to stay relevant?” … did not ask “should i stay?” or “am i in a bad situation?”
+12,nkk2uws,t3_1obvzq9,2025-10-21 05:43:36 UTC,MissThang96,Feeling like I’m falling behind on industry standards,4,0,"I hope you find a job more aligned to your wants and needs! 
+
+Additionally, can you recommend me for the role when you leave? 😏😅"
+13,nkkcho9,t3_1obvzq9,2025-10-21 07:20:53 UTC,Efficient_Role607,Feeling like I’m falling behind on industry standards,4,0,"Even with a good salary, it’s easy to feel stuck if you’re not learning modern tools. You could spend some time on Python, Git/version control, APIs, and maybe a bit of ML beyond regressions. Small personal projects or Kaggle challenges can help you stay sharp without leaving your job right away."
+14,nkkln3m,t3_1obvzq9,2025-10-21 09:02:31 UTC,AggressiveMayoEater,Feeling like I’m falling behind on industry standards,5,0,"Sounds similar to my friend who works in credit risk (pd,lgd modelling). If you work in a regulatory space like my friend, there is a demand in the management
+consultancy space with firms like Deloitte, Oliver Wyman. Many banks are moving their risk teams to these firms rather than developing in-house. You'll get more exposure and bigger salary from these organizations."
+15,nkl5rly,t3_1obvzq9,2025-10-21 12:05:00 UTC,thedarkpath,Feeling like I’m falling behind on industry standards,3,1, You must be in insurance or retail banking ?
+16,nkp2pnq,t3_1obvzq9,2025-10-22 00:24:58 UTC,Opposite_Ruin_3426,Feeling like I’m falling behind on industry standards,3,0,You make that much for just using those skills?!? WHAT?! I am so stunned right now.
+17,nkjkcv3,t3_1obvzq9,2025-10-21 03:17:41 UTC,skeerp,Feeling like I’m falling behind on industry standards,8,0,"People talk crappie about SAS, but the technplogy you are ""missing out on"" are easily acquirable skills. Enjoy your huge paycheck and focus on growing w.r.t theory, approach, etc. Down the line if this job disappears, you can learn about LLMs and apis in a few weeks."
+18,nkj3oxh,t3_1obvzq9,2025-10-21 01:35:23 UTC,bigchungusmode96,Feeling like I’m falling behind on industry standards,4,0,YoE and location?
+19,nkiclxd,t3_1obvzq9,2025-10-20 22:43:42 UTC,Small-Ad-8275,Feeling like I’m falling behind on industry standards,6,0,"consider focusing on python, version control, and machine learning frameworks like tensorflow or pytorch. side projects or kaggle competitions can help too. staying updated with industry trends through articles and online courses is beneficial."
+20,nkki3n9,t3_1obvzq9,2025-10-21 08:23:05 UTC,dillanthumous,Feeling like I’m falling behind on industry standards,2,0,Count your blessings dude.
+21,nkm56ni,t3_1obvzq9,2025-10-21 15:32:21 UTC,Thin_Original_6765,Feeling like I’m falling behind on industry standards,2,1,"If I may, I'm in healthcare where we pivot just as slowly if not slower, my plan is to save enough, be done with this career, and just coastFIRE.
+
+Below are my personal opinions and justification that you may not care about...
+
+There's no guarantee LLM can bring more value. Our SOTA is a CNN trained on embedded text. We've tried LLM since BERT with no improvement over SOTA. Maybe something will eventually be better, but I don't want to be in a position constantly needing to justify value with nothing to show for.
+
+Offshoring will continue to change work landscape. I saw offshore analysts grew into senior leadership. They have a career track when onshore is stuck as is. Even if I progress in my career, it means more early/late meetings with offshore resource, rather than managing my own team onshore.
+
+Lastly, I want to get out of perpetual learning of, or more accurately catching up on, tech tools. I've put in substantial effort in learning and setting up Kafka in our environment. Once we moved to Azure, Kafka pipeline became obsolete overnight. I can only go through so many of such cycle. In addition, it's just so much more fun to be learning about other things, like cooking.
+
+I had a good run but some time ago stopped believing in this career track."
+22,nktk5ax,t3_1obvzq9,2025-10-22 18:15:48 UTC,Aromatic-Fig8733,Feeling like I’m falling behind on industry standards,2,0,"Brother, you doing just fine😂.. as long as your current job doesn't require up skilling? You doing just fine."
+23,nkverlv,t3_1obvzq9,2025-10-23 00:02:37 UTC,Dense_Chair2584,Feeling like I’m falling behind on industry standards,2,0,Umm that's just banking. Most of the banks are restricted to linear and logistic regression due to the regulatory requirements of models being interpretable.
+24,nkj1ljr,t3_1obvzq9,2025-10-21 01:22:25 UTC,DFW_BjornFree,Feeling like I’m falling behind on industry standards,3,1,"So you work at CitiBank? 
+
+
+Everyone I know at Wellsfargo and JPM use python, scala, have internal AI tooling, etc. "
+25,nkij0rd,t3_1obvzq9,2025-10-20 23:28:33 UTC,TowerOutrageous5939,Feeling like I’m falling behind on industry standards,3,0,Damn that’s crazy
+26,nkig1lh,t3_1obvzq9,2025-10-20 23:09:03 UTC,gpbuilder,Feeling like I’m falling behind on industry standards,2,0,"Your assessment is correct and I would move toward a company with more modern tech stack if possible, it will also come with higher pay."
+27,nkj0jh7,t3_1obvzq9,2025-10-21 01:15:55 UTC,PuzzleheadedArea1256,Feeling like I’m falling behind on industry standards,1,0,"If you want to do even less, work for a large teaching hospital. Excel and SQL will move you to a directorship if you “know enough about the business” it’s BS. Focus on value."
+28,nkkot2l,t3_1obvzq9,2025-10-21 09:36:55 UTC,PetyrLightbringer,Feeling like I’m falling behind on industry standards,1,0,You don’t use version control???
+29,nkkz072,t3_1obvzq9,2025-10-21 11:12:57 UTC,sneaky_turtle_95,Feeling like I’m falling behind on industry standards,1,0,"Yet here we are in Canada trying to learn everything new to stay in the loop, and with the VP of DEAI in the company where I work basically forcing agentic AI on us.. and we barely make 90k-100k canadian dollars. I really have to leave Canada…"
+30,nkl535r,t3_1obvzq9,2025-10-21 11:59:59 UTC,Quiet_Form_2800,Feeling like I’m falling behind on industry standards,1,0,"That's actually concerning, you are just a restructuring or optimisation meeting away from a layoff
+Usually it takes some time but finally all such simple work is outsourced to a product and with GenAI it will happen sooner"
+31,nkl5k6w,t3_1obvzq9,2025-10-21 12:03:28 UTC,lowkeyfat,Feeling like I’m falling behind on industry standards,1,1,wtf where are you working making that much as a data scientist lol are you a vp?
+32,nklq307,t3_1obvzq9,2025-10-21 14:11:34 UTC,cowsmakemehappy,Feeling like I’m falling behind on industry standards,1,0,JPM? Sounds exactly like my experience at JPM haha
+33,nl38nps,t3_1obvzq9,2025-10-24 05:45:37 UTC,Little_Television81,Feeling like I’m falling behind on industry standards,1,0,"Id focus on creating things in GitHub, focusing on other projects that are creative, cutting edge. In my opinion volunteering for extra projects at work that may be outside your job scope could help too. As a disclaimer I’m not a data scientist yet but I’m at the tail end of school and here’s what I’ve been doing to build up my technical skills for interviews is 1. Continue to do extra study every day of terms, functions, concepts. Things like oh the difference between a merge, join and concat and what use cases use each. Also difference between inner, outer, right, and left joins is important too and use cases for each. Many more but I think you get the gist. 2. Volunteer for extra projects outside of your scope. Recently I have been using Python on a daily basis at my job even though I am a SR. QA Specialist right now but it has paid off creating projects in Python in my daily operations and volunteering for extra projects. The more I practice the better I will be. I’ll give you an example of how this paid off: recently was asked to help create ML model and help analysts with Python too. I couldn’t even believe I was allowed to let alone be included like a project like that but I wouldn’t have been given that opportunity at such a young time in my career (haven’t even graduated) if I didn’t make an impact with Python. Sending emails on what errors can arise and troubleshooting those errors by automatically associating them with what needs to be fixed has also helped my career a lot and helped analysts. I’ll be graduating with a TON of real world experience but what I’m trying to point out is you can apply your work to any situation if you’re willing to take on extra work you can make a huge difference, get noticed in addition to building your technical skills and putting them to use so they get ingrained in your long term memory. 
+
+In addition to all of this you can start collecting certifications. I’m collecting a bunch of data architecture ones before i graduate. Is CDMP in your horizon? That one is huge, obviously I’m not gonna be taking that one yet 😆
+
+You guys use Jupyter notebooks? I mean that is pretty decent but I feel like it’s a lot slower than other programs like spyder but that’s just a personal opinion and you may be using it because .ipynb."
+34,nkj0hb2,t3_1obvzq9,2025-10-21 01:15:34 UTC,zangler,Feeling like I’m falling behind on industry standards,1,0,"Yes, you are falling behind. These skills are...not...ideal. the market though... probably less ideal
+
+However, you can EASILY up skill and work on stuff yourself...
+
+Find something you are interested in and a new method or technique you haven't used before!"
+35,nkmgdvl,t3_1obvzq9,2025-10-21 16:30:04 UTC,babyAlpaca_,Feeling like I’m falling behind on industry standards,0,0,"I had a similar experience in my first job. Hated SAS, tried to get people to start using version control etc. I just left after a few months and never regretted it. 
+
+A lot of people here say, learn in your free time. I would never do that. It’s not worth it imao. I don’t think, the moment you die you will regret not learning about this one fancy python package. But maybe I am just European 🤷🏼‍♂️."
+36,nkqrzfu,t3_1obvzq9,2025-10-22 08:06:38 UTC,Cross_examination,Feeling like I’m falling behind on industry standards,0,0,Cry me a river. Do you want change? Drive that change. Go and do LLMs all day for $100k if you think that’s better.
+37,nksi1ts,t3_1obvzq9,2025-10-22 15:14:28 UTC,Uncovered-Myth,Feeling like I’m falling behind on industry standards,0,0,"Horror movies would be way scarier if they showed no version control instead of a ghost. NGL I guess you are definitely in a good position right now, tech skills don't mean anything without domain knowledge and you're slowly moving towards a product expert which is way more valuable."
+38,nl27e2f,t3_1obvzq9,2025-10-24 01:27:56 UTC,po-handz3,Feeling like I’m falling behind on industry standards,0,0,"I had to get a second unpaid job at a sweat equity start up to actually feel like j was learning and building again
+
+
+You will absolutely be behind the ball and at a disadvantage compared to more junior peers should you need to change employers  "
+39,nl70wle,t3_1obvzq9,2025-10-24 20:03:14 UTC,adrian__dg,Feeling like I’m falling behind on industry standards,0,0,Interesting case!
+40,nkk5npj,t3_1obvzq9,2025-10-21 06:10:35 UTC,Thin_Rip8995,Feeling like I’m falling behind on industry standards,-7,0,"You’re not behind - you’re just inside a legacy machine that prints money and resists change
+
+Don’t wait for them to modernize  
+Start building your own stack in parallel:
+
+* Git + GitHub - version control isn’t optional
+* SQL + Pandas mastery - speed + clarity wins
+* One end-to-end project with API ingestion, vector storage, and LLM prompt chaining
+* Docker or Streamlit for shipping your work cleanly
+* Bonus: build a blog or portfolio site to break down your projects like a product
+
+The job pays you to coast  
+Use that cushion to *build your next move*
+
+[The NoFluffWisdom Newsletter](https://NoFluffWisdom.com/Subscribe) has some systems-level takes on career and execution that vibe with this - worth a peek!"
+41,nkidhsw,t1_nkic3fu,2025-10-20 22:50:49 UTC,xCrek,Feeling like I’m falling behind on industry standards,48,3,"I do believe I am learning a lot here, just not technically."
+42,nkkc3fg,t1_nkirrmn,2025-10-21 07:16:38 UTC,VGBB,Feeling like I’m falling behind on industry standards,19,0,OR be ok with letting the younger people do the data and go full business side. You get paid lunches to shmooze instead of working through lunch bud 🤓
+43,nl0vx6p,t1_nkirrmn,2025-10-23 20:54:15 UTC,Cheeseycube,Feeling like I’m falling behind on industry standards,2,1,This has gotta be AI
+44,nl2i66a,t1_nkidm0z,2025-10-24 02:32:21 UTC,Quiet-Walk-9341,Feeling like I’m falling behind on industry standards,1,1,What do you now do at Google if you don’t mind sharing?
+45,nkm1lw4,t1_nkjmeoo,2025-10-21 15:13:40 UTC,arash6990,Feeling like I’m falling behind on industry standards,6,0,"It's sometimes easier said than done unless you are a VP/ director. 
+The guardrails and inertia can be huge the bigger the bank is."
+46,nkk7dk0,t1_nkjmeoo,2025-10-21 06:27:41 UTC,super-sky-4000,Feeling like I’m falling behind on industry standards,3,0,This.
+47,nkpkft4,t1_nkjvs6h,2025-10-22 02:12:02 UTC,schyler523,Feeling like I’m falling behind on industry standards,6,1,My work blocks access to GitHub. Our version control is…not good. It’s very frustrating.
+48,nkkqm4x,t1_nkkh1dn,2025-10-21 09:55:46 UTC,audioAXS,Feeling like I’m falling behind on industry standards,2,0,And in the US most people only have a Bsc degree...
+49,nl27rk4,t1_nkkh1dn,2025-10-24 01:30:08 UTC,po-handz3,Feeling like I’m falling behind on industry standards,-1,0,You guys get what you vote for
+50,nl00om3,t1_nkjwr52,2025-10-23 18:21:23 UTC,InternationalMany6,Feeling like I’m falling behind on industry standards,0,0,"It’s easily abused. 
+
+It’s often not a lot better than doing data analysis in Excel spreadsheets that get emailed around. "
+51,nkxydjs,t1_nkjwr52,2025-10-23 12:02:59 UTC,murky_pools,Feeling like I’m falling behind on industry standards,0,0,Co ask
+52,nkilnl7,t1_nkikzvk,2025-10-20 23:45:33 UTC,ChilledRoland,Feeling like I’m falling behind on industry standards,19,1,Unfortunately quite common
+53,nkj7x2s,t1_nkikzvk,2025-10-21 02:00:30 UTC,bakochba,Feeling like I’m falling behind on industry standards,8,0,"Mr took. I'm in pharma and we are also in a regulated field. We moved from SAS to R and I had to jump through major hoops to get a validated environment so we can submit our data to the FDA. 
+
+Our only python is in AWS and we can't use jupyter notebooks, validated and controlled versions only."
+54,nkjuwml,t1_nkikzvk,2025-10-21 04:35:29 UTC,cpsnow,Feeling like I’m falling behind on industry standards,5,0,"They are convenient to use, easy to set-up, good enough at small scale. For a team of 1-3 data scientists you don't need to over engineer your tools to deliver value."
+55,nkmudjw,t1_nkkl0sy,2025-10-21 17:36:19 UTC,,Feeling like I’m falling behind on industry standards,1,1,[deleted]
+56,nkl8y05,t1_nkl5rly,2025-10-21 12:27:11 UTC,xCrek,Feeling like I’m falling behind on industry standards,5,0,I’m in retail banking at a bulge bracket bank. I work on marketing models.
+57,nkm8vkw,t1_nkm56ni,2025-10-21 15:51:31 UTC,xCrek,Feeling like I’m falling behind on industry standards,3,1,I feel that I’m only 26. I definitely don’t want to be a hands-on keyboard person in the future. I just want to set myself up in the future andget out of all this debt from college.
+58,nkjl5cj,t1_nkj1ljr,2025-10-21 03:22:57 UTC,xCrek,Feeling like I’m falling behind on industry standards,5,0,No.
+59,nkl911q,t1_nkl5k6w,2025-10-21 12:27:45 UTC,xCrek,Feeling like I’m falling behind on industry standards,2,1,I am an AVP step down from VP.
+60,nkjrbsc,t1_nkidhsw,2025-10-21 04:07:46 UTC,Achrus,Feeling like I’m falling behind on industry standards,64,1,"It’s the same in healthcare.  Though as you progress in your career understanding the business side becomes more important than the technical unless the business is itself technical.  
+
+Regression is perfectly fine for financial data.  The old models still work and they work well for their use cases.  
+
+Now I’m pretty cynical towards GenAI / LLMs, but do you know how to handle OAuth2 and call a REST API?  That’s pretty much it for GenAI stuff on the technical side.  Everything else is vendor specific and is constantly changing every year it seems.  Docs from 1-2 years ago are already out dated for vendor specific tools."
+61,nkifktf,t1_nkidhsw,2025-10-20 23:05:49 UTC,Canadian_Border_Czar,Feeling like I’m falling behind on industry standards,135,2,"You're making 182k dude, and youre working at a bank.
+
+
+Have you seen what its like out there for other people in your profession? Theyre getting replaced by garbage mad libs machines."
+62,nkj7cvo,t1_nkidhsw,2025-10-21 01:57:07 UTC,bakochba,Feeling like I’m falling behind on industry standards,5,0,It's the same in pharma and other regulated fields.
+63,nl1k6s7,t1_nl0vx6p,2025-10-23 23:08:36 UTC,Ghost-Rider_117,Feeling like I’m falling behind on industry standards,1,0,lol thanks but i'm the real deal lol
+64,nl3dzu0,t1_nl2i66a,2025-10-24 06:35:15 UTC,neo2551,Feeling like I’m falling behind on industry standards,1,0,"I protect our users by preventing violent content from being surfaced, and try to catch pedophiles.
+
+Technically, I design how data should be selected for training our models and how we evaluate them.
+
+Before I was trying to prevent scammers from surfacing their offers by measuring how effective we were in our intervention (A/B testing).
+
+My main technical skills: editing config files (think of yaml with some functions), SQL, Vega-lite [and a good base around automating stuff to be more efficient], also a fair amount of willingness to call out BS on claims.
+
+But don’t take advice from me, I am among the loosers there 🤣. I am still at the same level as when I joined 3 years ago."
+65,nkqk4kz,t1_nkpkft4,2025-10-22 06:48:19 UTC,Satanwearsflipflops,Feeling like I’m falling behind on industry standards,4,0,Unacceptable tbh
+66,nkk02l2,t1_nkilnl7,2025-10-21 05:18:30 UTC,ddastana,Feeling like I’m falling behind on industry standards,5,0,"Yeah, it's pretty wild how many places still rely on Jupyter for production. It's great for prototyping but definitely not ideal for long-term projects. If you can push for better practices or at least start using version control on your own, that's a solid step toward modernizing your workflow."
+67,nkmv1c0,t1_nkmudjw,2025-10-21 17:39:23 UTC,Jealous-Reality5977,Feeling like I’m falling behind on industry standards,0,0,whats he said
+68,nkmardy,t1_nkm8vkw,2025-10-21 16:01:02 UTC,Thin_Original_6765,Feeling like I’m falling behind on industry standards,2,0,"ahh. I should've asked. We're in different life stages.
+
+In that case, I have nothing special to offer that you don't already know such as keep doing good work and try to get into transformational projects. As slow as healthcare industry moves, we still launch changes in 1-2 years interval."
+69,nklbg5h,t1_nkl911q,2025-10-21 12:43:52 UTC,lowkeyfat,Feeling like I’m falling behind on industry standards,2,1,Ok haha cause I work at a large bank and I know no one on my team makes nearly as much. Can I ask what bank or what state/city?
+70,nkncsip,t1_nkjrbsc,2025-10-21 19:02:11 UTC,Andy521109,Feeling like I’m falling behind on industry standards,7,0,"Apparently things are changing every month, and yes it’s so vendor specific and whatever your team lead wants lol"
+71,nkihnb4,t1_nkifktf,2025-10-20 23:19:43 UTC,xCrek,Feeling like I’m falling behind on industry standards,83,1,I’m not saying anyone’s situation isn’t worse than mine. I’m just here asking for advice dawg.
+72,nkjwjh6,t1_nkifktf,2025-10-21 04:48:48 UTC,WorrryWort,Feeling like I’m falling behind on industry standards,7,0,Mad libs 😂🤣😂🤣😂🤣 I know your age range
+73,nklmub7,t1_nklbg5h,2025-10-21 13:53:12 UTC,xCrek,Feeling like I’m falling behind on industry standards,4,1,I work in NYC but at one of the bulge bracket banks.
+74,nkj2y5f,t1_nkihnb4,2025-10-21 01:30:43 UTC,PlaneObject8557,Feeling like I’m falling behind on industry standards,38,1,I think you need to accept that you make real good money at a great job. You can learn stuff on your own but I wouldn’t go around thinking you’re in a bad situation at all.
+75,nklnqeh,t1_nklmub7,2025-10-21 13:58:16 UTC,lowkeyfat,Feeling like I’m falling behind on industry standards,1,0,That makes sense
+76,nkkovhs,t1_nkj2y5f,2025-10-21 09:37:39 UTC,PetyrLightbringer,Feeling like I’m falling behind on industry standards,6,1,These are also the prime jobs for automation so I wouldn’t make him think this is a safe long term bet
+77,nkl1yh9,t1_nkkovhs,2025-10-21 11:36:38 UTC,PlaneObject8557,Feeling like I’m falling behind on industry standards,8,0,"And that is exactly why it is beneficial. 
+
+They know how it is manually done rather than someone who is utilizing AI/automation to do the work for them. At the end of the day you need someone to design that and fully understand the process regardless of AI or not, which they do and will likely result in an even higher salary."

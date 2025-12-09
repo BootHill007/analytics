@@ -1,0 +1,57 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1oana21,null,2025-10-19 11:28:42 UTC,Emergency-Agreeable,I built a project and I thought I might share it with the group,41,10,"Disclaimer: It's UK focused.
+
+  
+Hi everyone,
+
+When I was looking to buy a house, a big annoyance I had was that I couldn’t easily tell if I was getting value for money. Although, in my opinion, any property is expensive as fuck, I knew that definitely some are more expensive than they should be, always within context.
+
+At the time, what I did was manually extract historical data for the street and for the property I was interested in, in an attempt to understand whether it was going for more than the street average or less, and why. It wasn’t my best analysis, but it did the job.
+
+Fast forward a few years later, I found myself unemployed and started building projects for my portfolio, which brings us to this post. I’ve built an app that, for a given postcode, gives you historical prices, price per m², and year-on-year sales for the neighbourhood, the area, and the local authority the property falls under, as well as a property price estimation summary.
+
+There are, of course, some caveats. Since I’m only using publicly available data, the historical trends are always going to be 2–3 months behind. However, there’s still the capacity to see overall trends e.g. an area might be up and coming if the trendline is converging toward the local authority’s average.
+
+As for the property valuation bits, although I’d say it’s as good as what’s available out there, I’ve found that at the end of the day, property prices are pretty much defined by the price of the most recent, closest property sold.
+
+Finally, this is a portfolio project, not a product  but since I’m planning to maintain it, I thought I might as well share it with people, get some feedback, and maybe even make it a useful tool for some.
+
+  
+As for what's going on under the hood. The system is organized into three modules: WH, ML, and App. Each month, the WH (Warehouse) module ingests data into BigQuery, where it’s transformed following a medallion architecture. The ML module is then retrained on the latest data, and the resulting inference outputs are stored in the gold layer of BigQuery. The App module, hosted on a Lightsail instance, loads the updated gold-layer inference and analytics data after each monthly iteration. Within the app, DuckDB is used to locally query and serve this data for fast, efficient access.
+
+Anyway, here’s the link if you want to play around:  [https://propertyanalytics.uk](https://propertyanalytics.uk)
+
+Note: It currently covers England and Wales, only.
+
+https://preview.redd.it/s220a3z702wf1.png?width=566&format=png&auto=webp&s=1999caa45801a0ab216fa63e2de09cc9c6dfafaf
+
+"
+1,nkaidiy,t3_1oana21,2025-10-19 11:36:28 UTC,Small-Ad-8275,I built a project and I thought I might share it with the group,7,0,"interesting project, especially for those navigating the uk property market. your approach seems quite thorough."
+2,nkap5ns,t3_1oana21,2025-10-19 12:29:12 UTC,badgerofzeus,I built a project and I thought I might share it with the group,5,0,"Great tool. Simple but effective 
+
+Get some areas for ads on that and you’ll make a killing. Less transparent perhaps, but you could also store data for searches and monetise that as well - though once this gains popularity you’ll struggle to differentiate between users and their intent on using it unless you force sign ups… which (hopefully) defeats the point of why you’ve done this 
+
+Everyone else has gate-kept their valuations on their site because they want sign up data"
+3,nkbfb20,t3_1oana21,2025-10-19 15:05:05 UTC,NickSinghTechCareers,I built a project and I thought I might share it with the group,3,0,"Nice, great work on this! This is a perfect portfolio project for your career :)"
+4,nkbxdg0,t3_1oana21,2025-10-19 16:35:49 UTC,felipevalencla,I built a project and I thought I might share it with the group,3,0,This is actually a pretty helpful tool for anyone trying to buy or sell their property. Good job!
+5,nkdbun4,t3_1oana21,2025-10-19 20:37:29 UTC,MardyGuy,I built a project and I thought I might share it with the group,2,0,"This is really great, works well!"
+6,nkehdua,t3_1oana21,2025-10-20 00:30:10 UTC,greasytacoshits,I built a project and I thought I might share it with the group,2,1,"This is genuinely impressive work  love how you turned a personal frustration into something actually useful. The architecture breakdown is super clean too. Curious though, how accurate have you found the valuation estimates compared to something like Zoopla or Rightmove?"
+7,nkexqvt,t3_1oana21,2025-10-20 02:13:59 UTC,Dry-Event-5477,I built a project and I thought I might share it with the group,2,0,"This is a fabulous project piece that showcases many facets of data science discipline. Would love to see your project repo, too. Excellent work!"
+8,nkao5xd,t3_1oana21,2025-10-19 12:21:59 UTC,tootieloolie,I built a project and I thought I might share it with the group,5,0,"Nice project. What I'll say is that advertised prices are always higher than actual prices that people pay. So advertised prices represent what that market is asking for. 
+
+I did a google forms poll in my complex to estimate that gap, because my landlord wanted to increase my rent by 30% based on advertised prices. And what I found was the average estate agent prices were about 30% higher than what people are actually paying. Luckily, she reduced it to 15%. 
+
+But upon firther research, estate agentsare trained to inflate the prices in October to Test the market, i.e. if we ask for 50% higher than usual, will people actually fall for it. However, once they realise that no one is buying, they lower their standards.
+
+Your best option is to sign a deal before October or after their testing ends i.e. December, but you run the risk of not finding a place."
+9,nkd6iw0,t3_1oana21,2025-10-19 20:11:15 UTC,zoeyy12345,I built a project and I thought I might share it with the group,1,0,Seems not working for Scotland postcode. I think property agencies have similar models as they mentioned they have database to predict the range of reasonable selling price but they got more information. Yours definitely can benefit buyers.
+10,nkfz6kn,t1_nkehdua,2025-10-20 07:14:36 UTC,Emergency-Agreeable,I built a project and I thought I might share it with the group,2,0,"Thanks mate:)
+
+On the hold out test set on average it’s +-7% On the back testing- each month when I get the fresh readings I compare them against the existing model get a feeling how well it actually performed, +-11% on average. They are not good but neither are the big ones, the features you would need to make a proper evaluation are not available and will never be. 
+
+Zoopla and rightmove have a head start due the data they have from the listings but these data barely cover 25% of the market. For the rest we are on the boat in terms of available features. For this 25% they have the total number of bedrooms and pictures which would result in some interesting features and better trained model. Also given that as things are the asking price of house is heavily influenced by the recently sold house nearby having the most recent data is good but again that’s for a fraction of the market.
+
+Also, what I noticed is that rightmove is giving evaluation only for properties that are previously sold, which a smart move because although they don’t give estimation for everything when they do it’s well calibrated. As for Zoopla for some reason they are over evaluating every property out there, it feels that they have applied +20% clause at any estimation. 
+
+
+Also a very big problem is the erroneous entries there are properties out there in middle of nowhere that have allegedly been sold for £30m. And Zoopla quite often has missed those and gives you silly evaluations. I would say between the two of them rightmove has done a better job and they have thought about it properly."

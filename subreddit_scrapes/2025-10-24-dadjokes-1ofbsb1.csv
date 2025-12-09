@@ -1,0 +1,13 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1ofbsb1,null,2025-10-24 22:47:38 UTC,Micro_Pinny_360,Why shouldn't you trust Linux users with information?,13,11,They rely way too much on sudo-science
+1,nl7wa10,t3_1ofbsb1,2025-10-24 22:56:26 UTC,Fluxmuster,Why shouldn't you trust Linux users with information?,5,0,I wouldn't' trust anything created by a guy named Lyin' us.
+2,nl8ovsj,t3_1ofbsb1,2025-10-25 01:56:28 UTC,Winter_Blackberry609,Why shouldn't you trust Linux users with information?,3,0,Don't *bash* it. Your bias *buffer* is over flowing.
+3,nl8ucsd,t3_1ofbsb1,2025-10-25 02:32:03 UTC,keeeeevviiiiin,Why shouldn't you trust Linux users with information?,1,0,OP you should cross post on r/programmerhumor
+4,nl7vk7u,t3_1ofbsb1,2025-10-24 22:52:00 UTC,jiminisall69,Why shouldn't you trust Linux users with information?,-2,3,Bruh this was weird. 
+5,nl7xupv,t1_nl7vk7u,2025-10-24 23:06:09 UTC,TastySpare,Why shouldn't you trust Linux users with information?,8,1,"man, I thought it was apt"
+6,nl8or1w,t1_nl7vk7u,2025-10-25 01:55:37 UTC,MoistLewis,Why shouldn't you trust Linux users with information?,5,1,That’s what she sed.
+7,nl8djnl,t1_nl7vk7u,2025-10-25 00:43:55 UTC,MaximumDerpification,Why shouldn't you trust Linux users with information?,6,0,Get a grep bro
+8,nl7y4m5,t1_nl7xupv,2025-10-24 23:07:50 UTC,jiminisall69,Why shouldn't you trust Linux users with information?,-2,1,Apt?
+9,nl8vyqo,t1_nl8or1w,2025-10-25 02:41:59 UTC,TreebeardsMustache,Why shouldn't you trust Linux users with information?,2,0,Awk-ward...
+10,nl81jku,t1_nl7y4m5,2025-10-24 23:28:34 UTC,Micro_Pinny_360,Why shouldn't you trust Linux users with information?,3,1,"Apt is the package manager (the program that installs other programs) on Debian Linux and its derivatives, including Ubuntu"
+11,nl82wrl,t1_nl81jku,2025-10-24 23:36:51 UTC,jiminisall69,Why shouldn't you trust Linux users with information?,-1,0,Oh ok. I use Linux but I'm not good at it lol

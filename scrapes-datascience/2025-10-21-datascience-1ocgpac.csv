@@ -1,0 +1,30 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1ocgpac,null,2025-10-21 15:54:24 UTC,nullstillstands,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,16,10,
+1,nkme7hu,t3_1ocgpac,2025-10-21 16:18:55 UTC,Iron-Over,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,22,1,"The AI excuse, being used to cover up over hiring and mismanagement."
+2,nkp9q9u,t3_1ocgpac,2025-10-22 01:06:42 UTC,Pvt_Twinkietoes,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,5,2,"TLDR:
+
+>The Bottom Line
+>AI will eventually reshape work — but right now, it’s reshaping press releases.
+
+>Behind every “AI-driven restructuring” headline, there’s often a cost-cutting decision wearing a high-tech disguise.
+
+>So the next time a company blames AI for layoffs, take it with a grain of salt. There’s more to tech layoffs than meets the eye."
+3,nknc430,t3_1ocgpac,2025-10-21 18:59:02 UTC,TheTresStateArea,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,6,0,"I couldn't figure it out. Either its embracing innovation or ""couldn't be reskilled"""
+4,nl96269,t3_1ocgpac,2025-10-25 03:52:55 UTC,VegetableFrame7832,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,1,0,What about the real user experience?
+5,nknspjv,t1_nkme7hu,2025-10-21 20:15:52 UTC,ThenExtension9196,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,7,1,Tbh I don’t think they care much about covering that up. Shareholders love hearing a simple “streamlining operations”.
+6,nlcqutb,t1_nkp9q9u,2025-10-25 18:49:27 UTC,Deto,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,2,0,Glad this is finally being reported. So many ne s outlets just taking companies at their word with this BS over the last few years
+7,nl26o48,t1_nkp9q9u,2025-10-24 01:23:46 UTC,letsTalkDude,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,1,1,ai will do a lot of things but cost cutting is not one of them.
+8,nl26jbv,t1_nknspjv,2025-10-24 01:23:00 UTC,letsTalkDude,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,1,0,"throwing people out in the name of ai , lean shows investors that company has figured out ai usage. they are expecting bottom lines to improve. not sure, how long can they pull this off !"
+9,nl2g0zb,t1_nl26o48,2025-10-24 02:19:27 UTC,Pvt_Twinkietoes,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,1,1,"That's not true, yes there's varying levels of things we can automate and there are varying levels of cost associated to each. 
+
+Human labour comes with monetary cost - pay, replacement for sick days off, insurance, paid leave etc, and non-monetary which can be difficult to price - how one person affect the other's morale in the team. We can achieve a net lower cost by removing human labour.
+
+We have automated lots of things before - surveillance, defect detection etc, and we don't do them for fun. It's either it is a total cost reduction of net increase in productivity which leads to net output."
+10,nl2s0tb,t1_nl2g0zb,2025-10-24 03:35:27 UTC,letsTalkDude,Meet the New Buzzword Behind Every Tech Layoff — From Salesforce to Meta,2,0,">  
+net increase in productivity which leads to net output.
+
+yes this will definitely happen. 
+
+your though process is excellent. you have counted team dependencies, collaboration etc. i like it.   
+for calculating AI costs we need a similar approach. cost of energy, inflation of energy prices (this increase is not limited to the corporation using AI but to the other strata of society as well), impact on prices of products of those industries.   
+AI is not going to be difficult in terms of use cases or implementation but in terms of sustainability and cost."

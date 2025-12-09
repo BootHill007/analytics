@@ -1,0 +1,80 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1oba336,null,2025-10-20 04:01:46 UTC,AutoModerator,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",23,20," 
+
+Welcome to this week's entering & transitioning thread! This thread is for any questions about getting started, studying, or transitioning into the data science field. Topics include:
+
+* Learning resources (e.g. books, tutorials, videos)
+* Traditional education (e.g. schools, degrees, electives)
+* Alternative education (e.g. online courses, bootcamps)
+* Job search questions (e.g. resumes, applying, career prospects)
+* Elementary questions (e.g. where to start, what next)
+
+While you wait for answers from the community, check out the [FAQ](https://www.reddit.com/r/datascience/wiki/frequently-asked-questions) and Resources pages on our wiki. You can also search for answers in [past weekly threads](https://www.reddit.com/r/datascience/search?q=weekly%20thread&restrict_sr=1&sort=new)."
+1,nkfe6s6,t3_1oba336,2025-10-20 04:08:01 UTC,Small-Ad-8275,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",11,2,"the job market is a mess right now, recruiters ghost you after interviews, and it feels like you're sending resumes into a black hole. it's frustrating and exhausting."
+2,nkhg0gy,t3_1oba336,2025-10-20 18:54:40 UTC,Fit-Archer-7954,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",3,0,"I just entered this field last year from an adjacent data engineering field. I'm finding Agentic tools (copilot) have made my job 3x more enjoyable and easier. Am I alone in this?
+
+Most of the pain points for me used to be cloud CICD stuff. Now working in an AWS environment, the AWS mcp servers have made all the painful configuring waaaay easier. I feel like I get to focus on just building models :)"
+3,nkivcxb,t3_1oba336,2025-10-21 00:44:11 UTC,Conzie,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",3,1,"did a masters to transition out of my current industry and it feels like i got dumped out into a market that really sucks LOL
+
+i want to work on projects that would bolster my resume but feeling a little discouraged that it wouldn't be worth my time given the current market and that i should stick to my current role. has anyone landed an entry to mid level role recently that could give some insight as to how they got their position?"
+4,nkjwgv2,t3_1oba336,2025-10-21 04:48:12 UTC,Schatz_BimCoder,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,3,My man been looking for a role for 1year now in the UK. Anyone with a legitimate resource for remote roles?
+5,nkpbh7v,t3_1oba336,2025-10-22 01:17:17 UTC,Left_Quality_713,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,1,Are there any Data Engineering or Could Computing certificates that one could recommend? Pretty confident in my ability to use SQL but want to develop other skills within data engineering.
+6,nkxdh0y,t3_1oba336,2025-10-23 09:08:28 UTC,MiserablePineapple43,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,2,"hey! im 18 years old and just about to start uni for my bachelors in february. for someone like me who wants to work in a data oriented role, would it be recommended that i double major in data science+statistics or data science  +economics?
+
+thanks."
+7,nl4wrin,t3_1oba336,2025-10-24 13:47:53 UTC,ditalinidog,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,1,"Does anyone have experience transitioning from Data Analyst to MLE or is Data Scientist typically a necessary intermediary? 
+
+I am finishing up a DS masters this semester and have really enjoyed more of the heavier Python automation / engineering I do in my current job. I think it’s more of my skill set to be honest than statistics/math. I could transition to Data Engineering but I still want to use my ML knowledge and explore my interests in it. But at the end of the day I assume the content of the job is more important than the final title."
+8,nl9hu6x,t3_1oba336,2025-10-25 05:27:00 UTC,incuban,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"Hey everyone,
+
+I've just finished up in an IT Operations Manager role at an MSP, and throughout the role had some close interactions with the data science and data engineering teams at my customer. I'd never really worked with ""big data"" previously as such, and their work was endlessly fascinating to me. It seemed to pose a lot of interesting technical, architectural and any range of other challenges, but also have almost limitless options for integration and business improvement. Now that my role has finished, looking to the future poses interesting opportunities to maybe change trajectories slightly, and actually dive into an interesting field versus one I'm just experienced in and very good at.
+
+As to my question, as someone who has had nearly 20 years experience in support and operations, with approaching 10 years in various forms of senior or managerial (but still reasonably technically proficient), does this sub have any suggestions around some fundamentals or foundation style training I can look into, with the intention of moving to a managerial role within data science or big data more generally?
+
+Cheers!"
+9,nkhshse,t1_nkfe6s6,2025-10-20 20:11:44 UTC,postpastr_ck,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",6,1,"And thats when there are even jobs worth applying to. Past couple weeks the trickle of job postings seems to have slowed down even more, I think."
+10,nl8a1xm,t1_nkfe6s6,2025-10-25 00:21:27 UTC,ihateaccouting,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"Hey I totally get your frustration. Completely the market is so inflated it’s not even funny. In all honesty I have been applying for certifications and using these AI tools to make me stand out.
+
+These employers need to see you can add value if you can do that they will not value you. You gotta sell yourself!!!! An AI tool I have been using lately id MYLS AI. It is great resource where your test your interviewing and networking skills. Give you live feedback, gives you your faults and what you did right. 
+
+Hope this helps! If you’re interested in learning more send me a message would love to send this resource your way."
+11,nko0or9,t1_nkivcxb,2025-10-21 20:52:46 UTC,NerdyMcDataNerd,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",4,0,"I recently was a mentor for a person in a similar situation to yours. Recently, he got a job at a start-up. Here's what he is doing that I believe helped.
+
+1. He kept his current job and leveraged opportunities to do very simple, yet automated analytics processes in VBA and Excel.
+2. He networked at a lot of technical events (I went with him to a couple events as a wingman).
+3. He built a dashboard about a topic he was passionate about that he powers via a database that he has setup somewhere. He got all of his data from this website (as I recall): [https://data.worldbank.org/](https://data.worldbank.org/)
+4. He decided to go back to school (he's in Georgia Tech's OMSA program). Given that you did as well, this part you don't have to worry about.
+
+I think the combination of those things is what eventually got him some signal on his applications. Best of luck."
+12,nkxwqgw,t1_nkjwgv2,2025-10-23 11:51:59 UTC,Lady_Data_Scientist,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,0,https://www.welcometothejungle.com
+13,nkt3yy2,t1_nkjwgv2,2025-10-22 16:59:32 UTC,NerdyMcDataNerd,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"Not sure how much this would help, but check out this thread: [https://www.reddit.com/r/UKJobs/comments/1h5yf0b/companies\_that\_are\_fully\_remote/](https://www.reddit.com/r/UKJobs/comments/1h5yf0b/companies_that_are_fully_remote/)"
+14,nl87pva,t1_nkjwgv2,2025-10-25 00:06:37 UTC,ihateaccouting,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"A resource that I always recommend is NotebookLM, great for organizing notes, case studies, and project ideas — it keeps everything structured."
+15,nkroman,t1_nkpbh7v,2025-10-22 12:39:37 UTC,NerdyMcDataNerd,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,1,"For Professional Certifications, I recommend one of the big three cloud vendors:
+
+* AWS: [https://aws.amazon.com/certification/certified-data-engineer-associate/](https://aws.amazon.com/certification/certified-data-engineer-associate/)
+* Microsoft Azure/Fabric: [https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/?practice-assessment-type=certification](https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/?practice-assessment-type=certification)
+* GCP: [https://cloud.google.com/learn/certification/data-engineer/](https://cloud.google.com/learn/certification/data-engineer/)
+
+All of above offer free coursework to help you prepare.
+
+For general skill development (non-professional certifications/courses), check these out:
+
+* [https://github.com/DataTalksClub/data-engineering-zoomcamp](https://github.com/DataTalksClub/data-engineering-zoomcamp)
+* [https://learn.microsoft.com/en-us/training/courses/dp-203t00](https://learn.microsoft.com/en-us/training/courses/dp-203t00)"
+16,nkxwk0f,t1_nkxdh0y,2025-10-23 11:50:45 UTC,Lady_Data_Scientist,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",4,0,Statistics + computer science
+17,nl4x9ni,t1_nkxdh0y,2025-10-24 13:50:30 UTC,ditalinidog,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,"I did a CS + economics double, I really enjoyed it but a straight up statistics or math minor/double is probably more broadly applicable. The most relevant parts of econ are econometrics and honestly using and writing about models and analytical methods for behavioral concepts."
+18,nl8pisn,t1_nl4wrin,2025-10-25 02:00:37 UTC,LycheeLogic,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",1,0,">I assume the content of the job is more important than the final title.
+
+Exactly this. I wouldn't put stock into titles, as the job descriptions vary so much by company. You can broadly split data-related roles into: analytics, engineering, and modelling. There's overlap, of course, since you can't really build a model without first analyzing the data, and whatever analysis you do, you'll need to engineer a pipeline to get it in front of your internal customers.
+
+Some companies will get their data scientists to exclusively work on stats problems (e.g. running A/B tests), while others will expect them to build ML models. In other companies, model builders will be called MLEs. Some companies don't have DE roles because they're shared by DAs and DSs.
+
+In answer to your original question, you can transition from any title to any title as long as you have the requisite skills demanded by the role."
+19,nknz1zg,t1_nkhshse,2025-10-21 20:45:07 UTC,NerdyMcDataNerd,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,0,"TLDR; Tight hiring money this time of year causes pain.
+
+Depending on where you live, the slow down of job postings may partially be due to the third fiscal quarter wrapping up for a lot of companies. Usually around the fourth quarter, budgets for hiring are already finalized, set, and almost used up. So people usually stop advertising for new jobs around this time of year (plus employees are preparing for end of year vacations and holidays). Hiring efforts usually increase post (or towards the end of) the first quarter of the following year, when people return from holiday break and more budget money comes in.
+
+The other part of it is because major corporations are continuing to be conservative with their hiring budget due to economic uncertainty. So the above reasons are exacerbated.
+
+All of this makes life suck for candidates and for Data Science teams that could **really** use some new people to take up new work."
+20,nl05l3v,t1_nkroman,2025-10-23 18:45:27 UTC,Left_Quality_713,"Weekly Entering & Transitioning - Thread 20 Oct, 2025 - 27 Oct, 2025",2,0,Thank you!!!

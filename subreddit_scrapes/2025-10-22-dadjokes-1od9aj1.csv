@@ -1,0 +1,12 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1od9aj1,null,2025-10-22 14:08:31 UTC,DoctorSkelly,Have you ever met ian from Slovakia?,15,6,He's Slovak ian
+1,nksaz7y,t3_1od9aj1,2025-10-22 14:39:47 UTC,listerinebreath,Have you ever met ian from Slovakia?,7,0,I’ll have to Czech.
+2,nkslx8v,t3_1od9aj1,2025-10-22 15:33:12 UTC,paulfree17,Have you ever met ian from Slovakia?,5,2,Where do people in Warsaw keep their valuables?  In a Pole Vault of course.
+3,nktogex,t3_1od9aj1,2025-10-22 18:36:54 UTC,thunderbird89,Have you ever met ian from Slovakia?,1,0,"This is a fucking critical hit. It dealt 20 psychic damage, no saving throw."
+4,nkv8js7,t3_1od9aj1,2025-10-22 23:26:07 UTC,Viking-Mutt,Have you ever met ian from Slovakia?,1,0,"Yes, I know of him. He SVEN very naughty."
+5,nksn1wk,t1_nkslx8v,2025-10-22 15:38:33 UTC,Man-e-questions,Have you ever met ian from Slovakia?,3,0,Are you trying to Krakow joke?
+6,nksyc3c,t1_nkslx8v,2025-10-22 16:32:55 UTC,I_am_notagoose,Have you ever met ian from Slovakia?,2,0,"I saw a man at the Olympics carrying a long pole. I asked, ‘are you a pole vaulter?’
+
+He replied, ‘no, I’m German, but how did you know my name was Walther?’
+
+(it works better verbally I think…)"

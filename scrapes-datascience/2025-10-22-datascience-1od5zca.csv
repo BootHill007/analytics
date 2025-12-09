@@ -1,0 +1,215 @@
+reply,id,parent_id,date,author,title,score,replies,text
+0,1od5zca,null,2025-10-22 11:45:51 UTC,appleciderv,What’s next for a 11 YOE data scientist?,223,79,"Hi folks,
+Hope you’re having a great day wherever you are in the world.
+
+Context:
+I’ve been in the data science industry for the past 11 years. I started my career in telecom, where I worked extensively on time series analysis and data cleaning using R, Java, and Pig.
+
+After about two years, I landed my first “data scientist” role in a bank, and I’ve been in the financial sector ever since. Over time, I picked up Python, Spark, and TensorFlow to build ML models for marketing analytics and recommendation systems. It was a really fun period — the industry wasn’t as mature back then. I used to get ridiculously excited whenever new boosting algorithms came out (think XGBoost, CatBoost, LightGBM) and spent hours experimenting with ensemble techniques to squeeze out higher uplift.
+
+I also did quite a bit of statistical A/B testing — not just basic t-tests, but full experiment design with power analysis, control-treatment stratification, and post-hoc validation to account for selection bias and seasonality effects. I enjoyed quantifying incremental lift properly, whether through classical hypothesis testing or uplift modeling frameworks, and working with business teams to translate those metrics into campaign ROI or customer conversion outcomes.
+
+Fast forward to today — I’ve been at my current company for about two years. Every department now wants to apply Gen AI (and even “agentic AI”) even though we haven’t truly tested or measured many real-world efficiency gains yet. I spend most of my time in meetings listening to people talk all day about AI. Then I head back to my table to do prompt engineering, data cleaning, testing, and evaluation. Honestly, it feels off-putting that even my business stakeholders can now write decent prompts. I don’t feel like I’m contributing much anymore. Sure, the surrounding processes are important — but they’ve become mundane, repetitive busywork.
+
+I’m feeling understimulated intellectually and overstimulated by meetings, requests, and routine tasks.
+Anyone else in the same boat? Does this feel like the end of a data science journey? Am I far too gone? It’s been 11 years for me, and lately, I’ve been seriously considering moving into education — somewhere I might actually feel like I’m contributing again."
+1,nkrhukx,t3_1od5zca,2025-10-22 11:55:50 UTC,Mobile_Scientist1310,What’s next for a 11 YOE data scientist?,153,1,Same here. Principal level and now confused on what I have to do next. AI made all the other work meaningless tbh. Even stakeholders don’t understand how much hard work goes into building models as they think AI can make it easy and we aren’t putting enough effort.
+2,nkrn07z,t3_1od5zca,2025-10-22 12:29:29 UTC,ghostofkilgore,What’s next for a 11 YOE data scientist?,56,3,"Similar YOE. The bulk of my experience is developing, deploying, and iterating on ""traditional ML models"". I've zero interest in becoming a prompt engineer working on whatever hair brained scheme some product person wants to point a chatbot at this week. And I don't really care how many people tell me ""it's the future"".
+
+The models I develop generate eye-watering amounts of money. I'll take the bet that there'll always be someone who's interested in doing that while the AI bullshit hype settles down."
+3,nkrif60,t3_1od5zca,2025-10-22 11:59:37 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,81,2,"Come join the Causal Machine Learning side.
+
+Uses the same data science skills but for causation, not prediction."
+4,nksgute,t3_1od5zca,2025-10-22 15:08:38 UTC,jiujitsugeek,What’s next for a 11 YOE data scientist?,19,1,"Staff machine learning engineer here. My company is obsessed with agentic AI just like everyone else.  I’m now on a new team that’s mainly focused on delivering RAG chatbots and building an agentic AI framework for the company. I miss creating traditional models. That said, it looks like most employers now want data scientists to be able to develop chat bots and agents, so it feels good to be developing in-demand skills. I’m just riding the wave while it lasts."
+5,nkrki4d,t3_1od5zca,2025-10-22 12:13:27 UTC,in_meme_we_trust,What’s next for a 11 YOE data scientist?,55,1,"The job has changed. 
+
+In all reality, the very technical modeling portion of the job (experimenting with ensemble techniques to squeeze out addl performance) was always ripe for automation.   
+
+In reality, more often than not, a simple tree based regression / classifier can solve most typical F500 DS problems. This has kinda been the case for a while.
+
+At this point w/ LLMs - the coding portion of the job is significantly streamlined.  
+
+I do feel like the field as a whole has peaked and will become more niche over time. 
+
+I would personally ride out the “AI” hype as long as you can - with the goal of solving problems to create value, and just call it “AI” regardless of the technical solution.
+
+This field in the future is going to look a lot less similar than it was during peak hype like 10 years ago.
+
+There will always be value in data driven projects. The technical work will just become more automated away and our value comes from being able to drive it"
+6,nkrgu9l,t3_1od5zca,2025-10-22 11:48:59 UTC,Small-Ad-8275,What’s next for a 11 YOE data scientist?,8,1,"maybe try shifting to a different industry or role. education sounds interesting. sometimes, a change in focus helps with feeling stagnant. consider consulting too. fresh projects, less routine."
+7,nkrslxe,t3_1od5zca,2025-10-22 13:02:53 UTC,zebutto,What’s next for a 11 YOE data scientist?,6,0,"I'd also recommend a change in scenery. My work was shifting this direction a few years ago (at 7 YOE), and I decided to start my PhD and switch to the research ladder. It's pretty open-ended, if you have some topics you're interested in, but it's a grind.
+
+There are also many research engineer/scientist positions available for MS holders...or you could specialize in a specific area like MLE, computer vision, NLP, casual modeling, speech/audio, etc. Consider more education to target the specific jobs (MS, certification, online courses, read a textbook.)
+
+Or just apply your skills to a new industry. Education, healthcare, non-profit, automotive, media, agriculture, retail...wherever you feel you can make an impact and the problem set matches your interests."
+8,nktqpnh,t3_1od5zca,2025-10-22 18:47:56 UTC,Ghost-Rider_117,What’s next for a 11 YOE data scientist?,2,0,"honestly sounds like burnout more than ""end of the journey"" - totally valid after 11 years. education could be awesome if you enjoy teaching, but maybe take a break first? sabbatical or something to reset. ive seen people in similar spots find new energy just switching industries or going to a smaller company where you can actually see impact. the AI hype is real tho so dont let that make you feel like you're falling behind"
+9,nkriqit,t3_1od5zca,2025-10-22 12:01:45 UTC,tits_mcgee_92,What’s next for a 11 YOE data scientist?,13,3,"Why do you have to feel like you’re contributing at your job? It’s just your job - so ride the wave for that paycheck! I get how you feel, however. 
+
+There’s many volunteer opportunities that you could use your data science skill for. I even used basic data analytics to help my local animal shelter to build a heat map of abandoned dogs/cats, areas of intake, etc.
+
+In the meantime, maybe look into something like that?"
+10,nkui8vo,t3_1od5zca,2025-10-22 21:00:04 UTC,Visionexe,What’s next for a 11 YOE data scientist?,3,0,Welcome to the club. If you ask me the ML business as we knew it is mostly dead. Completely replaced with LLM bullshit. 
+11,nksk3xr,t3_1od5zca,2025-10-22 15:24:29 UTC,gabya06,What’s next for a 11 YOE data scientist?,2,0,"Same here - 10 YOE and I’m in the same AI boat as everyone else. I’m just riding it out and trying to learn as much as I can as I go along. Is it as satisfying as actual ML? Not for me. But, I feel like now is a good time to shift a bit and maybe learn about deployment as well. 
+I am also trying to continue working on personal ML projects that I find interesting, just in case I ever get the chance to work on actual DS/ML projects again🥺. Until then it’s RAG chatbots, prompts, custom gpts, V0 demos and trying to not forget how to code."
+12,nksptoz,t3_1od5zca,2025-10-22 15:51:36 UTC,varwave,What’s next for a 11 YOE data scientist?,2,0,"My thoughts are that it’s all classic business hype following. Businesses hired too many people who weren’t qualified to perform both predictive analytics and inference. Furthermore, not every business needs an applied statistician as garbage data in means garbage data out. Results for a fancy power point perhaps weren’t creating impact for every organization 
+
+They found their limits and now can swing back the pendulum to find new limits. AI is a way to push it back and hire cheaper employees with less experience. It makes investors happy too 
+
+The really interesting work is R&D or software engineering…which was traditionally true before the data science hype. A biostatistician or SWE probably aren’t getting replaced by an AI agent creator, but the data analyst without serious dev skills or research credentials might"
+13,nksxs4x,t3_1od5zca,2025-10-22 16:30:14 UTC,Naive_Expression_972,What’s next for a 11 YOE data scientist?,1,2,"Similar YOE.
+
+Data science in the form it was assumed to be sexy, is practically dead ! But problem solving is NOT.
+
+I remember my kaggle days when most of us DS were coming from non-comp science or non engineering background. The reason for that was we were able to think laterally with data, not the usual way programming works and scales. It involved a lot of experimentation and then hitting the right chord for business with the models. As someone mentioned in another thread, it was ripe for automation since the AutoML days. Now it's not going back and most LLMs are capable of giving you high quality output for predictions/code with simple prompts. Even prompt engineering got automated before it could barely become a real job giving folks an illusion of skill for a brief period. 
+When we were using xgboost/NNs, we were doing what linear regression couldn't. Now everything has leveled up and we ought to do what LLMs can't. That' s what problem solvers are supposed to do, solve hard problems -> automate it -> solve even harder problems. 
+
+In the beginning of GenAI I spent a lot of time with RAG, chatbots and prompts. It was very gloomy, non stimulating and mostly aiming in dark. Then over the time as things shifted, there was a realisation that yes there is a huge GenAI bubble but we can't deny value as well. These LLMs do contain a lot of raw power but only if harnessed properly ( instead of wasting in gimmicky agents and RAGs). These models are now almost plateaued in performance, which makes ground ripe for data scientists of new age to build on top of it. Use it as sklearn on super steroids. We were supposed to bring value to business problems and model training happened to be a way out a few years back, now it's LLM ( be it super large or quantised edge version).
+Companies have started to realize that LLM based apps are good for Demo but far from nuance of reality, hence it opens doors for new realities. Things we never thought could be solved with traditional ML (like ARIMA/ yolo/bert models) now seems within reach. Our job as a data scientist would be to make that happen in a predictable and certain way. Maybe a Data scientist is not even the right word for this new role.
+
+Unless you are hell bent on playing with structured data and statistics in old style like an obsessed fortan programmer, the future looks very promising. Until the dust settles on GenAI agents, it will be hard to find that right job role as even those who are looking for the right problem solvers, are themselves clueless about how to hire/find them. 
+Yes, sadly, my current job keeps me busy with noisy meetings and prompting which pays well, I keep on working on side projects for my intellectual stimulation and I am hopeful with that.  🥂"
+14,nks2dln,t3_1od5zca,2025-10-22 13:56:24 UTC,Trick-Interaction396,What’s next for a 11 YOE data scientist?,1,0,I feel the same. I’m taking a wait and see approach to see how AI shakes out.
+15,nksqf1o,t3_1od5zca,2025-10-22 15:54:25 UTC,13ass13ass,What’s next for a 11 YOE data scientist?,1,0,"There’s just too much overhang with GenAI right now with adoption gap and increasing capabilities. You gotta wait it out for a while. When the dust clears it will be easier to find what’s needed at the intersection of difficult, business relevant, and data centric problems and projects."
+16,nktic9e,t3_1od5zca,2025-10-22 18:07:04 UTC,The_7_Bit_RAM,What’s next for a 11 YOE data scientist?,1,0,You can start teaching young data science enthusiasts how to pursue this career too. This would help a lot of people.
+17,nkurfqb,t3_1od5zca,2025-10-22 21:47:28 UTC,OrganizationDry7596,What’s next for a 11 YOE data scientist?,1,0,"They will play with new toys for a while and get bored. I mean it's hype. When I was ""talking with my computer"" back in 2003 or something, using some primitive local app some guys were thinking I was nuts... I mean remember your place on a curve. Nobody from outside the club will understand"
+18,nkut9rn,t3_1od5zca,2025-10-22 21:57:24 UTC,BrisklyBrusque,What’s next for a 11 YOE data scientist?,1,0,"You like to code and do applied science. Maybe applied scientist, work for a software nonprofit, help develop some open source software, clinical trials, bioinformatics, insurance, etc?
+
+The obsession with LLMs is a poison, though. You will never escape it completely"
+19,nkvbqnf,t3_1od5zca,2025-10-22 23:44:37 UTC,Khaldon_MK,What’s next for a 11 YOE data scientist?,1,0,I am almost new in the data science field and when I read the post I feel fearing from tech industry. before I have some experience in web development and I didn't get a job. I transitioned to data science. I don't actual what we will do even the jobs began to be more competitive from before.
+20,nkzm054,t3_1od5zca,2025-10-23 17:11:25 UTC,Good-Impress2385,What’s next for a 11 YOE data scientist?,1,0,"I am currently a data analyst, graduated college 2021. Most of my experience is client facing within project management/analytics department, but I’m learning SQL to broaden my technical skills since I already have some soft business skills and experience drawing and presenting insights to clients. 
+
+Is it silly to pursue data science? I would like to take data analytics a step further into data science so that I can be closer to engaging projects and problems, but I still very much enjoy looking at data and providing insights in regard to business strategy.
+
+I appreciate any and all feedback!"
+21,nl00l2h,t3_1od5zca,2025-10-23 18:20:56 UTC,gp_11,What’s next for a 11 YOE data scientist?,1,0,"I'm in a similar boat. Working on building ""custom ai agents"" to make stakeholders happy. I'm honestly riding the wave as my priority is to keep making money for my family. 
+
+The situation has gotten into the too big to sustain category and I am cautiously treading the situation."
+22,nl0x1wv,t3_1od5zca,2025-10-23 20:59:51 UTC,ZealousidealKey7736,What’s next for a 11 YOE data scientist?,1,0,"This doesn’t sound like the end of your data science journey. It sounds like the moment it is evolving into something deeper.
+
+You have lived through the golden age of data science, when curiosity and craft mattered more than compliance and corporate buzzwords about AI. What you are feeling now is not just burnout. It is the tension between mastery and meaning. 
+
+Education, whether that means teaching, mentoring, or creating better ways for others to learn data, might actually be a perfect evolution rather than a detour. The skill that got you here, translating complexity into clarity, is the same one that makes great educators and thoughtful leaders. You do not have to leave tech entirely. You could lead internal learning programs, create open source tutorials, mentor early career analysts, or teach experimentation and causal inference in a more applied and human-centered way.
+
+Maybe this is not the end of your journey. It may be the point where your expertise stops chasing novelty and starts shaping understanding.
+
+I know that my professors in college taught me to love learning rather than brainlessly use something. It made all the difference for me."
+23,nl1518w,t3_1od5zca,2025-10-23 21:41:23 UTC,Traditional_Main_559,What’s next for a 11 YOE data scientist?,1,0,12 yoe
+24,nl95tpq,t3_1od5zca,2025-10-25 03:51:12 UTC,VegetableFrame7832,What’s next for a 11 YOE data scientist?,1,0,Good topic and article!
+25,nkw81dt,t3_1od5zca,2025-10-23 03:01:58 UTC,bjoerndal,What’s next for a 11 YOE data scientist?,1,0,"Learn the new tool, and lean into learning another skill set. Add to what you know.
+Wanna do education? Cool go for it
+Learn how to teach
+Or move into a hybrid role at work. Look for opportunities to apply what you know. AI gives you so much flexibility to get started quickly. And then you can apply all the rigor and analytical skills from data science too"
+26,nksw8jy,t3_1od5zca,2025-10-22 16:22:45 UTC,Thin_Rip8995,What’s next for a 11 YOE data scientist?,-7,1,"you’re not done with data science - you’re done being a glorified API wrangler babysitting hype decks
+
+this is the *perfect* time to pivot from execution to leverage  
+3 solid next moves:
+
+1. build an internal product or automation layer that makes you obsolete
+2. package your IP into a course, coaching, or toolset for junior teams drowning in prompt soup
+3. go independent and solve real business problems with a scoped service, not headcount
+
+you’ve got compounding knowledge most ppl will never touch  
+the trap is thinking you’re “far too gone” when you’re actually at the leverage stage
+
+[The NoFluffWisdom Newsletter](https://NoFluffWisdom.com/Subscribe) has some systems-level takes on career clarity and attention that vibe with this - worth a peek!"
+27,nkrin8j,t3_1od5zca,2025-10-22 12:01:08 UTC,TaiChuanDoAddct,What’s next for a 11 YOE data scientist?,-12,3,"I mean, I hate to say it, but this is what we've been talking about when programmers and scientists kept saying ""GenAI can't replace us"" and we've kept answering ""but it can't hurt you!""
+
+The simple reality is that this isn't 2022 anymore. GenAI is getting better and better and AgenticAI is taking off. Companies are adopting en masse. And there ARE guardrails, safety nets, monitoring and tracking metrics, etc. 
+
+Your company is right to be asking why you can't move in those directions and ""sorry we haven't tested it"" isn't really a valid answer. It doesn't sound like you have any plans to do so. You're not staying current in how the field works and it is leaving you behind it feels like."
+28,nkrjnit,t3_1od5zca,2025-10-22 12:07:53 UTC,Fast_Hovercraft_7380,What’s next for a 11 YOE data scientist?,-8,0,"Maybe try to apply at frontier AI research labs like OpenAI, Anthropic, Google Deepmind, xAI, Meta Superintelligence Labs, or Cohere and see if you pass."
+29,nkrgmp7,t3_1od5zca,2025-10-22 11:47:32 UTC,,What’s next for a 11 YOE data scientist?,-6,2,[deleted]
+30,nks6shy,t3_1od5zca,2025-10-22 14:18:55 UTC,HarshVardhanSolanki,What’s next for a 11 YOE data scientist?,-2,0,Similarly Data Science is a statistical question?
+31,nks8qjh,t3_1od5zca,2025-10-22 14:28:40 UTC,velobro,What’s next for a 11 YOE data scientist?,-4,0,High school?
+32,nkrin8a,t1_nkrhukx,2025-10-22 12:01:08 UTC,appleciderv,What’s next for a 11 YOE data scientist?,61,1,"We could just go back to traditional ML. I’m sure it’s still around and there are teams hired to do it. At least in traditional ML, the benefit is more clear cut and time tested.."
+33,nkrocwq,t1_nkrn07z,2025-10-22 12:38:02 UTC,appleciderv,What’s next for a 11 YOE data scientist?,18,0,100% with you. I’m also just waiting for this GenAI bullshit to settle down and some of us can go back and do some real work.
+34,nks7jyz,t1_nkrn07z,2025-10-22 14:22:45 UTC,itsallkk,What’s next for a 11 YOE data scientist?,8,1,The AI bullshit is too large to be ignored. It is so difficult to find a traditional data science role in recent job descriptions. Hope the hype settles down sooner as the struggle is real if you are jobless.
+35,nks2sdx,t1_nkrn07z,2025-10-22 13:58:31 UTC,plhardman,What’s next for a 11 YOE data scientist?,3,0,Same. Sticking to the basics and keeping it simple has been the name of the game for me for many years now. It’s worked very well and I don’t see that changing
+36,nkrjves,t1_nkrif60,2025-10-22 12:09:20 UTC,GioRoggia,What’s next for a 11 YOE data scientist?,42,2,Isn't that statistics? Honest question.
+37,nkypb4v,t1_nkrif60,2025-10-23 14:33:15 UTC,RecognitionSignal425,What’s next for a 11 YOE data scientist?,2,1,"Am I the only one feeling everyone just spam 'Causal' as hot trend the same as agentic AI? There're associated costs of causal study as well. The output of causal study is an 'estimated' number, often hard to interpret and trust."
+38,nksi08y,t1_nksgute,2025-10-22 15:14:15 UTC,selfintersection,What’s next for a 11 YOE data scientist?,5,1,At staff level don't you have more say over what you work on? Are you choosing to stay on the chatbot team?
+39,nkrn0gx,t1_nkrki4d,2025-10-22 12:29:31 UTC,felipevalencla,What’s next for a 11 YOE data scientist?,18,1,"Traditional ML is part of AI anyway, so I agree. Just rebrand it :)"
+40,nkribwx,t1_nkrgu9l,2025-10-22 11:59:00 UTC,appleciderv,What’s next for a 11 YOE data scientist?,6,1,"Yeah, I’m leaning more toward education these days. The value alignment feels stronger — helping people learn and grow, rather than adding to the pile of AI fluff."
+41,nkrtge4,t1_nkriqit,2025-10-22 13:07:42 UTC,Leather_Power_1137,What’s next for a 11 YOE data scientist?,15,0,">Why do you have to feel like you’re contributing at your job? It’s just your job - so ride the wave for that paycheck! I get how you feel, however. 
+
+If you're not actually contributing it's really hard, or impossible, to advocate for pay raises or promotions. There's also the risk that someone else might notice you're not contributing and then you're in the next round of layoffs..."
+42,nksgh2k,t1_nkriqit,2025-10-22 15:06:46 UTC,selfintersection,What’s next for a 11 YOE data scientist?,5,0,">Why do you have to feel like you’re contributing at your job? It’s just your job - so ride the wave for that paycheck!
+
+
+Because I prefer not to do bullshit for 8 hours every day. It's mind numbing."
+43,nks9kdy,t1_nkriqit,2025-10-22 14:32:47 UTC,normalisnovum,What’s next for a 11 YOE data scientist?,7,0,"Tell me you’ve never been laid off, without telling me you’ve never been laid off"
+44,nkwpe1r,t1_nksxs4x,2025-10-23 05:12:59 UTC,norfkens2,What’s next for a 11 YOE data scientist?,2,1,"Thanks for your optimistic comment.
+
+If I may I ask where do you see most benefit for agentic AI? Are there specific usecases you could name for which agentic AI was particularly suitable?"
+45,nkysolx,t1_nksxs4x,2025-10-23 14:49:47 UTC,Intuitive31,What’s next for a 11 YOE data scientist?,1,1,What’s your current role now? What does your job duty look like? Are you full on AI engineering now?
+46,nkyfn4c,t1_nksw8jy,2025-10-23 13:44:19 UTC,brezovsky,What’s next for a 11 YOE data scientist?,1,0,"Solid points! I like the idea of packaging your experience into a course or toolset. There’s definitely a gap for more structured guidance in this AI-dominated landscape, especially for juniors. Plus, going independent could really let you flex those problem-solving skills without the corporate noise."
+47,nkrktkg,t1_nkrin8j,2025-10-22 12:15:30 UTC,Drakkur,What’s next for a 11 YOE data scientist?,12,0,"Except the agentic stuff barely works well and it’s all blown out of proportion. This is from someone who works side by side with a team that does a ton of GenAI implementations for companies and considered very good at it. 
+
+Internal search has proven to be effective and a value driver, agentic seems to be dubious at best.
+
+Didn’t Karpathy recent change his stance on agentic taking over high technical work? It will probably never get good enough using LLMs as the base architecture."
+48,nkrpd3u,t1_nkrin8j,2025-10-22 12:44:08 UTC,plhardman,What’s next for a 11 YOE data scientist?,4,0,"Respectfully, I disagree. I’ve been in this game a long time (~15 years) at both large and small companies. During any hype cycle — and make no mistake, we are in an AI hype cycle — there are prescriptive calls from business folks for scientists and engineers to use the new hotness. That doesn’t mean they should immediately say yes. In fact, in my experience the vast majority of those sorts of suggestions are well-intentioned nonsense. It’s incumbent upon senior folks (like OP) to go a level deeper and define the actual business problem that’s needing to be solved. I bet you it can be solved more cheaply and easily with classical data science methods than with AI. The downside is it won’t give you something to blog about I guess."
+49,nkriza2,t1_nkrin8j,2025-10-22 12:03:23 UTC,appleciderv,What’s next for a 11 YOE data scientist?,2,0,Fair 🫠
+50,nkrgwdf,t1_nkrgmp7,2025-10-22 11:49:23 UTC,appleciderv,What’s next for a 11 YOE data scientist?,8,1,This sounds like a GenAI bot… 😩
+51,nkrgq8q,t1_nkrgmp7,2025-10-22 11:48:13 UTC,swiftninja_,What’s next for a 11 YOE data scientist?,0,1,Indian?
+52,nkritqm,t1_nkrin8a,2025-10-22 12:02:21 UTC,Mobile_Scientist1310,What’s next for a 11 YOE data scientist?,32,1,We do that a lot today. My team does classic ML work but my manager expects AI to complete it faster. Little does he know it’s very inconsistent
+53,nkvc60o,t1_nks7jyz,2025-10-22 23:47:05 UTC,ZealousidealKey7736,What’s next for a 11 YOE data scientist?,2,0,yes how does one strike the balance?
+54,nkrp950,t1_nkrjves,2025-10-22 12:43:28 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,37,1,"I mean you need stats whenever you have randomness/noise. 
+
+But yes traditionally, it was exclusive to Economics /statistics side ( Potential outcomes framework) where they exclusively use linear regression for everything.
+
+But in the last 10 years, people have been using machine learning as well, because linear regression can't exploit 10,000 covariates and big data. And it's not a simple replace the linear part with a random forest kinda job. See Meta learners and Double Machine learning.
+
+And a lot of these latest techniques require a very strong foundation in data science, i.e. hyperparameter tuning, feature engineering, time series prediction etc."
+55,nkrskcm,t1_nkrjves,2025-10-22 13:02:38 UTC,SpaceButler,What’s next for a 11 YOE data scientist?,9,1,It's all just statistics.
+56,nkyqp4m,t1_nkypb4v,2025-10-23 14:40:05 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,2,1,"If it's not done properly, it can definitely impact trust. And Yes it can cost a lot to run AB tests and have control groups. So it's very important to be clear upfront with the decision makers about what assumptions are they comfortable to make.
+
+But trust me on this, the impact it has can be massive.
+It lets you know the profit uplift that a feature has, lets you understand how your customers react to a treatment, which type of customers react positively or negatively.
+
+At the end of the day, you know if your decisions are good/bad and why. And this is gold if you want to make better decisions."
+57,nksjpxv,t1_nksi08y,2025-10-22 15:22:37 UTC,jiujitsugeek,What’s next for a 11 YOE data scientist?,5,0,"It’s essentially a consulting team—doing projects requested by the rest of the company. The problem is that AI agents are requested more than anything else at the moment. Part of that is because these teams easily get approval for AI projects due to the current hype, but still have a lengthy approval process for non-AI projects. 
+
+If all I did was creating chatbots I’d get bored quickly. But we’re actually developing the company’s AI framework. We’re developing infrastructure, creating a Python library of tools to provide the AI agents, writing the company’s AI roadmap, etc. That work has been pretty interesting, and given the influence of the team it’ll look fantastic on my resume."
+58,nkro8eh,t1_nkrn0gx,2025-10-22 12:37:16 UTC,in_meme_we_trust,What’s next for a 11 YOE data scientist?,25,2,"Same crap we did when “machine learning” was the buzzword of the day. We would call linear / logistic regression / statistical testing ML for the purposes of PowerPoint slides 😉 
+
+“Big data” was the hype before that"
+59,nkrmeo7,t1_nkribwx,2025-10-22 12:25:38 UTC,fightitdude,What’s next for a 11 YOE data scientist?,5,1,"This is my long-term plan as well. Squeeze out the most value I can from the DS hype, save up enough for BaristaFIRE, and retrain into teaching. I do some volunteering at schools at the moment (mentoring high-ability students) and it's really rewarding. There also exist quite a few companies that do online training (in the UK - Decoded and Multiverse would be examples) and are looking for instructors that have technical experience, so maybe worth looking at too."
+60,nkxqlpy,t1_nkwpe1r,2025-10-23 11:07:10 UTC,Naive_Expression_972,What’s next for a 11 YOE data scientist?,3,1,"Yes Many, I think the biggest leverage if anyone can Get is Fintech, legal, compliance and audit related domains. Basically most mundane ones. They operate on a very complex workflow and approval system.
+Then there is the creative industry, world models and simulation engineering they have been too manual for too long. But building agents for them won't be easy unless you invest yourself in the domain.
+As both of these types are sensitive to data protection and IP, I think small LLMs running on consumer hardware will remain in demand, they will become the USB for intelligence."
+61,nl6euiw,t1_nkysolx,2025-10-24 18:11:48 UTC,Naive_Expression_972,What’s next for a 11 YOE data scientist?,1,0,"My profile trajectory has been 
+Data scientist -> Lead DS -> Engineering Manager -> AI Architect.
+EM role was more of managing the DS team which I didn't like so shifted to more hands on as an AI architect ( with a small team of my own). I work in the legal Tech domain and full time AI engineering ( Agentic / GenAI) but I don't build chatbots anymore. I build highly sophisticated domain aware solutions for which I use NLP, CV, traditional transformer models and of course LLMs. Sometimes I get to apply classical statistics but that's a rare thing now.
+
+In simpler terms my work is more of context management for LLMs."
+62,nkrhqyb,t1_nkrgwdf,2025-10-22 11:55:10 UTC,balerion20,What’s next for a 11 YOE data scientist?,4,1,"Yeah bro felt the same thing so I started a company that doing the same thing, problem solved lol"
+63,nkx3u5e,t1_nkrgq8q,2025-10-23 07:29:15 UTC,SirApplebyHumphrey,What’s next for a 11 YOE data scientist?,1,0,Tibetan?
+64,nkrjtcd,t1_nkritqm,2025-10-22 12:08:58 UTC,lambo630,What’s next for a 11 YOE data scientist?,28,1,My favorite is when you go to write a function or line of code and copilot jumps in with an off the wall suggestion that just gets in the way and screws up my tab completions.
+65,nks0ev3,t1_nkrp950,2025-10-22 13:46:04 UTC,OverTheFalls10,What’s next for a 11 YOE data scientist?,4,3,Any suggestions on where to start diving into causal methods?
+66,nkutg4t,t1_nkrskcm,2025-10-22 21:58:22 UTC,BrisklyBrusque,What’s next for a 11 YOE data scientist?,4,0,It’s linear algebra all the way down.
+67,nkytgqy,t1_nkyqp4m,2025-10-23 14:53:31 UTC,RecognitionSignal425,What’s next for a 11 YOE data scientist?,3,1,"but that's now how it works in business related. Do you use the product if you don't understand? I don't think the whole business really understand any causal approach, even with analytics background.
+
+You apply multiple methods of causal inference, you get multiple different outcomes. Which one should they trust? and why? Each model make different assumptions which is hardly being validated.
+
+Business is already complex and adding another layer of blackbox is very tricky. In term of causal inference academia, once after few years there's another paper published to counter-claim the finding of the previous ones. It's quite inconsistent, and still under research.
+
+and you're absolutely correct, the design of causal study is far more important than the algorithm. However, it's very sensitive and costly."
+68,nkrqgns,t1_nkro8eh,2025-10-22 12:50:33 UTC,zebutto,What’s next for a 11 YOE data scientist?,11,0,"Fond memories of the era when everyone debated exactly how much data was ""big"" data. And the unit was ""rows in my SQL table""."
+69,nkt4ih0,t1_nkro8eh,2025-10-22 17:02:04 UTC,IronManFolgore,What’s next for a 11 YOE data scientist?,8,0,"When ""advanced NLP"" was a simple sentiment library and word cloud"
+70,nkrnoq6,t1_nkrmeo7,2025-10-22 12:33:50 UTC,appleciderv,What’s next for a 11 YOE data scientist?,2,0,I’ll check them out. Thanks brother 🙏
+71,nlaqc2t,t1_nkxqlpy,2025-10-25 12:15:54 UTC,norfkens2,What’s next for a 11 YOE data scientist?,1,0,"Interesting. I always thought that legal, compliance and audit are the toughest nuts to crack, as you typically have regulations in place and a non-deterministic tool (like LLM) would be a pain to validate and control. So far, RAG systems seemed to be a good way to inform the experts - but not necessarily to replace entire work steps.
+
+But, yeah, I guess agents open up more possibilitie. If you could, for example, guarantee that certain components are deterministic, or that you have an (agentic) review process in place that can be validated. Right now this seems like a hellishly complex undertaking - just looking through a business integration and regulation lens... 
+
+I do get your point, though, if you can pull that off, then you'd have a major benefit at your hands."
+72,nkrhv5e,t1_nkrhqyb,2025-10-22 11:55:56 UTC,appleciderv,What’s next for a 11 YOE data scientist?,2,0,😂
+73,nkrlesb,t1_nkrjtcd,2025-10-22 12:19:19 UTC,Mobile_Scientist1310,What’s next for a 11 YOE data scientist?,8,0,Haha. I hate that too. Dumbfuck managers think that AI is helping there while it’s not.
+74,nks7inv,t1_nks0ev3,2025-10-22 14:22:34 UTC,indie-devops,What’s next for a 11 YOE data scientist?,17,2,“Causal inference for the brave and true” is a great introduction book. I’m a 1 YOE data scientist (lol) and saw a great opportunity in my job to use causal inference and this book helped a lot. I’m in the middle of a POC currently.
+75,nksrbce,t1_nks0ev3,2025-10-22 15:58:44 UTC,hendrik0806,What’s next for a 11 YOE data scientist?,4,0,"""The effect"" and ""statistical rethinking"". Then go all the way down the Bayesian rabbit hole with ""doing Bayesian data analysis"" (focus on stan instead of the rather outdated jags part). Honestly building probabilistic models that incorporate reality through prios and parameters is what gives me pleasure in ai times. This is something where your domain knowledge will always count a lot more then just  tuning for optimisation."
+76,nks1v88,t1_nks0ev3,2025-10-22 13:53:44 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,2,0,The effect book. Causal inference what if. Causal Inference the mixtape.
+77,nkz4rcd,t1_nkytgqy,2025-10-23 15:48:17 UTC,tootieloolie,What’s next for a 11 YOE data scientist?,3,0,"Completely agree, if transparency is important, then simple A/B tests are the way to go. That's why vaccines always go through Randomised Controlled Trials. (Same concept as ab tests) 
+
+But yes some companies really understand their product but often it's descriptive or based on intuition. Causal insights tell you exactly by how much it works, and for whom it works best. And you might be surprised that what you think works actually does not."
+78,nks7jqh,t1_nks7inv,2025-10-22 14:22:43 UTC,indie-devops,What’s next for a 11 YOE data scientist?,4,0,And it’s free btw
+79,nksk77r,t1_nks7inv,2025-10-22 15:24:55 UTC,KyleDrogo,What’s next for a 11 YOE data scientist?,4,0,Came here to say this. It’s how I *actually* learned causal inference
